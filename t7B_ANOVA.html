@@ -1,0 +1,2098 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>8&nbsp; Comparar dos grupos – Matemáticas y Estadística Farmacia</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./t8_errores.html" rel="next">
+<link href="./t7_ch.html" rel="prev">
+<link href="./Figuras/atlas.jpeg" rel="icon" type="image/jpeg">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-631496449bf32ff9b0bb69a6bfd9195d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./t7B_ANOVA.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Comparar dos grupos</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Matemáticas y Estadística Farmacia</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/Cruzalirio/Farmacia" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alternar modo lector">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Presentación</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./t1_MatesBasicas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Matemáticas básicas</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./t2_intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">La estadística y el método científico</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./t3_losDatosTipos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Los datos y sus tipos</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./t4_probabilidades.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Probabilidad</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./t5_variables_aleatorias.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Variables aleatorias</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./t6_estimacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estimación</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./t7_ch.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Contrastes de hipótesis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./t7B_ANOVA.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Comparar dos grupos</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./t8_errores.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Manejo de errores de medición</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./referencias.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referencias</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#la-lógica-de-una-prueba-de-hipótesis" id="toc-la-lógica-de-una-prueba-de-hipótesis" class="nav-link active" data-scroll-target="#la-lógica-de-una-prueba-de-hipótesis"><span class="header-section-number">9</span> La lógica de una prueba de hipótesis</a>
+  <ul class="collapse">
+  <li><a href="#el-estadístico-de-contraste" id="toc-el-estadístico-de-contraste" class="nav-link" data-scroll-target="#el-estadístico-de-contraste"><span class="header-section-number">9.1</span> El estadístico de contraste</a></li>
+  <li><a href="#el-p-valor" id="toc-el-p-valor" class="nav-link" data-scroll-target="#el-p-valor"><span class="header-section-number">9.2</span> El p-valor</a></li>
+  </ul></li>
+  <li><a href="#prueba-t-para-dos-muestras-independientes" id="toc-prueba-t-para-dos-muestras-independientes" class="nav-link" data-scroll-target="#prueba-t-para-dos-muestras-independientes"><span class="header-section-number">10</span> Prueba t para dos muestras independientes</a>
+  <ul class="collapse">
+  <li><a href="#supuestos-generales" id="toc-supuestos-generales" class="nav-link" data-scroll-target="#supuestos-generales"><span class="header-section-number">10.1</span> Supuestos generales</a></li>
+  </ul></li>
+  <li><a href="#prueba-t-de-student-con-varianzas-iguales" id="toc-prueba-t-de-student-con-varianzas-iguales" class="nav-link" data-scroll-target="#prueba-t-de-student-con-varianzas-iguales"><span class="header-section-number">11</span> Prueba t de Student con varianzas iguales</a>
+  <ul class="collapse">
+  <li><a href="#cuándo-es-razonable-suponer-varianzas-iguales" id="toc-cuándo-es-razonable-suponer-varianzas-iguales" class="nav-link" data-scroll-target="#cuándo-es-razonable-suponer-varianzas-iguales"><span class="header-section-number">11.1</span> ¿Cuándo es razonable suponer varianzas iguales?</a></li>
+  </ul></li>
+  <li><a href="#prueba-t-de-welch" id="toc-prueba-t-de-welch" class="nav-link" data-scroll-target="#prueba-t-de-welch"><span class="header-section-number">12</span> Prueba t de Welch</a></li>
+  <li><a href="#ejemplo-farmacéutico-1-tiempo-de-disolución" id="toc-ejemplo-farmacéutico-1-tiempo-de-disolución" class="nav-link" data-scroll-target="#ejemplo-farmacéutico-1-tiempo-de-disolución"><span class="header-section-number">13</span> Ejemplo farmacéutico 1: tiempo de disolución</a></li>
+  <li><a href="#tamaño-del-efecto-para-dos-grupos" id="toc-tamaño-del-efecto-para-dos-grupos" class="nav-link" data-scroll-target="#tamaño-del-efecto-para-dos-grupos"><span class="header-section-number">14</span> Tamaño del efecto para dos grupos</a></li>
+  <li><a href="#prueba-t-para-muestras-emparejadas" id="toc-prueba-t-para-muestras-emparejadas" class="nav-link" data-scroll-target="#prueba-t-para-muestras-emparejadas"><span class="header-section-number">15</span> Prueba t para muestras emparejadas</a></li>
+  <li><a href="#ejemplo-farmacéutico-2-glucemia-antes-y-después" id="toc-ejemplo-farmacéutico-2-glucemia-antes-y-después" class="nav-link" data-scroll-target="#ejemplo-farmacéutico-2-glucemia-antes-y-después"><span class="header-section-number">16</span> Ejemplo farmacéutico 2: glucemia antes y después</a></li>
+  <li><a href="#alternativas-cuando-la-normalidad-es-dudosa" id="toc-alternativas-cuando-la-normalidad-es-dudosa" class="nav-link" data-scroll-target="#alternativas-cuando-la-normalidad-es-dudosa"><span class="header-section-number">17</span> Alternativas cuando la normalidad es dudosa</a></li>
+  <li><a href="#de-dos-grupos-a-varios-grupos" id="toc-de-dos-grupos-a-varios-grupos" class="nav-link" data-scroll-target="#de-dos-grupos-a-varios-grupos"><span class="header-section-number">18</span> De dos grupos a varios grupos</a></li>
+  <li><a href="#anova-de-un-factor" id="toc-anova-de-un-factor" class="nav-link" data-scroll-target="#anova-de-un-factor"><span class="header-section-number">19</span> ANOVA de un factor</a></li>
+  <li><a href="#descomposición-de-la-variabilidad" id="toc-descomposición-de-la-variabilidad" class="nav-link" data-scroll-target="#descomposición-de-la-variabilidad"><span class="header-section-number">20</span> Descomposición de la variabilidad</a></li>
+  <li><a href="#la-tabla-anova" id="toc-la-tabla-anova" class="nav-link" data-scroll-target="#la-tabla-anova"><span class="header-section-number">21</span> La tabla ANOVA</a></li>
+  <li><a href="#modelo-lineal-del-anova" id="toc-modelo-lineal-del-anova" class="nav-link" data-scroll-target="#modelo-lineal-del-anova"><span class="header-section-number">22</span> Modelo lineal del ANOVA</a></li>
+  <li><a href="#ejemplo-farmacéutico-3-cuatro-formulaciones" id="toc-ejemplo-farmacéutico-3-cuatro-formulaciones" class="nav-link" data-scroll-target="#ejemplo-farmacéutico-3-cuatro-formulaciones"><span class="header-section-number">23</span> Ejemplo farmacéutico 3: cuatro formulaciones</a></li>
+  <li><a href="#diagnóstico-del-anova" id="toc-diagnóstico-del-anova" class="nav-link" data-scroll-target="#diagnóstico-del-anova"><span class="header-section-number">24</span> Diagnóstico del ANOVA</a></li>
+  <li><a href="#comparaciones-post-hoc" id="toc-comparaciones-post-hoc" class="nav-link" data-scroll-target="#comparaciones-post-hoc"><span class="header-section-number">25</span> Comparaciones post hoc</a></li>
+  <li><a href="#tamaños-del-efecto-en-anova" id="toc-tamaños-del-efecto-en-anova" class="nav-link" data-scroll-target="#tamaños-del-efecto-en-anova"><span class="header-section-number">26</span> Tamaños del efecto en ANOVA</a></li>
+  <li><a href="#anova-de-welch" id="toc-anova-de-welch" class="nav-link" data-scroll-target="#anova-de-welch"><span class="header-section-number">27</span> ANOVA de Welch</a></li>
+  <li><a href="#relación-entre-la-prueba-t-y-el-anova" id="toc-relación-entre-la-prueba-t-y-el-anova" class="nav-link" data-scroll-target="#relación-entre-la-prueba-t-y-el-anova"><span class="header-section-number">28</span> Relación entre la prueba t y el ANOVA</a></li>
+  <li><a href="#ejemplo-farmacéutico-4-tres-dosis-y-un-control" id="toc-ejemplo-farmacéutico-4-tres-dosis-y-un-control" class="nav-link" data-scroll-target="#ejemplo-farmacéutico-4-tres-dosis-y-un-control"><span class="header-section-number">29</span> Ejemplo farmacéutico 4: tres dosis y un control</a></li>
+  <li><a href="#cómo-informar-una-prueba-t" id="toc-cómo-informar-una-prueba-t" class="nav-link" data-scroll-target="#cómo-informar-una-prueba-t"><span class="header-section-number">30</span> Cómo informar una prueba t</a></li>
+  <li><a href="#cómo-informar-un-anova" id="toc-cómo-informar-un-anova" class="nav-link" data-scroll-target="#cómo-informar-un-anova"><span class="header-section-number">31</span> Cómo informar un ANOVA</a></li>
+  <li><a href="#errores-frecuentes" id="toc-errores-frecuentes" class="nav-link" data-scroll-target="#errores-frecuentes"><span class="header-section-number">32</span> Errores frecuentes</a></li>
+  <li><a href="#elección-rápida-del-método" id="toc-elección-rápida-del-método" class="nav-link" data-scroll-target="#elección-rápida-del-método"><span class="header-section-number">33</span> Elección rápida del método</a></li>
+  <li><a href="#ejercicios" id="toc-ejercicios" class="nav-link" data-scroll-target="#ejercicios"><span class="header-section-number">34</span> Ejercicios</a>
+  <ul class="collapse">
+  <li><a href="#ejercicio-1" id="toc-ejercicio-1" class="nav-link" data-scroll-target="#ejercicio-1"><span class="header-section-number">34.1</span> Ejercicio 1</a></li>
+  <li><a href="#ejercicio-2" id="toc-ejercicio-2" class="nav-link" data-scroll-target="#ejercicio-2"><span class="header-section-number">34.2</span> Ejercicio 2</a></li>
+  <li><a href="#ejercicio-3" id="toc-ejercicio-3" class="nav-link" data-scroll-target="#ejercicio-3"><span class="header-section-number">34.3</span> Ejercicio 3</a></li>
+  <li><a href="#ejercicio-4" id="toc-ejercicio-4" class="nav-link" data-scroll-target="#ejercicio-4"><span class="header-section-number">34.4</span> Ejercicio 4</a></li>
+  </ul></li>
+  <li><a href="#resumen" id="toc-resumen" class="nav-link" data-scroll-target="#resumen"><span class="header-section-number">35</span> Resumen</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/Cruzalirio/Farmacia/edit/main/t7B_ANOVA.qmd" class="toc-action"><i class="bi bi-github"></i>Editar esta página</a></li><li><a href="https://github.com/Cruzalirio/Farmacia/issues/new" class="toc-action"><i class="bi empty"></i>Informar sobre problema</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content column-body" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Comparar dos grupos</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta column-body">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>En muchos estudios de farmacia, biomedicina y ciencias de la salud no queremos estimar una sola media, sino <strong>comparar las medias de dos poblaciones</strong>. Por ejemplo:</p>
+<ul>
+<li>Comparar la reducción media de la presión arterial obtenida con dos antihipertensivos.</li>
+<li>Comparar el tiempo medio de disolución de comprimidos fabricados mediante dos procedimientos.</li>
+<li>Comparar la concentración plasmática media de un principio activo en pacientes que reciben dos formulaciones.</li>
+<li>Comparar el colesterol medio antes y después de iniciar un tratamiento.</li>
+</ul>
+<p>La pregunta inferencial ya no es simplemente cuánto vale una media poblacional, sino cuánto vale una <strong>diferencia de medias</strong>:</p>
+<p><span class="math display">\[
+\Delta=\mu_1-\mu_2.
+\]</span></p>
+<p>A partir de las muestras calcularemos</p>
+<p><span class="math display">\[
+\widehat{\Delta}=\overline{X}_1-\overline{X}_2.
+\]</span></p>
+<p>Sin embargo, una diferencia observada entre medias muestrales puede deberse a una diferencia real entre las poblaciones o a la variabilidad propia del muestreo. Las pruebas t permiten valorar si la diferencia observada es demasiado grande para atribuirla razonablemente al azar bajo un modelo determinado.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Importante
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Antes de elegir una prueba estadística hay que identificar el diseño:</p>
+<ul>
+<li><strong>Muestras independientes</strong>: cada sujeto pertenece a un único grupo y no existe un emparejamiento natural entre observaciones.</li>
+<li><strong>Muestras emparejadas</strong>: las dos mediciones pertenecen al mismo sujeto o cada observación de un grupo está vinculada explícitamente con una observación del otro.</li>
+</ul>
+<p>Esta decisión depende del diseño del estudio, no de los valores observados.</p>
+</div>
+</div>
+<section id="la-lógica-de-una-prueba-de-hipótesis" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> La lógica de una prueba de hipótesis</h1>
+<p>Una prueba de hipótesis comienza formulando una <strong>hipótesis nula</strong> <span class="math inline">\(H_0\)</span> y una <strong>hipótesis alternativa</strong> <span class="math inline">\(H_1\)</span>. Para comparar dos medias poblacionales, la formulación bilateral habitual es</p>
+<p><span class="math display">\[
+H_0:\mu_1-\mu_2=0,
+\qquad
+H_1:\mu_1-\mu_2\neq 0.
+\]</span></p>
+<p>La hipótesis nula afirma que no hay diferencia entre las medias poblacionales. La hipótesis alternativa afirma que sí existe una diferencia, sin especificar su dirección.</p>
+<p>También pueden plantearse contrastes unilaterales:</p>
+<p><span class="math display">\[
+H_0:\mu_1-\mu_2\leq 0,
+\qquad
+H_1:\mu_1-\mu_2&gt;0,
+\]</span></p>
+<p>si la pregunta científica es si la media del primer grupo es mayor que la del segundo. La dirección del contraste debe fijarse <strong>antes de observar los resultados</strong>.</p>
+<section id="el-estadístico-de-contraste" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="el-estadístico-de-contraste"><span class="header-section-number">9.1</span> El estadístico de contraste</h2>
+<p>La estructura general de las pruebas t es</p>
+<p><span class="math display">\[
+t=\frac{\text{estimación observada}-\text{valor planteado por }H_0}
+{\text{error típico de la estimación}}.
+\]</span></p>
+<p>En una comparación de dos medias con diferencia nula bajo <span class="math inline">\(H_0\)</span>:</p>
+<p><span class="math display">\[
+t=\frac{\overline{X}_1-\overline{X}_2}{SE(\overline{X}_1-\overline{X}_2)}.
+\]</span></p>
+<p>Un valor de <span class="math inline">\(t\)</span> cercano a 0 indica que la diferencia observada es pequeña en relación con su error típico. Un valor de <span class="math inline">\(|t|\)</span> grande indica que la diferencia es grande comparada con la variabilidad esperada por muestreo.</p>
+</section>
+<section id="el-p-valor" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="el-p-valor"><span class="header-section-number">9.2</span> El p-valor</h2>
+<p>El <strong>p-valor</strong> es la probabilidad, suponiendo que <span class="math inline">\(H_0\)</span> sea cierta y que se cumpla el modelo estadístico, de obtener un estadístico de contraste tan extremo como el observado o más extremo.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Advertencia
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>El p-valor no es:</p>
+<ul>
+<li>La probabilidad de que <span class="math inline">\(H_0\)</span> sea cierta.</li>
+<li>La probabilidad de que el resultado se deba al azar.</li>
+<li>El tamaño o la importancia clínica del efecto.</li>
+<li>La probabilidad de reproducir el resultado en otro estudio.</li>
+</ul>
+</div>
+</div>
+<p>Si fijamos un nivel de significación <span class="math inline">\(\alpha=0.05\)</span>:</p>
+<ul>
+<li>Si <span class="math inline">\(p&lt;0.05\)</span>, rechazamos <span class="math inline">\(H_0\)</span> al nivel 0.05.</li>
+<li>Si <span class="math inline">\(p\geq 0.05\)</span>, no rechazamos <span class="math inline">\(H_0\)</span> al nivel 0.05.</li>
+</ul>
+<p>No rechazar <span class="math inline">\(H_0\)</span> no demuestra que las medias sean iguales. Puede significar que la diferencia es pequeña, que la muestra tiene poca precisión o ambas cosas.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Conviene informar siempre la diferencia estimada, su intervalo de confianza y el p-valor. La decisión dicotómica “significativo/no significativo” por sí sola contiene poca información.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="prueba-t-para-dos-muestras-independientes" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> Prueba t para dos muestras independientes</h1>
+<p>Sean <span class="math inline">\(X_1\)</span> y <span class="math inline">\(X_2\)</span> dos variables con medias poblacionales <span class="math inline">\(\mu_1\)</span> y <span class="math inline">\(\mu_2\)</span>. Disponemos de dos muestras independientes:</p>
+<ul>
+<li>Una muestra de tamaño <span class="math inline">\(n_1\)</span>, media <span class="math inline">\(\overline{X}_1\)</span> y varianza muestral <span class="math inline">\(S_1^2\)</span>.</li>
+<li>Una muestra de tamaño <span class="math inline">\(n_2\)</span>, media <span class="math inline">\(\overline{X}_2\)</span> y varianza muestral <span class="math inline">\(S_2^2\)</span>.</li>
+</ul>
+<p>Queremos contrastar</p>
+<p><span class="math display">\[
+H_0:\mu_1=\mu_2
+\qquad\text{frente a}\qquad
+H_1:\mu_1\neq\mu_2.
+\]</span></p>
+<p>Hay dos versiones principales: la prueba t de Student con varianzas iguales y la prueba t de Welch.</p>
+<section id="supuestos-generales" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="supuestos-generales"><span class="header-section-number">10.1</span> Supuestos generales</h2>
+<p>Para que la inferencia sea válida necesitamos:</p>
+<ol type="1">
+<li><strong>Independencia entre observaciones.</strong> Una medición no debe determinar ni condicionar otra de forma ignorada por el análisis.</li>
+<li><strong>Muestreo o asignación justificable.</strong> La aleatorización permite separar el efecto del tratamiento de otros factores; el muestreo razonablemente representativo permite generalizar a la población.</li>
+<li><strong>Normalidad aproximada dentro de cada población</strong>, especialmente con muestras pequeñas. Con muestras grandes, la prueba suele ser robusta frente a desviaciones moderadas, pero no frente a dependencia, sesgo de selección o valores extremos muy influyentes.</li>
+</ol>
+<p>La igualdad de varianzas solo es necesaria para la versión clásica de Student, no para Welch.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Advertencia
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Dos columnas de datos no implican automáticamente dos muestras independientes. Si se mide la concentración de un fármaco antes y después en los mismos pacientes, los datos son emparejados.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="prueba-t-de-student-con-varianzas-iguales" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Prueba t de Student con varianzas iguales</h1>
+<p>Si suponemos que</p>
+<p><span class="math display">\[
+\sigma_1^2=\sigma_2^2=\sigma^2,
+\]</span></p>
+<p>podemos combinar la información de ambas muestras para estimar la varianza común. La varianza agrupada es</p>
+<p><span class="math display">\[
+S_p^2=
+\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}.
+\]</span></p>
+<p>El error típico de la diferencia de medias es</p>
+<p><span class="math display">\[
+SE(\overline{X}_1-\overline{X}_2)
+=S_p\sqrt{\frac{1}{n_1}+\frac{1}{n_2}},
+\]</span></p>
+<p>y el estadístico de contraste es</p>
+<p><span class="math display">\[
+t=
+\frac{\overline{X}_1-\overline{X}_2}
+{S_p\sqrt{\frac{1}{n_1}+\frac{1}{n_2}}}.
+\]</span></p>
+<p>Si <span class="math inline">\(H_0\)</span> es cierta, el estadístico sigue una distribución t de Student con</p>
+<p><span class="math display">\[
+\nu=n_1+n_2-2
+\]</span></p>
+<p>grados de libertad.</p>
+<p>Un IC-<span class="math inline">\(q\)</span> para <span class="math inline">\(\mu_1-\mu_2\)</span> es</p>
+<p><span class="math display">\[
+(\overline{X}_1-\overline{X}_2)
+\pm t_{\nu,(1+q)/2}
+S_p\sqrt{\frac{1}{n_1}+\frac{1}{n_2}}.
+\]</span></p>
+<section id="cuándo-es-razonable-suponer-varianzas-iguales" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="cuándo-es-razonable-suponer-varianzas-iguales"><span class="header-section-number">11.1</span> ¿Cuándo es razonable suponer varianzas iguales?</h2>
+<p>La igualdad de varianzas debe justificarse por el conocimiento del proceso y por la exploración de los datos. Comparar únicamente dos desviaciones típicas muestrales no permite saber con certeza si las varianzas poblacionales son iguales.</p>
+<p>La prueba de Levene contrasta</p>
+<p><span class="math display">\[
+H_0:\sigma_1^2=\sigma_2^2.
+\]</span></p>
+<p>Un p-valor pequeño aporta evidencia contra la igualdad de varianzas. Un p-valor grande significa que no se ha detectado una diferencia, pero no demuestra igualdad.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Nota
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En la práctica, la prueba de Welch es una opción segura por defecto: mantiene buen comportamiento cuando las varianzas son iguales y protege mejor cuando son diferentes, especialmente si los tamaños de grupo también son distintos.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="prueba-t-de-welch" class="level1" data-number="12">
+<h1 data-number="12"><span class="header-section-number">12</span> Prueba t de Welch</h1>
+<p>Welch no supone igualdad de varianzas. El error típico se calcula como</p>
+<p><span class="math display">\[
+SE_W=\sqrt{\frac{S_1^2}{n_1}+\frac{S_2^2}{n_2}},
+\]</span></p>
+<p>y el estadístico es</p>
+<p><span class="math display">\[
+t_W=\frac{\overline{X}_1-\overline{X}_2}
+{\sqrt{S_1^2/n_1+S_2^2/n_2}}.
+\]</span></p>
+<p>Los grados de libertad se aproximan mediante la fórmula de Welch-Satterthwaite:</p>
+<p><span class="math display">\[
+\nu=
+\frac{
+\left(S_1^2/n_1+S_2^2/n_2\right)^2
+}{
+\dfrac{(S_1^2/n_1)^2}{n_1-1}
++
+\dfrac{(S_2^2/n_2)^2}{n_2-1}
+}.
+\]</span></p>
+<p>Estos grados de libertad pueden no ser enteros. Un IC-<span class="math inline">\(q\)</span> para la diferencia es</p>
+<p><span class="math display">\[
+(\overline{X}_1-\overline{X}_2)
+\pm t_{\nu,(1+q)/2}
+\sqrt{\frac{S_1^2}{n_1}+\frac{S_2^2}{n_2}}.
+\]</span></p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Importante
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La prueba de Welch suele ser preferible cuando:</p>
+<ul>
+<li>Las desviaciones típicas son claramente diferentes.</li>
+<li>Los tamaños de los grupos son distintos.</li>
+<li>El grupo pequeño es precisamente el más variable.</li>
+<li>No existe una razón científica fuerte para suponer varianzas poblacionales iguales.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="ejemplo-farmacéutico-1-tiempo-de-disolución" class="level1" data-number="13">
+<h1 data-number="13"><span class="header-section-number">13</span> Ejemplo farmacéutico 1: tiempo de disolución</h1>
+<p>Un laboratorio compara el tiempo de disolución, en minutos, de comprimidos producidos mediante dos métodos de granulación. Se seleccionan 12 comprimidos de cada método. Los comprimidos son distintos, por lo que las muestras son independientes.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>metodo_A <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">18.2</span>, <span class="fl">17.5</span>, <span class="fl">19.1</span>, <span class="fl">18.7</span>, <span class="fl">17.9</span>, <span class="fl">18.4</span>,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>              <span class="fl">19.3</span>, <span class="fl">18.6</span>, <span class="fl">17.8</span>, <span class="fl">18.9</span>, <span class="fl">18.1</span>, <span class="fl">18.5</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>metodo_B <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">20.4</span>, <span class="fl">19.2</span>, <span class="fl">21.1</span>, <span class="fl">18.8</span>, <span class="fl">22.0</span>, <span class="fl">20.7</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>              <span class="fl">19.5</span>, <span class="fl">21.6</span>, <span class="fl">20.1</span>, <span class="fl">22.3</span>, <span class="fl">19.0</span>, <span class="fl">21.4</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>datos_disolucion <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">tiempo =</span> <span class="fu">c</span>(metodo_A, metodo_B),</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">metodo =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>), <span class="at">each =</span> <span class="dv">12</span>))</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">aggregate</span>(tiempo <span class="sc">~</span> metodo, datos_disolucion,</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>          <span class="cf">function</span>(x) <span class="fu">c</span>(<span class="at">n =</span> <span class="fu">length</span>(x), <span class="at">media =</span> <span class="fu">mean</span>(x), <span class="at">sd =</span> <span class="fu">sd</span>(x)))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  metodo   tiempo.n tiempo.media  tiempo.sd
+1      A 12.0000000   18.4166667  0.5424412
+2      B 12.0000000   20.5083333  1.2026171</code></pre>
+</div>
+</div>
+<p>Primero exploramos la distribución de los datos.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(tiempo <span class="sc">~</span> metodo,</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">data =</span> datos_disolucion,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">"Método de granulación"</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"Tiempo de disolución (min)"</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">"Tiempo de disolución por método"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="t7B_ANOVA_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Las desviaciones típicas no parecen idénticas y las muestras son pequeñas. Aplicaremos Welch.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>resultado_welch <span class="ot">&lt;-</span> <span class="fu">t.test</span>(tiempo <span class="sc">~</span> metodo,</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>                          <span class="at">data =</span> datos_disolucion,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>                          <span class="at">var.equal =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>                          <span class="at">conf.level =</span> <span class="fl">0.95</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>resultado_welch</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Welch Two Sample t-test
+
+data:  tiempo by metodo
+t = -5.4921, df = 15.298, p-value = 5.775e-05
+alternative hypothesis: true difference in means between group A and group B is not equal to 0
+95 percent confidence interval:
+ -2.902047 -1.281286
+sample estimates:
+mean in group A mean in group B 
+       18.41667        20.50833 </code></pre>
+</div>
+</div>
+<p>La función calcula la diferencia siguiendo el orden de los niveles del factor. En este caso estima <span class="math inline">\(\mu_A-\mu_B\)</span>. Si el intervalo es completamente negativo, el tiempo medio del método A es menor que el del método B.</p>
+<p>También podemos calcular la versión con varianzas iguales:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(tiempo <span class="sc">~</span> metodo,</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>       <span class="at">data =</span> datos_disolucion,</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>       <span class="at">var.equal =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">conf.level =</span> <span class="fl">0.95</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Two Sample t-test
+
+data:  tiempo by metodo
+t = -5.4921, df = 22, p-value = 1.614e-05
+alternative hypothesis: true difference in means between group A and group B is not equal to 0
+95 percent confidence interval:
+ -2.881494 -1.301839
+sample estimates:
+mean in group A mean in group B 
+       18.41667        20.50833 </code></pre>
+</div>
+</div>
+<p>Y la prueba de Levene, si está instalado el paquete <code>car</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(car)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">leveneTest</span>(tiempo <span class="sc">~</span> metodo, <span class="at">data =</span> datos_disolucion)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Una redacción adecuada sería:</p>
+<p>“El método A presentó un tiempo medio de disolución inferior al método B. La diferencia se estimó mediante una prueba t de Welch y se informó junto con su IC-95% y p-valor.”</p>
+<p>Después deben añadirse los valores numéricos producidos por el análisis.</p>
+</div>
+</div>
+</section>
+<section id="tamaño-del-efecto-para-dos-grupos" class="level1" data-number="14">
+<h1 data-number="14"><span class="header-section-number">14</span> Tamaño del efecto para dos grupos</h1>
+<p>Un p-valor depende tanto del tamaño del efecto como del tamaño muestral. Para describir la magnitud de una diferencia pueden usarse:</p>
+<ul>
+<li>La <strong>diferencia de medias</strong>, que conserva las unidades originales y suele ser la medida más interpretable.</li>
+<li>La <strong>diferencia estandarizada</strong>, como la <span class="math inline">\(d\)</span> de Cohen.</li>
+</ul>
+<p>Con varianzas iguales:</p>
+<p><span class="math display">\[
+d=\frac{\overline{X}_1-\overline{X}_2}{S_p}.
+\]</span></p>
+<p>Una corrección para muestras pequeñas da la <span class="math inline">\(g\)</span> de Hedges:</p>
+<p><span class="math display">\[
+g=Jd,
+\qquad
+J\approx 1-\frac{3}{4(n_1+n_2)-9}.
+\]</span></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>n1 <span class="ot">&lt;-</span> <span class="fu">length</span>(metodo_A)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>n2 <span class="ot">&lt;-</span> <span class="fu">length</span>(metodo_B)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>s1 <span class="ot">&lt;-</span> <span class="fu">sd</span>(metodo_A)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>s2 <span class="ot">&lt;-</span> <span class="fu">sd</span>(metodo_B)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>sp <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(((n1 <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> s1<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> (n2 <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> s2<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>           (n1 <span class="sc">+</span> n2 <span class="sc">-</span> <span class="dv">2</span>))</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>d_cohen <span class="ot">&lt;-</span> (<span class="fu">mean</span>(metodo_A) <span class="sc">-</span> <span class="fu">mean</span>(metodo_B)) <span class="sc">/</span> sp</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>J <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> <span class="dv">3</span> <span class="sc">/</span> (<span class="dv">4</span> <span class="sc">*</span> (n1 <span class="sc">+</span> n2) <span class="sc">-</span> <span class="dv">9</span>)</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>g_hedges <span class="ot">&lt;-</span> J <span class="sc">*</span> d_cohen</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">d_Cohen =</span> d_cohen, <span class="at">g_Hedges =</span> g_hedges)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  d_Cohen  g_Hedges 
+-2.242160 -2.164845 </code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Advertencia
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Los umbrales 0.2, 0.5 y 0.8 para interpretar <span class="math inline">\(|d|\)</span> como efecto pequeño, medio y grande son convenciones generales, no criterios clínicos. En farmacia, la importancia debe juzgarse con límites de relevancia clínica, terapéutica o de control de calidad definidos para el problema.</p>
+</div>
+</div>
+</section>
+<section id="prueba-t-para-muestras-emparejadas" class="level1" data-number="15">
+<h1 data-number="15"><span class="header-section-number">15</span> Prueba t para muestras emparejadas</h1>
+<p>Supongamos que medimos una variable antes y después de una intervención en los mismos <span class="math inline">\(n\)</span> sujetos. Sean <span class="math inline">\(X_{1i}\)</span> y <span class="math inline">\(X_{2i}\)</span> las dos mediciones de la pareja <span class="math inline">\(i\)</span>. Definimos</p>
+<p><span class="math display">\[
+D_i=X_{1i}-X_{2i}.
+\]</span></p>
+<p>La comparación emparejada se reduce a una prueba t de una muestra aplicada a las diferencias. Si <span class="math inline">\(\overline{D}\)</span> es la media de las diferencias y <span class="math inline">\(S_D\)</span> su desviación típica muestral:</p>
+<p><span class="math display">\[
+t=\frac{\overline{D}-0}{S_D/\sqrt{n}}.
+\]</span></p>
+<p>Bajo <span class="math inline">\(H_0:\mu_D=0\)</span>, el estadístico sigue una distribución <span class="math inline">\(t_{n-1}\)</span> si las diferencias son normales. Un IC-<span class="math inline">\(q\)</span> para la diferencia media es</p>
+<p><span class="math display">\[
+\overline{D}\pm t_{n-1,(1+q)/2}\frac{S_D}{\sqrt{n}}.
+\]</span></p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Importante
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En la prueba emparejada, la normalidad relevante es la de las <strong>diferencias</strong> <span class="math inline">\(D_i\)</span>, no necesariamente la de cada medición por separado.</p>
+</div>
+</div>
+<p>El emparejamiento aprovecha la correlación entre las dos mediciones. Cuando esta correlación es positiva, el error típico puede ser menor que el de un análisis que ignore las parejas.</p>
+</section>
+<section id="ejemplo-farmacéutico-2-glucemia-antes-y-después" class="level1" data-number="16">
+<h1 data-number="16"><span class="header-section-number">16</span> Ejemplo farmacéutico 2: glucemia antes y después</h1>
+<p>Se registra la glucemia en ayunas de 15 pacientes antes y cuatro semanas después de iniciar un tratamiento. Las observaciones están emparejadas porque cada paciente aporta dos mediciones.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>antes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">142</span>, <span class="dv">155</span>, <span class="dv">149</span>, <span class="dv">161</span>, <span class="dv">138</span>, <span class="dv">172</span>, <span class="dv">158</span>, <span class="dv">146</span>,</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>           <span class="dv">151</span>, <span class="dv">165</span>, <span class="dv">143</span>, <span class="dv">169</span>, <span class="dv">157</span>, <span class="dv">148</span>, <span class="dv">160</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>despues <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">134</span>, <span class="dv">147</span>, <span class="dv">145</span>, <span class="dv">150</span>, <span class="dv">136</span>, <span class="dv">158</span>, <span class="dv">151</span>, <span class="dv">139</span>,</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>             <span class="dv">146</span>, <span class="dv">154</span>, <span class="dv">140</span>, <span class="dv">160</span>, <span class="dv">150</span>, <span class="dv">144</span>, <span class="dv">151</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>diferencias <span class="ot">&lt;-</span> antes <span class="sc">-</span> despues</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(diferencias)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  2.000   4.500   7.000   7.267   9.000  14.000 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sd</span>(diferencias)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3.305119</code></pre>
+</div>
+</div>
+<p>Exploramos las diferencias:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(diferencias,</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"Antes - después (mg/dL)"</span>,</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">"Diferencias"</span>)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="fu">qqnorm</span>(diferencias, <span class="at">main =</span> <span class="st">"Gráfico Q-Q de las diferencias"</span>)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="fu">qqline</span>(diferencias)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="t7B_ANOVA_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Aplicamos la prueba t emparejada:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(antes, despues,</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>       <span class="at">paired =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>       <span class="at">alternative =</span> <span class="st">"two.sided"</span>,</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">conf.level =</span> <span class="fl">0.95</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Paired t-test
+
+data:  antes and despues
+t = 8.5152, df = 14, p-value = 6.574e-07
+alternative hypothesis: true mean difference is not equal to 0
+95 percent confidence interval:
+ 5.436353 9.096980
+sample estimates:
+mean difference 
+       7.266667 </code></pre>
+</div>
+</div>
+<p>La estimación positiva representa <code>antes - después</code>. Por tanto, un intervalo completamente positivo indica que la glucemia media disminuyó después del tratamiento.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Advertencia
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>No se deben analizar estos datos con una prueba t para muestras independientes. Hacerlo ignora la correspondencia entre pacientes y modifica incorrectamente el error típico.</p>
+</div>
+</div>
+</section>
+<section id="alternativas-cuando-la-normalidad-es-dudosa" class="level1" data-number="17">
+<h1 data-number="17"><span class="header-section-number">17</span> Alternativas cuando la normalidad es dudosa</h1>
+<p>Las pruebas t son bastante robustas con muestras moderadas y distribuciones no extremadamente asimétricas. No obstante, con muestras pequeñas, valores extremos o distribuciones muy sesgadas, conviene valorar:</p>
+<ul>
+<li>Una transformación científicamente interpretable, por ejemplo el logaritmo para concentraciones positivas con asimetría multiplicativa.</li>
+<li>Un intervalo bootstrap para la diferencia de medias.</li>
+<li>La prueba de permutación apropiada al diseño.</li>
+<li>La prueba de Wilcoxon para datos emparejados o la prueba de Mann-Whitney para grupos independientes, entendiendo que no contrastan en general la igualdad de medias.</li>
+</ul>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Advertencia
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Mann-Whitney no es simplemente “la prueba no paramétrica para comparar medias”. Su interpretación depende de las distribuciones y, bajo supuestos adicionales, puede relacionarse con diferencias de localización.</p>
+</div>
+</div>
+</section>
+<section id="de-dos-grupos-a-varios-grupos" class="level1" data-number="18">
+<h1 data-number="18"><span class="header-section-number">18</span> De dos grupos a varios grupos</h1>
+<p>Si queremos comparar tres o más medias, realizar muchas pruebas t por parejas aumenta la probabilidad de cometer al menos un error de tipo I.</p>
+<p>Por ejemplo, con cuatro grupos hay</p>
+<p><span class="math display">\[
+\binom{4}{2}=6
+\]</span></p>
+<p>comparaciones por parejas. Si cada una usa <span class="math inline">\(\alpha=0.05\)</span> y fueran independientes, la probabilidad de al menos un falso positivo sería</p>
+<p><span class="math display">\[
+1-(1-0.05)^6\approx 0.265.
+\]</span></p>
+<p>El <strong>análisis de la varianza</strong>, ANOVA, permite realizar primero una prueba global de igualdad de medias.</p>
+</section>
+<section id="anova-de-un-factor" class="level1" data-number="19">
+<h1 data-number="19"><span class="header-section-number">19</span> ANOVA de un factor</h1>
+<p>Supongamos que tenemos <span class="math inline">\(k\)</span> grupos independientes. Para el grupo <span class="math inline">\(j\)</span>:</p>
+<ul>
+<li><span class="math inline">\(n_j\)</span> es el tamaño muestral.</li>
+<li><span class="math inline">\(\overline{X}_j\)</span> es la media muestral.</li>
+<li><span class="math inline">\(\mu_j\)</span> es la media poblacional.</li>
+</ul>
+<p>El ANOVA de un factor contrasta</p>
+<p><span class="math display">\[
+H_0:\mu_1=\mu_2=\cdots=\mu_k
+\]</span></p>
+<p>frente a</p>
+<p><span class="math display">\[
+H_1:\text{al menos una media poblacional es diferente}.
+\]</span></p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Importante
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Rechazar la hipótesis nula del ANOVA no indica qué grupos difieren. Solo concluye que los datos no son compatibles con la igualdad de todas las medias. Para localizar las diferencias se necesitan comparaciones planificadas o procedimientos post hoc.</p>
+</div>
+</div>
+</section>
+<section id="descomposición-de-la-variabilidad" class="level1" data-number="20">
+<h1 data-number="20"><span class="header-section-number">20</span> Descomposición de la variabilidad</h1>
+<p>Sea <span class="math inline">\(X_{ij}\)</span> la observación <span class="math inline">\(i\)</span> del grupo <span class="math inline">\(j\)</span>, <span class="math inline">\(\overline{X}_j\)</span> la media de su grupo y <span class="math inline">\(\overline{X}\)</span> la media global. La variabilidad total se descompone en:</p>
+<p><span class="math display">\[
+SS_{Total}=SS_{Entre}+SS_{Dentro},
+\]</span></p>
+<p>donde</p>
+<p><span class="math display">\[
+SS_{Total}=\sum_{j=1}^k\sum_{i=1}^{n_j}
+(X_{ij}-\overline{X})^2,
+\]</span></p>
+<p><span class="math display">\[
+SS_{Entre}=\sum_{j=1}^k n_j
+(\overline{X}_j-\overline{X})^2,
+\]</span></p>
+<p>y</p>
+<p><span class="math display">\[
+SS_{Dentro}=\sum_{j=1}^k\sum_{i=1}^{n_j}
+(X_{ij}-\overline{X}_j)^2.
+\]</span></p>
+<p>La suma de cuadrados entre grupos mide cuánto se separan las medias de grupo de la media global. La suma de cuadrados dentro de los grupos mide la dispersión de las observaciones alrededor de sus respectivas medias.</p>
+</section>
+<section id="la-tabla-anova" class="level1" data-number="21">
+<h1 data-number="21"><span class="header-section-number">21</span> La tabla ANOVA</h1>
+<p>Las sumas de cuadrados se transforman en cuadrados medios dividiendo por sus grados de libertad:</p>
+<p><span class="math display">\[
+MS_{Entre}=\frac{SS_{Entre}}{k-1},
+\]</span></p>
+<p><span class="math display">\[
+MS_{Dentro}=\frac{SS_{Dentro}}{N-k},
+\]</span></p>
+<p>donde <span class="math inline">\(N=\sum_j n_j\)</span>.</p>
+<p>El estadístico ANOVA es</p>
+<p><span class="math display">\[
+F=\frac{MS_{Entre}}{MS_{Dentro}}.
+\]</span></p>
+<p>Bajo <span class="math inline">\(H_0\)</span> y los supuestos del modelo,</p>
+<p><span class="math display">\[
+F\sim F_{k-1,N-k}.
+\]</span></p>
+<p>Una tabla ANOVA típica tiene la forma:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fuente de variación</th>
+<th style="text-align: right;">Suma de cuadrados</th>
+<th style="text-align: right;">g.l.</th>
+<th style="text-align: right;">Cuadrado medio</th>
+<th style="text-align: right;"><span class="math inline">\(F\)</span></th>
+<th style="text-align: right;">p-valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Entre grupos</td>
+<td style="text-align: right;"><span class="math inline">\(SS_{Entre}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(k-1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(MS_{Entre}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(MS_{Entre}/MS_{Dentro}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(p\)</span></td>
+</tr>
+<tr class="even">
+<td>Dentro de grupos</td>
+<td style="text-align: right;"><span class="math inline">\(SS_{Dentro}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(N-k\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(MS_{Dentro}\)</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td>Total</td>
+<td style="text-align: right;"><span class="math inline">\(SS_{Total}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(N-1\)</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Nota
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>El nombre “análisis de la varianza” puede resultar extraño porque contrasta medias. La idea es comparar la variabilidad explicada por las diferencias entre medias con la variabilidad residual dentro de los grupos.</p>
+</div>
+</div>
+</section>
+<section id="modelo-lineal-del-anova" class="level1" data-number="22">
+<h1 data-number="22"><span class="header-section-number">22</span> Modelo lineal del ANOVA</h1>
+<p>El ANOVA de un factor puede escribirse como</p>
+<p><span class="math display">\[
+X_{ij}=\mu+\alpha_j+\varepsilon_{ij},
+\]</span></p>
+<p>donde:</p>
+<ul>
+<li><span class="math inline">\(\mu\)</span> es una media general.</li>
+<li><span class="math inline">\(\alpha_j\)</span> es el efecto del nivel <span class="math inline">\(j\)</span>.</li>
+<li><span class="math inline">\(\varepsilon_{ij}\)</span> es el error aleatorio.</li>
+</ul>
+<p>En el ANOVA clásico se supone</p>
+<p><span class="math display">\[
+\varepsilon_{ij}\overset{ind}{\sim}N(0,\sigma^2).
+\]</span></p>
+<p>Por tanto, los supuestos son:</p>
+<ol type="1">
+<li>Independencia de los errores.</li>
+<li>Normalidad aproximada de los errores dentro de cada grupo.</li>
+<li>Igualdad de varianzas poblacionales.</li>
+<li>Especificación adecuada del factor y del diseño.</li>
+</ol>
+<p>La independencia suele ser el supuesto más importante y no puede diagnosticarse únicamente con un gráfico. Depende de cómo se obtuvieron los datos.</p>
+</section>
+<section id="ejemplo-farmacéutico-3-cuatro-formulaciones" class="level1" data-number="23">
+<h1 data-number="23"><span class="header-section-number">23</span> Ejemplo farmacéutico 3: cuatro formulaciones</h1>
+<p>Un laboratorio compara la cantidad de principio activo liberada a los 30 minutos, en porcentaje, para cuatro formulaciones de un comprimido. Se analizan 10 comprimidos diferentes por formulación.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>liberacion <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="dv">72</span>, <span class="dv">75</span>, <span class="dv">74</span>, <span class="dv">71</span>, <span class="dv">76</span>, <span class="dv">73</span>, <span class="dv">75</span>, <span class="dv">74</span>, <span class="dv">72</span>, <span class="dv">77</span>,</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="dv">78</span>, <span class="dv">80</span>, <span class="dv">79</span>, <span class="dv">81</span>, <span class="dv">77</span>, <span class="dv">82</span>, <span class="dv">80</span>, <span class="dv">79</span>, <span class="dv">81</span>, <span class="dv">78</span>,</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="dv">84</span>, <span class="dv">86</span>, <span class="dv">85</span>, <span class="dv">87</span>, <span class="dv">83</span>, <span class="dv">88</span>, <span class="dv">86</span>, <span class="dv">85</span>, <span class="dv">84</span>, <span class="dv">87</span>,</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="dv">79</span>, <span class="dv">83</span>, <span class="dv">81</span>, <span class="dv">85</span>, <span class="dv">78</span>, <span class="dv">84</span>, <span class="dv">80</span>, <span class="dv">82</span>, <span class="dv">86</span>, <span class="dv">77</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>formulacion <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"F1"</span>, <span class="st">"F2"</span>, <span class="st">"F3"</span>, <span class="st">"F4"</span>), <span class="at">each =</span> <span class="dv">10</span>))</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>datos_formulacion <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(formulacion, liberacion)</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a><span class="fu">aggregate</span>(liberacion <span class="sc">~</span> formulacion, datos_formulacion,</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>          <span class="cf">function</span>(x) <span class="fu">c</span>(<span class="at">n =</span> <span class="fu">length</span>(x), <span class="at">media =</span> <span class="fu">mean</span>(x), <span class="at">sd =</span> <span class="fu">sd</span>(x)))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  formulacion liberacion.n liberacion.media liberacion.sd
+1          F1    10.000000        73.900000      1.911951
+2          F2    10.000000        79.500000      1.581139
+3          F3    10.000000        85.500000      1.581139
+4          F4    10.000000        81.500000      3.027650</code></pre>
+</div>
+</div>
+<p>Representamos los datos:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(liberacion <span class="sc">~</span> formulacion,</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">data =</span> datos_formulacion,</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">"Formulación"</span>,</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"Principio activo liberado a 30 min (%)"</span>,</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">"Liberación por formulación"</span>)</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="fu">stripchart</span>(liberacion <span class="sc">~</span> formulacion,</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>           <span class="at">data =</span> datos_formulacion,</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>           <span class="at">vertical =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>           <span class="at">method =</span> <span class="st">"jitter"</span>,</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>           <span class="at">pch =</span> <span class="dv">16</span>,</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>           <span class="at">add =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="t7B_ANOVA_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Ajustamos el ANOVA:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>modelo_anova <span class="ot">&lt;-</span> <span class="fu">aov</span>(liberacion <span class="sc">~</span> formulacion,</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>                    <span class="at">data =</span> datos_formulacion)</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(modelo_anova)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>            Df Sum Sq Mean Sq F value   Pr(&gt;F)    
+formulacion  3  699.2  233.07   52.31 3.33e-13 ***
+Residuals   36  160.4    4.46                     
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+<p>La tabla muestra:</p>
+<ul>
+<li>Los grados de libertad del factor y de los residuos.</li>
+<li>Las sumas de cuadrados.</li>
+<li>Los cuadrados medios.</li>
+<li>El estadístico <span class="math inline">\(F\)</span>.</li>
+<li>El p-valor de la prueba global.</li>
+</ul>
+<p>También podemos obtener manualmente algunos componentes:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>tabla_anova <span class="ot">&lt;-</span> <span class="fu">anova</span>(modelo_anova)</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>tabla_anova</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Analysis of Variance Table
+
+Response: liberacion
+            Df Sum Sq Mean Sq F value    Pr(&gt;F)    
+formulacion  3  699.2 233.067  52.309 3.335e-13 ***
+Residuals   36  160.4   4.456                      
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>SS_entre <span class="ot">&lt;-</span> tabla_anova[<span class="st">"formulacion"</span>, <span class="st">"Sum Sq"</span>]</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>SS_dentro <span class="ot">&lt;-</span> tabla_anova[<span class="st">"Residuals"</span>, <span class="st">"Sum Sq"</span>]</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>SS_total <span class="ot">&lt;-</span> SS_entre <span class="sc">+</span> SS_dentro</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">SS_entre =</span> SS_entre,</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">SS_dentro =</span> SS_dentro,</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">SS_total =</span> SS_total)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> SS_entre SS_dentro  SS_total 
+    699.2     160.4     859.6 </code></pre>
+</div>
+</div>
+</section>
+<section id="diagnóstico-del-anova" class="level1" data-number="24">
+<h1 data-number="24"><span class="header-section-number">24</span> Diagnóstico del ANOVA</h1>
+<p>Los residuos son</p>
+<p><span class="math display">\[
+e_{ij}=X_{ij}-\widehat{X}_{ij}.
+\]</span></p>
+<p>En un ANOVA de un factor, el valor ajustado de una observación es la media de su grupo. Conviene examinar:</p>
+<ul>
+<li>Residuos frente a valores ajustados, para detectar cambios de dispersión y patrones.</li>
+<li>Gráfico Q-Q de residuos, para valorar desviaciones fuertes de la normalidad.</li>
+<li>Observaciones influyentes o valores extremos.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(modelo_anova, <span class="at">which =</span> <span class="dv">1</span>)</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(modelo_anova, <span class="at">which =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="t7B_ANOVA_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>La prueba de Levene puede usarse como complemento:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(car)</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="fu">leveneTest</span>(liberacion <span class="sc">~</span> formulacion, <span class="at">data =</span> datos_formulacion)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Advertencia
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>No conviene usar pruebas de normalidad de forma mecánica. Con muestras pequeñas tienen poca potencia y con muestras muy grandes detectan desviaciones irrelevantes. Los gráficos, el diseño, la presencia de valores extremos y la robustez del procedimiento deben considerarse conjuntamente.</p>
+</div>
+</div>
+</section>
+<section id="comparaciones-post-hoc" class="level1" data-number="25">
+<h1 data-number="25"><span class="header-section-number">25</span> Comparaciones post hoc</h1>
+<p>Si el ANOVA global rechaza la igualdad de medias y queremos comparar todas las parejas, puede utilizarse el procedimiento de Tukey. Este controla la tasa de error familiar para el conjunto de comparaciones por parejas.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">TukeyHSD</span>(modelo_anova, <span class="at">conf.level =</span> <span class="fl">0.95</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = liberacion ~ formulacion, data = datos_formulacion)
+
+$formulacion
+      diff        lwr       upr     p adj
+F2-F1  5.6  3.0576291  8.142371 0.0000050
+F3-F1 11.6  9.0576291 14.142371 0.0000000
+F4-F1  7.6  5.0576291 10.142371 0.0000000
+F3-F2  6.0  3.4576291  8.542371 0.0000014
+F4-F2  2.0 -0.5423709  4.542371 0.1665666
+F4-F3 -4.0 -6.5423709 -1.457629 0.0008301</code></pre>
+</div>
+</div>
+<p>Para cada pareja se obtiene:</p>
+<ul>
+<li>La diferencia estimada de medias.</li>
+<li>Los extremos del intervalo de confianza simultáneo.</li>
+<li>Un p-valor ajustado.</li>
+</ul>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Importante
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Las comparaciones deben elegirse según la pregunta científica:</p>
+<ul>
+<li><strong>Tukey</strong>: todas las parejas de medias.</li>
+<li><strong>Dunnett</strong>: varios tratamientos frente a un control.</li>
+<li><strong>Contrastes planificados</strong>: comparaciones concretas definidas antes del análisis.</li>
+<li><strong>Holm</strong>: ajuste flexible para una familia de pruebas especificada.</li>
+</ul>
+</div>
+</div>
+<p>En un ensayo con un placebo y tres dosis de un fármaco, Dunnett suele ser más adecuado que comparar todas las parejas si la pregunta principal es qué dosis difieren del placebo.</p>
+</section>
+<section id="tamaños-del-efecto-en-anova" class="level1" data-number="26">
+<h1 data-number="26"><span class="header-section-number">26</span> Tamaños del efecto en ANOVA</h1>
+<p>Una medida habitual es eta cuadrado:</p>
+<p><span class="math display">\[
+\eta^2=\frac{SS_{Entre}}{SS_{Total}}.
+\]</span></p>
+<p>Representa la proporción de variabilidad total asociada al factor en la muestra.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>eta2 <span class="ot">&lt;-</span> SS_entre <span class="sc">/</span> SS_total</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>eta2</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.8134016</code></pre>
+</div>
+</div>
+<p>Omega cuadrado corrige parcialmente el sesgo de eta cuadrado:</p>
+<p><span class="math display">\[
+\omega^2=
+\frac{SS_{Entre}-(k-1)MS_{Dentro}}
+{SS_{Total}+MS_{Dentro}}.
+\]</span></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>k <span class="ot">&lt;-</span> <span class="fu">nlevels</span>(datos_formulacion<span class="sc">$</span>formulacion)</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>MS_dentro <span class="ot">&lt;-</span> tabla_anova[<span class="st">"Residuals"</span>, <span class="st">"Mean Sq"</span>]</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>omega2 <span class="ot">&lt;-</span> (SS_entre <span class="sc">-</span> (k <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> MS_dentro) <span class="sc">/</span></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>          (SS_total <span class="sc">+</span> MS_dentro)</span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>omega2</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.7937375</code></pre>
+</div>
+</div>
+<p>Estas medidas no sustituyen las diferencias entre formulaciones ni sus intervalos. Una proporción de varianza puede ser estadísticamente clara pero poco relevante desde el punto de vista farmacéutico.</p>
+</section>
+<section id="anova-de-welch" class="level1" data-number="27">
+<h1 data-number="27"><span class="header-section-number">27</span> ANOVA de Welch</h1>
+<p>Si los grupos son independientes pero las varianzas son diferentes, puede utilizarse el ANOVA de Welch. No requiere homogeneidad de varianzas y ajusta los grados de libertad.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">oneway.test</span>(liberacion <span class="sc">~</span> formulacion,</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>            <span class="at">data =</span> datos_formulacion,</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>            <span class="at">var.equal =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    One-way analysis of means (not assuming equal variances)
+
+data:  liberacion and formulacion
+F = 69.975, num df = 3.000, denom df = 19.644, p-value = 1.149e-10</code></pre>
+</div>
+</div>
+<p>Si el ANOVA de Welch es significativo, las comparaciones posteriores deben ser compatibles con varianzas desiguales. Un procedimiento habitual es Games-Howell, disponible en paquetes como <code>rstatix</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rstatix)</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="fu">games_howell_test</span>(datos_formulacion,</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>                  liberacion <span class="sc">~</span> formulacion)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Regla práctica:</p>
+<ul>
+<li>Varianzas razonablemente iguales: ANOVA clásico y Tukey.</li>
+<li>Varianzas diferentes: ANOVA de Welch y Games-Howell.</li>
+<li>Comparaciones contra un control: valorar Dunnett.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="relación-entre-la-prueba-t-y-el-anova" class="level1" data-number="28">
+<h1 data-number="28"><span class="header-section-number">28</span> Relación entre la prueba t y el ANOVA</h1>
+<p>Cuando solo hay dos grupos independientes y se usa el mismo supuesto de varianzas, la prueba t bilateral y el ANOVA de un factor son equivalentes:</p>
+<p><span class="math display">\[
+F=t^2.
+\]</span></p>
+<p>Tienen el mismo p-valor. El signo de <span class="math inline">\(t\)</span> indica la dirección de la diferencia; <span class="math inline">\(F\)</span>, al ser un cuadrado, no la conserva.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>solo_dos <span class="ot">&lt;-</span> <span class="fu">subset</span>(datos_disolucion, metodo <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>))</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>t_student <span class="ot">&lt;-</span> <span class="fu">t.test</span>(tiempo <span class="sc">~</span> metodo,</span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>                    <span class="at">data =</span> solo_dos,</span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>                    <span class="at">var.equal =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>anova_dos <span class="ot">&lt;-</span> <span class="fu">aov</span>(tiempo <span class="sc">~</span> metodo, <span class="at">data =</span> solo_dos)</span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">t_cuadrado =</span> <span class="fu">unname</span>(t_student<span class="sc">$</span>statistic<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">F_ANOVA =</span> <span class="fu">unname</span>(<span class="fu">summary</span>(anova_dos)[[<span class="dv">1</span>]][<span class="st">"metodo"</span>, <span class="st">"F value"</span>]))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>t_cuadrado    F_ANOVA 
+   30.1637    30.1637 </code></pre>
+</div>
+</div>
+</section>
+<section id="ejemplo-farmacéutico-4-tres-dosis-y-un-control" class="level1" data-number="29">
+<h1 data-number="29"><span class="header-section-number">29</span> Ejemplo farmacéutico 4: tres dosis y un control</h1>
+<p>Se compara la reducción de presión arterial sistólica tras ocho semanas entre un grupo placebo y tres dosis de un antihipertensivo. El objetivo principal es valorar cada dosis frente al placebo.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>grupo <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Placebo"</span>, <span class="st">"Dosis_5"</span>, <span class="st">"Dosis_10"</span>, <span class="st">"Dosis_20"</span>),</span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>                    <span class="at">each =</span> <span class="dv">18</span>),</span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>                <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Placebo"</span>, <span class="st">"Dosis_5"</span>, <span class="st">"Dosis_10"</span>, <span class="st">"Dosis_20"</span>))</span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>reduccion <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rnorm</span>(<span class="dv">18</span>, <span class="at">mean =</span> <span class="dv">3</span>,  <span class="at">sd =</span> <span class="dv">5</span>),</span>
+<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rnorm</span>(<span class="dv">18</span>, <span class="at">mean =</span> <span class="dv">6</span>,  <span class="at">sd =</span> <span class="dv">5</span>),</span>
+<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rnorm</span>(<span class="dv">18</span>, <span class="at">mean =</span> <span class="dv">10</span>, <span class="at">sd =</span> <span class="dv">5</span>),</span>
+<span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rnorm</span>(<span class="dv">18</span>, <span class="at">mean =</span> <span class="dv">13</span>, <span class="at">sd =</span> <span class="dv">6</span>)</span>
+<span id="cb42-12"><a href="#cb42-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb42-13"><a href="#cb42-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-14"><a href="#cb42-14" aria-hidden="true" tabindex="-1"></a>datos_dosis <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(grupo, reduccion)</span>
+<span id="cb42-15"><a href="#cb42-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-16"><a href="#cb42-16" aria-hidden="true" tabindex="-1"></a><span class="fu">aggregate</span>(reduccion <span class="sc">~</span> grupo, datos_dosis,</span>
+<span id="cb42-17"><a href="#cb42-17" aria-hidden="true" tabindex="-1"></a>          <span class="cf">function</span>(x) <span class="fu">c</span>(<span class="at">media =</span> <span class="fu">mean</span>(x), <span class="at">sd =</span> <span class="fu">sd</span>(x), <span class="at">n =</span> <span class="fu">length</span>(x)))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     grupo reduccion.media reduccion.sd reduccion.n
+1  Placebo       0.8459291    4.8876473  18.0000000
+2  Dosis_5       7.8456441    4.6655540  18.0000000
+3 Dosis_10       9.5665567    4.2338739  18.0000000
+4 Dosis_20      10.5375747    4.6081315  18.0000000</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Nota
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Este ejemplo usa datos simulados únicamente con fines docentes. En un análisis real deben emplearse los datos observados y un plan estadístico definido antes de conocer los resultados.</p>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>modelo_dosis <span class="ot">&lt;-</span> <span class="fu">aov</span>(reduccion <span class="sc">~</span> grupo, <span class="at">data =</span> datos_dosis)</span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(modelo_dosis)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>            Df Sum Sq Mean Sq F value   Pr(&gt;F)    
+grupo        3   1036   345.2   16.28 4.46e-08 ***
+Residuals   68   1442    21.2                     
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu">TukeyHSD</span>(modelo_dosis)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = reduccion ~ grupo, data = datos_dosis)
+
+$grupo
+                      diff       lwr       upr     p adj
+Dosis_5-Placebo   6.999715  2.957127 11.042303 0.0001268
+Dosis_10-Placebo  8.720628  4.678040 12.763215 0.0000018
+Dosis_20-Placebo  9.691646  5.649058 13.734233 0.0000001
+Dosis_10-Dosis_5  1.720913 -2.321675  5.763500 0.6778372
+Dosis_20-Dosis_5  2.691931 -1.350657  6.734518 0.3045264
+Dosis_20-Dosis_10 0.971018 -3.071570  5.013606 0.9211639</code></pre>
+</div>
+</div>
+<p>Tukey responde a todas las comparaciones por parejas, pero incluye comparaciones entre dosis que quizá no forman parte del objetivo principal. Para contrastes frente al placebo puede utilizarse Dunnett con el paquete <code>multcomp</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(multcomp)</span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>comparaciones_control <span class="ot">&lt;-</span> <span class="fu">glht</span>(modelo_dosis,</span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">linfct =</span> <span class="fu">mcp</span>(<span class="at">grupo =</span> <span class="st">"Dunnett"</span>))</span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(comparaciones_control)</span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a><span class="fu">confint</span>(comparaciones_control)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="cómo-informar-una-prueba-t" class="level1" data-number="30">
+<h1 data-number="30"><span class="header-section-number">30</span> Cómo informar una prueba t</h1>
+<p>Un informe debe incluir:</p>
+<ol type="1">
+<li>Diseño y grupos comparados.</li>
+<li>Estadísticos descriptivos por grupo: <span class="math inline">\(n\)</span>, media y desviación típica.</li>
+<li>Versión de la prueba: Student, Welch o emparejada.</li>
+<li>Diferencia de medias y su dirección.</li>
+<li>Intervalo de confianza.</li>
+<li>Estadístico <span class="math inline">\(t\)</span>, grados de libertad y p-valor.</li>
+<li>Tamaño del efecto cuando sea útil.</li>
+<li>Unidad de medida y significado farmacéutico.</li>
+</ol>
+<p>Una plantilla es:</p>
+<blockquote class="blockquote">
+<p>El tiempo medio de disolución fue de <strong>M1 min (DE = SD1)</strong> con el método A y de <strong>M2 min (DE = SD2)</strong> con el método B. La prueba t de Welch estimó una diferencia A−B de <strong>D min</strong>, IC-95% <strong>[LI, LS]</strong>, <span class="math inline">\(t(\nu)=T\)</span>, <span class="math inline">\(p=P\)</span>. La magnitud y relevancia del resultado deben interpretarse respecto del criterio de calidad establecido para la formulación.</p>
+</blockquote>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Advertencia
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>No escribáis “se aceptó la hipótesis nula” solo porque <span class="math inline">\(p\geq 0.05\)</span>. Es preferible decir “no se rechazó la hipótesis nula” y acompañarlo del intervalo de confianza, que muestra qué diferencias siguen siendo compatibles con los datos.</p>
+</div>
+</div>
+</section>
+<section id="cómo-informar-un-anova" class="level1" data-number="31">
+<h1 data-number="31"><span class="header-section-number">31</span> Cómo informar un ANOVA</h1>
+<p>Un informe ANOVA debe incluir:</p>
+<ol type="1">
+<li>Factor y variable respuesta.</li>
+<li>Número de grupos y tamaños muestrales.</li>
+<li>Medias y desviaciones típicas por grupo.</li>
+<li>Tipo de ANOVA: clásico o Welch.</li>
+<li>Estadístico <span class="math inline">\(F\)</span>, grados de libertad y p-valor.</li>
+<li>Tamaño del efecto.</li>
+<li>Comparaciones post hoc o contrastes planificados, con ajuste por multiplicidad.</li>
+<li>Diagnóstico de supuestos y posibles limitaciones.</li>
+</ol>
+<p>Una plantilla es:</p>
+<blockquote class="blockquote">
+<p>La liberación media difirió entre las cuatro formulaciones, <span class="math inline">\(F(3,36)=F\)</span>, <span class="math inline">\(p=P\)</span>, <span class="math inline">\(\eta^2=E\)</span>. Las comparaciones de Tukey mostraron que <strong>[grupos]</strong> presentaron diferencias, mientras que <strong>[grupos]</strong> no mostraron evidencia suficiente de diferencia. Las estimaciones se informaron con intervalos simultáneos del 95%.</p>
+</blockquote>
+</section>
+<section id="errores-frecuentes" class="level1" data-number="32">
+<h1 data-number="32"><span class="header-section-number">32</span> Errores frecuentes</h1>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>1. Elegir independencia o emparejamiento mirando los datos
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>El emparejamiento lo determina el diseño. Dos mediciones del mismo paciente son dependientes aunque la correlación observada sea pequeña.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>2. Usar Student después de “aceptar” igualdad de varianzas
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Una prueba de Levene no demuestra igualdad. Si hay dudas, Welch suele ser una opción adecuada.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>3. Interpretar <span class="math inline">\(p&gt;0.05\)</span> como equivalencia
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Demostrar equivalencia requiere márgenes de equivalencia definidos previamente y una prueba específica, como TOST, no una prueba t convencional no significativa.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>4. Confundir significación estadística con relevancia clínica
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Una reducción media de 1 mmHg puede resultar estadísticamente significativa con una muestra enorme y, aun así, no ser farmacológicamente importante.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>5. Hacer muchas pruebas t sin corrección
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La multiplicidad eleva el riesgo de falsos positivos. Deben utilizarse ANOVA, contrastes planificados o ajustes como Holm, Tukey o Dunnett.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>6. Ignorar la unidad experimental
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Medir varias tabletas del mismo lote no siempre equivale a disponer de lotes independientes. Si el tratamiento se aplicó por lote, el lote puede ser la unidad experimental. Tratar réplicas técnicas como independientes produce pseudorreplicación.</p>
+</div>
+</div>
+</section>
+<section id="elección-rápida-del-método" class="level1" data-number="33">
+<h1 data-number="33"><span class="header-section-number">33</span> Elección rápida del método</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situación</th>
+<th>Método principal</th>
+<th>Observación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dos grupos independientes, varianzas no aseguradas</td>
+<td>t de Welch</td>
+<td>Buena opción por defecto</td>
+</tr>
+<tr class="even">
+<td>Dos grupos independientes, varianza común justificada</td>
+<td>t de Student</td>
+<td>Usa varianza agrupada</td>
+</tr>
+<tr class="odd">
+<td>Antes-después en los mismos sujetos</td>
+<td>t emparejada</td>
+<td>Analiza las diferencias</td>
+</tr>
+<tr class="even">
+<td>Tres o más grupos, varianzas similares</td>
+<td>ANOVA clásico</td>
+<td>Post hoc Tukey si procede</td>
+</tr>
+<tr class="odd">
+<td>Tres o más grupos, varianzas diferentes</td>
+<td>ANOVA de Welch</td>
+<td>Post hoc Games-Howell</td>
+</tr>
+<tr class="even">
+<td>Varios tratamientos frente a control</td>
+<td>ANOVA + Dunnett</td>
+<td>Evita comparaciones innecesarias</td>
+</tr>
+<tr class="odd">
+<td>Objetivo de demostrar equivalencia</td>
+<td>TOST</td>
+<td>Requiere margen clínico previo</td>
+</tr>
+<tr class="even">
+<td>Datos jerárquicos o repetidos</td>
+<td>Modelo mixto</td>
+<td>No ignorar paciente, lote o centro</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ejercicios" class="level1" data-number="34">
+<h1 data-number="34"><span class="header-section-number">34</span> Ejercicios</h1>
+<section id="ejercicio-1" class="level2" data-number="34.1">
+<h2 data-number="34.1" class="anchored" data-anchor-id="ejercicio-1"><span class="header-section-number">34.1</span> Ejercicio 1</h2>
+<p>Se comparan dos formulaciones de liberación prolongada. En 20 comprimidos de la formulación A se obtiene una liberación media a 12 horas del 81% con DE 6%. En 14 comprimidos de la formulación B, la media es 76% con DE 9%.</p>
+<ol type="1">
+<li>Identificad el parámetro de interés.</li>
+<li>Explicad por qué Welch puede ser preferible a Student.</li>
+<li>Calculad un IC-95% para <span class="math inline">\(\mu_A-\mu_B\)</span>.</li>
+<li>Interpretad el intervalo en puntos porcentuales.</li>
+</ol>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>media_A <span class="ot">&lt;-</span> <span class="dv">81</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>sd_A <span class="ot">&lt;-</span> <span class="dv">6</span></span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>n_A <span class="ot">&lt;-</span> <span class="dv">20</span></span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>media_B <span class="ot">&lt;-</span> <span class="dv">76</span></span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>sd_B <span class="ot">&lt;-</span> <span class="dv">9</span></span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a>n_B <span class="ot">&lt;-</span> <span class="dv">14</span></span>
+<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-8"><a href="#cb49-8" aria-hidden="true" tabindex="-1"></a>SE <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(sd_A<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> n_A <span class="sc">+</span> sd_B<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> n_B)</span>
+<span id="cb49-9"><a href="#cb49-9" aria-hidden="true" tabindex="-1"></a>nu <span class="ot">&lt;-</span> (sd_A<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> n_A <span class="sc">+</span> sd_B<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> n_B)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span></span>
+<span id="cb49-10"><a href="#cb49-10" aria-hidden="true" tabindex="-1"></a>  ((sd_A<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> n_A)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> (n_A <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb49-11"><a href="#cb49-11" aria-hidden="true" tabindex="-1"></a>   (sd_B<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> n_B)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> (n_B <span class="sc">-</span> <span class="dv">1</span>))</span>
+<span id="cb49-12"><a href="#cb49-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-13"><a href="#cb49-13" aria-hidden="true" tabindex="-1"></a>critico <span class="ot">&lt;-</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> nu)</span>
+<span id="cb49-14"><a href="#cb49-14" aria-hidden="true" tabindex="-1"></a>diferencia <span class="ot">&lt;-</span> media_A <span class="sc">-</span> media_B</span>
+<span id="cb49-15"><a href="#cb49-15" aria-hidden="true" tabindex="-1"></a>IC <span class="ot">&lt;-</span> diferencia <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>) <span class="sc">*</span> critico <span class="sc">*</span> SE</span>
+<span id="cb49-16"><a href="#cb49-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-17"><a href="#cb49-17" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">diferencia =</span> diferencia, <span class="at">SE =</span> SE, <span class="at">gl =</span> nu,</span>
+<span id="cb49-18"><a href="#cb49-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">inferior =</span> IC[<span class="dv">1</span>], <span class="at">superior =</span> IC[<span class="dv">2</span>])</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>diferencia         SE         gl   inferior   superior 
+ 5.0000000  2.7542175 20.9591449 -0.7283888 10.7283888 </code></pre>
+</div>
+</div>
+</section>
+<section id="ejercicio-2" class="level2" data-number="34.2">
+<h2 data-number="34.2" class="anchored" data-anchor-id="ejercicio-2"><span class="header-section-number">34.2</span> Ejercicio 2</h2>
+<p>Doce pacientes registran su intensidad de dolor, en una escala de 0 a 10, antes y después de recibir un analgésico.</p>
+<ol type="1">
+<li>¿Las muestras son independientes o emparejadas?</li>
+<li>¿Sobre qué variable debe comprobarse la normalidad aproximada?</li>
+<li>¿Qué significa una diferencia media <code>antes - después</code> positiva?</li>
+<li>¿Qué procedimiento alternativo consideraríais si las diferencias contienen valores extremos severos?</li>
+</ol>
+</section>
+<section id="ejercicio-3" class="level2" data-number="34.3">
+<h2 data-number="34.3" class="anchored" data-anchor-id="ejercicio-3"><span class="header-section-number">34.3</span> Ejercicio 3</h2>
+<p>Un estudio compara la concentración máxima <span class="math inline">\(C_{max}\)</span> obtenida con cuatro formulaciones. El ANOVA produce <span class="math inline">\(F(3,76)=5.42\)</span> y <span class="math inline">\(p=0.002\)</span>.</p>
+<ol type="1">
+<li>¿Puede concluirse que todas las formulaciones difieren entre sí?</li>
+<li>¿Qué afirma exactamente la prueba global?</li>
+<li>¿Qué método usaríais para todas las comparaciones por parejas si las varianzas son homogéneas?</li>
+<li>¿Qué usaríais si las varianzas son claramente diferentes?</li>
+</ol>
+</section>
+<section id="ejercicio-4" class="level2" data-number="34.4">
+<h2 data-number="34.4" class="anchored" data-anchor-id="ejercicio-4"><span class="header-section-number">34.4</span> Ejercicio 4</h2>
+<p>En un ensayo, tres dosis se comparan con placebo. El investigador realiza seis pruebas t sin ajuste y destaca únicamente la de menor p-valor.</p>
+<ol type="1">
+<li>Explicad el problema de multiplicidad.</li>
+<li>Proponed un análisis global.</li>
+<li>Proponed un método de comparación especialmente adecuado si solo interesan las tres comparaciones contra placebo.</li>
+</ol>
+</section>
+</section>
+<section id="resumen" class="level1" data-number="35">
+<h1 data-number="35"><span class="header-section-number">35</span> Resumen</h1>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Importante
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>La prueba t de dos grupos contrasta una diferencia de medias respecto de un valor, normalmente 0.</li>
+<li>El diseño determina si las muestras son independientes o emparejadas.</li>
+<li>Welch evita suponer igualdad de varianzas y suele ser una buena opción por defecto para grupos independientes.</li>
+<li>La prueba emparejada es una prueba t de una muestra aplicada a las diferencias individuales.</li>
+<li>El ANOVA contrasta globalmente la igualdad de tres o más medias mediante el cociente entre variabilidad entre grupos y variabilidad residual.</li>
+<li>Una tabla ANOVA contiene sumas de cuadrados, grados de libertad, cuadrados medios, el estadístico <span class="math inline">\(F\)</span> y el p-valor.</li>
+<li>Un ANOVA significativo necesita comparaciones posteriores o contrastes planificados para localizar las diferencias.</li>
+<li>Deben informarse estimaciones, intervalos de confianza, tamaños del efecto y relevancia farmacéutica, no solo p-valores.</li>
+<li>La independencia, la unidad experimental y la ausencia de pseudorreplicación son más importantes que una aplicación mecánica de pruebas de supuestos.</li>
+</ul>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/Cruzalirio\.github\.io\/Farmacia");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation column-body">
+  <div class="nav-page nav-page-previous">
+      <a href="./t7_ch.html" class="pagination-link" aria-label="Contrastes de hipótesis">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Contrastes de hipótesis</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./t8_errores.html" class="pagination-link" aria-label="Manejo de errores de medición">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Manejo de errores de medición</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Matématicas y Estadística para Farmacia</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/Cruzalirio/Farmacia/edit/main/t7B_ANOVA.qmd" class="toc-action"><i class="bi bi-github"></i>Editar esta página</a></li><li><a href="https://github.com/Cruzalirio/Farmacia/issues/new" class="toc-action"><i class="bi empty"></i>Informar sobre problema</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>Este libro se ha creado con <a href="https://quarto.org/">Quarto</a>.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
