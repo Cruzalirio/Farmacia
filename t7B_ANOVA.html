@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>8&nbsp; Comparar dos grupos – Matemáticas y Estadística Farmacia</title>
+<title>8&nbsp; Tablas ANOVA y prueba t – Matemáticas y Estadística Farmacia</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -153,7 +153,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./t7B_ANOVA.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Comparar dos grupos</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./t7B_ANOVA.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Tablas ANOVA y prueba t</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
@@ -237,7 +237,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./t7B_ANOVA.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Comparar dos grupos</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Tablas ANOVA y prueba t</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -262,49 +262,50 @@ window.Quarto = {
     <h2 id="toc-title">Tabla de contenidos</h2>
    
   <ul>
-  <li><a href="#la-lógica-de-una-prueba-de-hipótesis" id="toc-la-lógica-de-una-prueba-de-hipótesis" class="nav-link active" data-scroll-target="#la-lógica-de-una-prueba-de-hipótesis"><span class="header-section-number">9</span> La lógica de una prueba de hipótesis</a>
+  <li><a href="#comparar-dos-grupos" id="toc-comparar-dos-grupos" class="nav-link active" data-scroll-target="#comparar-dos-grupos"><span class="header-section-number">8.1</span> Comparar dos grupos</a></li>
+  <li><a href="#la-lógica-de-una-prueba-de-hipótesis" id="toc-la-lógica-de-una-prueba-de-hipótesis" class="nav-link" data-scroll-target="#la-lógica-de-una-prueba-de-hipótesis"><span class="header-section-number">8.2</span> La lógica de una prueba de hipótesis</a>
   <ul class="collapse">
-  <li><a href="#el-estadístico-de-contraste" id="toc-el-estadístico-de-contraste" class="nav-link" data-scroll-target="#el-estadístico-de-contraste"><span class="header-section-number">9.1</span> El estadístico de contraste</a></li>
-  <li><a href="#el-p-valor" id="toc-el-p-valor" class="nav-link" data-scroll-target="#el-p-valor"><span class="header-section-number">9.2</span> El p-valor</a></li>
+  <li><a href="#el-estadístico-de-contraste" id="toc-el-estadístico-de-contraste" class="nav-link" data-scroll-target="#el-estadístico-de-contraste"><span class="header-section-number">8.2.1</span> El estadístico de contraste</a></li>
+  <li><a href="#el-p-valor" id="toc-el-p-valor" class="nav-link" data-scroll-target="#el-p-valor"><span class="header-section-number">8.2.2</span> El p-valor</a></li>
   </ul></li>
-  <li><a href="#prueba-t-para-dos-muestras-independientes" id="toc-prueba-t-para-dos-muestras-independientes" class="nav-link" data-scroll-target="#prueba-t-para-dos-muestras-independientes"><span class="header-section-number">10</span> Prueba t para dos muestras independientes</a>
+  <li><a href="#prueba-t-para-dos-muestras-independientes" id="toc-prueba-t-para-dos-muestras-independientes" class="nav-link" data-scroll-target="#prueba-t-para-dos-muestras-independientes"><span class="header-section-number">8.3</span> Prueba t para dos muestras independientes</a>
   <ul class="collapse">
-  <li><a href="#supuestos-generales" id="toc-supuestos-generales" class="nav-link" data-scroll-target="#supuestos-generales"><span class="header-section-number">10.1</span> Supuestos generales</a></li>
+  <li><a href="#supuestos-generales" id="toc-supuestos-generales" class="nav-link" data-scroll-target="#supuestos-generales"><span class="header-section-number">8.3.1</span> Supuestos generales</a></li>
   </ul></li>
-  <li><a href="#prueba-t-de-student-con-varianzas-iguales" id="toc-prueba-t-de-student-con-varianzas-iguales" class="nav-link" data-scroll-target="#prueba-t-de-student-con-varianzas-iguales"><span class="header-section-number">11</span> Prueba t de Student con varianzas iguales</a>
+  <li><a href="#prueba-t-de-student-con-varianzas-iguales" id="toc-prueba-t-de-student-con-varianzas-iguales" class="nav-link" data-scroll-target="#prueba-t-de-student-con-varianzas-iguales"><span class="header-section-number">8.4</span> Prueba t de Student con varianzas iguales</a>
   <ul class="collapse">
-  <li><a href="#cuándo-es-razonable-suponer-varianzas-iguales" id="toc-cuándo-es-razonable-suponer-varianzas-iguales" class="nav-link" data-scroll-target="#cuándo-es-razonable-suponer-varianzas-iguales"><span class="header-section-number">11.1</span> ¿Cuándo es razonable suponer varianzas iguales?</a></li>
+  <li><a href="#cuándo-es-razonable-suponer-varianzas-iguales" id="toc-cuándo-es-razonable-suponer-varianzas-iguales" class="nav-link" data-scroll-target="#cuándo-es-razonable-suponer-varianzas-iguales"><span class="header-section-number">8.4.1</span> ¿Cuándo es razonable suponer varianzas iguales?</a></li>
   </ul></li>
-  <li><a href="#prueba-t-de-welch" id="toc-prueba-t-de-welch" class="nav-link" data-scroll-target="#prueba-t-de-welch"><span class="header-section-number">12</span> Prueba t de Welch</a></li>
-  <li><a href="#ejemplo-farmacéutico-1-tiempo-de-disolución" id="toc-ejemplo-farmacéutico-1-tiempo-de-disolución" class="nav-link" data-scroll-target="#ejemplo-farmacéutico-1-tiempo-de-disolución"><span class="header-section-number">13</span> Ejemplo farmacéutico 1: tiempo de disolución</a></li>
-  <li><a href="#tamaño-del-efecto-para-dos-grupos" id="toc-tamaño-del-efecto-para-dos-grupos" class="nav-link" data-scroll-target="#tamaño-del-efecto-para-dos-grupos"><span class="header-section-number">14</span> Tamaño del efecto para dos grupos</a></li>
-  <li><a href="#prueba-t-para-muestras-emparejadas" id="toc-prueba-t-para-muestras-emparejadas" class="nav-link" data-scroll-target="#prueba-t-para-muestras-emparejadas"><span class="header-section-number">15</span> Prueba t para muestras emparejadas</a></li>
-  <li><a href="#ejemplo-farmacéutico-2-glucemia-antes-y-después" id="toc-ejemplo-farmacéutico-2-glucemia-antes-y-después" class="nav-link" data-scroll-target="#ejemplo-farmacéutico-2-glucemia-antes-y-después"><span class="header-section-number">16</span> Ejemplo farmacéutico 2: glucemia antes y después</a></li>
-  <li><a href="#alternativas-cuando-la-normalidad-es-dudosa" id="toc-alternativas-cuando-la-normalidad-es-dudosa" class="nav-link" data-scroll-target="#alternativas-cuando-la-normalidad-es-dudosa"><span class="header-section-number">17</span> Alternativas cuando la normalidad es dudosa</a></li>
-  <li><a href="#de-dos-grupos-a-varios-grupos" id="toc-de-dos-grupos-a-varios-grupos" class="nav-link" data-scroll-target="#de-dos-grupos-a-varios-grupos"><span class="header-section-number">18</span> De dos grupos a varios grupos</a></li>
-  <li><a href="#anova-de-un-factor" id="toc-anova-de-un-factor" class="nav-link" data-scroll-target="#anova-de-un-factor"><span class="header-section-number">19</span> ANOVA de un factor</a></li>
-  <li><a href="#descomposición-de-la-variabilidad" id="toc-descomposición-de-la-variabilidad" class="nav-link" data-scroll-target="#descomposición-de-la-variabilidad"><span class="header-section-number">20</span> Descomposición de la variabilidad</a></li>
-  <li><a href="#la-tabla-anova" id="toc-la-tabla-anova" class="nav-link" data-scroll-target="#la-tabla-anova"><span class="header-section-number">21</span> La tabla ANOVA</a></li>
-  <li><a href="#modelo-lineal-del-anova" id="toc-modelo-lineal-del-anova" class="nav-link" data-scroll-target="#modelo-lineal-del-anova"><span class="header-section-number">22</span> Modelo lineal del ANOVA</a></li>
-  <li><a href="#ejemplo-farmacéutico-3-cuatro-formulaciones" id="toc-ejemplo-farmacéutico-3-cuatro-formulaciones" class="nav-link" data-scroll-target="#ejemplo-farmacéutico-3-cuatro-formulaciones"><span class="header-section-number">23</span> Ejemplo farmacéutico 3: cuatro formulaciones</a></li>
-  <li><a href="#diagnóstico-del-anova" id="toc-diagnóstico-del-anova" class="nav-link" data-scroll-target="#diagnóstico-del-anova"><span class="header-section-number">24</span> Diagnóstico del ANOVA</a></li>
-  <li><a href="#comparaciones-post-hoc" id="toc-comparaciones-post-hoc" class="nav-link" data-scroll-target="#comparaciones-post-hoc"><span class="header-section-number">25</span> Comparaciones post hoc</a></li>
-  <li><a href="#tamaños-del-efecto-en-anova" id="toc-tamaños-del-efecto-en-anova" class="nav-link" data-scroll-target="#tamaños-del-efecto-en-anova"><span class="header-section-number">26</span> Tamaños del efecto en ANOVA</a></li>
-  <li><a href="#anova-de-welch" id="toc-anova-de-welch" class="nav-link" data-scroll-target="#anova-de-welch"><span class="header-section-number">27</span> ANOVA de Welch</a></li>
-  <li><a href="#relación-entre-la-prueba-t-y-el-anova" id="toc-relación-entre-la-prueba-t-y-el-anova" class="nav-link" data-scroll-target="#relación-entre-la-prueba-t-y-el-anova"><span class="header-section-number">28</span> Relación entre la prueba t y el ANOVA</a></li>
-  <li><a href="#ejemplo-farmacéutico-4-tres-dosis-y-un-control" id="toc-ejemplo-farmacéutico-4-tres-dosis-y-un-control" class="nav-link" data-scroll-target="#ejemplo-farmacéutico-4-tres-dosis-y-un-control"><span class="header-section-number">29</span> Ejemplo farmacéutico 4: tres dosis y un control</a></li>
-  <li><a href="#cómo-informar-una-prueba-t" id="toc-cómo-informar-una-prueba-t" class="nav-link" data-scroll-target="#cómo-informar-una-prueba-t"><span class="header-section-number">30</span> Cómo informar una prueba t</a></li>
-  <li><a href="#cómo-informar-un-anova" id="toc-cómo-informar-un-anova" class="nav-link" data-scroll-target="#cómo-informar-un-anova"><span class="header-section-number">31</span> Cómo informar un ANOVA</a></li>
-  <li><a href="#errores-frecuentes" id="toc-errores-frecuentes" class="nav-link" data-scroll-target="#errores-frecuentes"><span class="header-section-number">32</span> Errores frecuentes</a></li>
-  <li><a href="#elección-rápida-del-método" id="toc-elección-rápida-del-método" class="nav-link" data-scroll-target="#elección-rápida-del-método"><span class="header-section-number">33</span> Elección rápida del método</a></li>
-  <li><a href="#ejercicios" id="toc-ejercicios" class="nav-link" data-scroll-target="#ejercicios"><span class="header-section-number">34</span> Ejercicios</a>
+  <li><a href="#prueba-t-de-welch" id="toc-prueba-t-de-welch" class="nav-link" data-scroll-target="#prueba-t-de-welch"><span class="header-section-number">8.5</span> Prueba t de Welch</a></li>
+  <li><a href="#ejemplo-farmacéutico-1-tiempo-de-disolución" id="toc-ejemplo-farmacéutico-1-tiempo-de-disolución" class="nav-link" data-scroll-target="#ejemplo-farmacéutico-1-tiempo-de-disolución"><span class="header-section-number">8.6</span> Ejemplo farmacéutico 1: tiempo de disolución</a></li>
+  <li><a href="#tamaño-del-efecto-para-dos-grupos" id="toc-tamaño-del-efecto-para-dos-grupos" class="nav-link" data-scroll-target="#tamaño-del-efecto-para-dos-grupos"><span class="header-section-number">8.7</span> Tamaño del efecto para dos grupos</a></li>
+  <li><a href="#prueba-t-para-muestras-emparejadas" id="toc-prueba-t-para-muestras-emparejadas" class="nav-link" data-scroll-target="#prueba-t-para-muestras-emparejadas"><span class="header-section-number">8.8</span> Prueba t para muestras emparejadas</a></li>
+  <li><a href="#ejemplo-farmacéutico-2-glucemia-antes-y-después" id="toc-ejemplo-farmacéutico-2-glucemia-antes-y-después" class="nav-link" data-scroll-target="#ejemplo-farmacéutico-2-glucemia-antes-y-después"><span class="header-section-number">8.9</span> Ejemplo farmacéutico 2: glucemia antes y después</a></li>
+  <li><a href="#alternativas-cuando-la-normalidad-es-dudosa" id="toc-alternativas-cuando-la-normalidad-es-dudosa" class="nav-link" data-scroll-target="#alternativas-cuando-la-normalidad-es-dudosa"><span class="header-section-number">8.10</span> Alternativas cuando la normalidad es dudosa</a></li>
+  <li><a href="#de-dos-grupos-a-varios-grupos" id="toc-de-dos-grupos-a-varios-grupos" class="nav-link" data-scroll-target="#de-dos-grupos-a-varios-grupos"><span class="header-section-number">8.11</span> De dos grupos a varios grupos</a></li>
+  <li><a href="#anova-de-un-factor" id="toc-anova-de-un-factor" class="nav-link" data-scroll-target="#anova-de-un-factor"><span class="header-section-number">8.12</span> ANOVA de un factor</a></li>
+  <li><a href="#descomposición-de-la-variabilidad" id="toc-descomposición-de-la-variabilidad" class="nav-link" data-scroll-target="#descomposición-de-la-variabilidad"><span class="header-section-number">8.13</span> Descomposición de la variabilidad</a></li>
+  <li><a href="#la-tabla-anova" id="toc-la-tabla-anova" class="nav-link" data-scroll-target="#la-tabla-anova"><span class="header-section-number">8.14</span> La tabla ANOVA</a></li>
+  <li><a href="#modelo-lineal-del-anova" id="toc-modelo-lineal-del-anova" class="nav-link" data-scroll-target="#modelo-lineal-del-anova"><span class="header-section-number">8.15</span> Modelo lineal del ANOVA</a></li>
+  <li><a href="#ejemplo-farmacéutico-3-cuatro-formulaciones" id="toc-ejemplo-farmacéutico-3-cuatro-formulaciones" class="nav-link" data-scroll-target="#ejemplo-farmacéutico-3-cuatro-formulaciones"><span class="header-section-number">8.16</span> Ejemplo farmacéutico 3: cuatro formulaciones</a></li>
+  <li><a href="#diagnóstico-del-anova" id="toc-diagnóstico-del-anova" class="nav-link" data-scroll-target="#diagnóstico-del-anova"><span class="header-section-number">8.17</span> Diagnóstico del ANOVA</a></li>
+  <li><a href="#comparaciones-post-hoc" id="toc-comparaciones-post-hoc" class="nav-link" data-scroll-target="#comparaciones-post-hoc"><span class="header-section-number">8.18</span> Comparaciones post hoc</a></li>
+  <li><a href="#tamaños-del-efecto-en-anova" id="toc-tamaños-del-efecto-en-anova" class="nav-link" data-scroll-target="#tamaños-del-efecto-en-anova"><span class="header-section-number">8.19</span> Tamaños del efecto en ANOVA</a></li>
+  <li><a href="#anova-de-welch" id="toc-anova-de-welch" class="nav-link" data-scroll-target="#anova-de-welch"><span class="header-section-number">8.20</span> ANOVA de Welch</a></li>
+  <li><a href="#relación-entre-la-prueba-t-y-el-anova" id="toc-relación-entre-la-prueba-t-y-el-anova" class="nav-link" data-scroll-target="#relación-entre-la-prueba-t-y-el-anova"><span class="header-section-number">8.21</span> Relación entre la prueba t y el ANOVA</a></li>
+  <li><a href="#ejemplo-farmacéutico-4-tres-dosis-y-un-control" id="toc-ejemplo-farmacéutico-4-tres-dosis-y-un-control" class="nav-link" data-scroll-target="#ejemplo-farmacéutico-4-tres-dosis-y-un-control"><span class="header-section-number">8.22</span> Ejemplo farmacéutico 4: tres dosis y un control</a></li>
+  <li><a href="#cómo-informar-una-prueba-t" id="toc-cómo-informar-una-prueba-t" class="nav-link" data-scroll-target="#cómo-informar-una-prueba-t"><span class="header-section-number">8.23</span> Cómo informar una prueba t</a></li>
+  <li><a href="#cómo-informar-un-anova" id="toc-cómo-informar-un-anova" class="nav-link" data-scroll-target="#cómo-informar-un-anova"><span class="header-section-number">8.24</span> Cómo informar un ANOVA</a></li>
+  <li><a href="#errores-frecuentes" id="toc-errores-frecuentes" class="nav-link" data-scroll-target="#errores-frecuentes"><span class="header-section-number">8.25</span> Errores frecuentes</a></li>
+  <li><a href="#elección-rápida-del-método" id="toc-elección-rápida-del-método" class="nav-link" data-scroll-target="#elección-rápida-del-método"><span class="header-section-number">8.26</span> Elección rápida del método</a></li>
+  <li><a href="#ejercicios" id="toc-ejercicios" class="nav-link" data-scroll-target="#ejercicios"><span class="header-section-number">8.27</span> Ejercicios</a>
   <ul class="collapse">
-  <li><a href="#ejercicio-1" id="toc-ejercicio-1" class="nav-link" data-scroll-target="#ejercicio-1"><span class="header-section-number">34.1</span> Ejercicio 1</a></li>
-  <li><a href="#ejercicio-2" id="toc-ejercicio-2" class="nav-link" data-scroll-target="#ejercicio-2"><span class="header-section-number">34.2</span> Ejercicio 2</a></li>
-  <li><a href="#ejercicio-3" id="toc-ejercicio-3" class="nav-link" data-scroll-target="#ejercicio-3"><span class="header-section-number">34.3</span> Ejercicio 3</a></li>
-  <li><a href="#ejercicio-4" id="toc-ejercicio-4" class="nav-link" data-scroll-target="#ejercicio-4"><span class="header-section-number">34.4</span> Ejercicio 4</a></li>
+  <li><a href="#ejercicio-1" id="toc-ejercicio-1" class="nav-link" data-scroll-target="#ejercicio-1"><span class="header-section-number">8.27.1</span> Ejercicio 1</a></li>
+  <li><a href="#ejercicio-2" id="toc-ejercicio-2" class="nav-link" data-scroll-target="#ejercicio-2"><span class="header-section-number">8.27.2</span> Ejercicio 2</a></li>
+  <li><a href="#ejercicio-3" id="toc-ejercicio-3" class="nav-link" data-scroll-target="#ejercicio-3"><span class="header-section-number">8.27.3</span> Ejercicio 3</a></li>
+  <li><a href="#ejercicio-4" id="toc-ejercicio-4" class="nav-link" data-scroll-target="#ejercicio-4"><span class="header-section-number">8.27.4</span> Ejercicio 4</a></li>
   </ul></li>
-  <li><a href="#resumen" id="toc-resumen" class="nav-link" data-scroll-target="#resumen"><span class="header-section-number">35</span> Resumen</a></li>
+  <li><a href="#resumen" id="toc-resumen" class="nav-link" data-scroll-target="#resumen"><span class="header-section-number">8.28</span> Resumen</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/Cruzalirio/Farmacia/edit/main/t7B_ANOVA.qmd" class="toc-action"><i class="bi bi-github"></i>Editar esta página</a></li><li><a href="https://github.com/Cruzalirio/Farmacia/issues/new" class="toc-action"><i class="bi empty"></i>Informar sobre problema</a></li></ul></div></nav>
     </div>
@@ -313,7 +314,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Comparar dos grupos</span></h1>
+<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Tablas ANOVA y prueba t</span></h1>
 </div>
 
 
@@ -330,6 +331,8 @@ window.Quarto = {
 </header>
 
 
+<section id="comparar-dos-grupos" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="comparar-dos-grupos"><span class="header-section-number">8.1</span> Comparar dos grupos</h2>
 <p>En muchos estudios de farmacia, biomedicina y ciencias de la salud no queremos estimar una sola media, sino <strong>comparar las medias de dos poblaciones</strong>. Por ejemplo:</p>
 <ul>
 <li>Comparar la reducción media de la presión arterial obtenida con dos antihipertensivos.</li>
@@ -364,8 +367,9 @@ Importante
 <p>Esta decisión depende del diseño del estudio, no de los valores observados.</p>
 </div>
 </div>
-<section id="la-lógica-de-una-prueba-de-hipótesis" class="level1" data-number="9">
-<h1 data-number="9"><span class="header-section-number">9</span> La lógica de una prueba de hipótesis</h1>
+</section>
+<section id="la-lógica-de-una-prueba-de-hipótesis" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="la-lógica-de-una-prueba-de-hipótesis"><span class="header-section-number">8.2</span> La lógica de una prueba de hipótesis</h2>
 <p>Una prueba de hipótesis comienza formulando una <strong>hipótesis nula</strong> <span class="math inline">\(H_0\)</span> y una <strong>hipótesis alternativa</strong> <span class="math inline">\(H_1\)</span>. Para comparar dos medias poblacionales, la formulación bilateral habitual es</p>
 <p><span class="math display">\[
 H_0:\mu_1-\mu_2=0,
@@ -380,8 +384,8 @@ H_0:\mu_1-\mu_2\leq 0,
 H_1:\mu_1-\mu_2&gt;0,
 \]</span></p>
 <p>si la pregunta científica es si la media del primer grupo es mayor que la del segundo. La dirección del contraste debe fijarse <strong>antes de observar los resultados</strong>.</p>
-<section id="el-estadístico-de-contraste" class="level2" data-number="9.1">
-<h2 data-number="9.1" class="anchored" data-anchor-id="el-estadístico-de-contraste"><span class="header-section-number">9.1</span> El estadístico de contraste</h2>
+<section id="el-estadístico-de-contraste" class="level3" data-number="8.2.1">
+<h3 data-number="8.2.1" class="anchored" data-anchor-id="el-estadístico-de-contraste"><span class="header-section-number">8.2.1</span> El estadístico de contraste</h3>
 <p>La estructura general de las pruebas t es</p>
 <p><span class="math display">\[
 t=\frac{\text{estimación observada}-\text{valor planteado por }H_0}
@@ -393,8 +397,8 @@ t=\frac{\overline{X}_1-\overline{X}_2}{SE(\overline{X}_1-\overline{X}_2)}.
 \]</span></p>
 <p>Un valor de <span class="math inline">\(t\)</span> cercano a 0 indica que la diferencia observada es pequeña en relación con su error típico. Un valor de <span class="math inline">\(|t|\)</span> grande indica que la diferencia es grande comparada con la variabilidad esperada por muestreo.</p>
 </section>
-<section id="el-p-valor" class="level2" data-number="9.2">
-<h2 data-number="9.2" class="anchored" data-anchor-id="el-p-valor"><span class="header-section-number">9.2</span> El p-valor</h2>
+<section id="el-p-valor" class="level3" data-number="8.2.2">
+<h3 data-number="8.2.2" class="anchored" data-anchor-id="el-p-valor"><span class="header-section-number">8.2.2</span> El p-valor</h3>
 <p>El <strong>p-valor</strong> es la probabilidad, suponiendo que <span class="math inline">\(H_0\)</span> sea cierta y que se cumpla el modelo estadístico, de obtener un estadístico de contraste tan extremo como el observado o más extremo.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -436,8 +440,8 @@ Tip
 </div>
 </section>
 </section>
-<section id="prueba-t-para-dos-muestras-independientes" class="level1" data-number="10">
-<h1 data-number="10"><span class="header-section-number">10</span> Prueba t para dos muestras independientes</h1>
+<section id="prueba-t-para-dos-muestras-independientes" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="prueba-t-para-dos-muestras-independientes"><span class="header-section-number">8.3</span> Prueba t para dos muestras independientes</h2>
 <p>Sean <span class="math inline">\(X_1\)</span> y <span class="math inline">\(X_2\)</span> dos variables con medias poblacionales <span class="math inline">\(\mu_1\)</span> y <span class="math inline">\(\mu_2\)</span>. Disponemos de dos muestras independientes:</p>
 <ul>
 <li>Una muestra de tamaño <span class="math inline">\(n_1\)</span>, media <span class="math inline">\(\overline{X}_1\)</span> y varianza muestral <span class="math inline">\(S_1^2\)</span>.</li>
@@ -450,8 +454,8 @@ H_0:\mu_1=\mu_2
 H_1:\mu_1\neq\mu_2.
 \]</span></p>
 <p>Hay dos versiones principales: la prueba t de Student con varianzas iguales y la prueba t de Welch.</p>
-<section id="supuestos-generales" class="level2" data-number="10.1">
-<h2 data-number="10.1" class="anchored" data-anchor-id="supuestos-generales"><span class="header-section-number">10.1</span> Supuestos generales</h2>
+<section id="supuestos-generales" class="level3" data-number="8.3.1">
+<h3 data-number="8.3.1" class="anchored" data-anchor-id="supuestos-generales"><span class="header-section-number">8.3.1</span> Supuestos generales</h3>
 <p>Para que la inferencia sea válida necesitamos:</p>
 <ol type="1">
 <li><strong>Independencia entre observaciones.</strong> Una medición no debe determinar ni condicionar otra de forma ignorada por el análisis.</li>
@@ -474,8 +478,8 @@ Advertencia
 </div>
 </section>
 </section>
-<section id="prueba-t-de-student-con-varianzas-iguales" class="level1" data-number="11">
-<h1 data-number="11"><span class="header-section-number">11</span> Prueba t de Student con varianzas iguales</h1>
+<section id="prueba-t-de-student-con-varianzas-iguales" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="prueba-t-de-student-con-varianzas-iguales"><span class="header-section-number">8.4</span> Prueba t de Student con varianzas iguales</h2>
 <p>Si suponemos que</p>
 <p><span class="math display">\[
 \sigma_1^2=\sigma_2^2=\sigma^2,
@@ -507,8 +511,8 @@ t=
 \pm t_{\nu,(1+q)/2}
 S_p\sqrt{\frac{1}{n_1}+\frac{1}{n_2}}.
 \]</span></p>
-<section id="cuándo-es-razonable-suponer-varianzas-iguales" class="level2" data-number="11.1">
-<h2 data-number="11.1" class="anchored" data-anchor-id="cuándo-es-razonable-suponer-varianzas-iguales"><span class="header-section-number">11.1</span> ¿Cuándo es razonable suponer varianzas iguales?</h2>
+<section id="cuándo-es-razonable-suponer-varianzas-iguales" class="level3" data-number="8.4.1">
+<h3 data-number="8.4.1" class="anchored" data-anchor-id="cuándo-es-razonable-suponer-varianzas-iguales"><span class="header-section-number">8.4.1</span> ¿Cuándo es razonable suponer varianzas iguales?</h3>
 <p>La igualdad de varianzas debe justificarse por el conocimiento del proceso y por la exploración de los datos. Comparar únicamente dos desviaciones típicas muestrales no permite saber con certeza si las varianzas poblacionales son iguales.</p>
 <p>La prueba de Levene contrasta</p>
 <p><span class="math display">\[
@@ -530,8 +534,8 @@ Nota
 </div>
 </section>
 </section>
-<section id="prueba-t-de-welch" class="level1" data-number="12">
-<h1 data-number="12"><span class="header-section-number">12</span> Prueba t de Welch</h1>
+<section id="prueba-t-de-welch" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="prueba-t-de-welch"><span class="header-section-number">8.5</span> Prueba t de Welch</h2>
 <p>Welch no supone igualdad de varianzas. El error típico se calcula como</p>
 <p><span class="math display">\[
 SE_W=\sqrt{\frac{S_1^2}{n_1}+\frac{S_2^2}{n_2}},
@@ -578,8 +582,8 @@ Importante
 </div>
 </div>
 </section>
-<section id="ejemplo-farmacéutico-1-tiempo-de-disolución" class="level1" data-number="13">
-<h1 data-number="13"><span class="header-section-number">13</span> Ejemplo farmacéutico 1: tiempo de disolución</h1>
+<section id="ejemplo-farmacéutico-1-tiempo-de-disolución" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="ejemplo-farmacéutico-1-tiempo-de-disolución"><span class="header-section-number">8.6</span> Ejemplo farmacéutico 1: tiempo de disolución</h2>
 <p>Un laboratorio compara el tiempo de disolución, en minutos, de comprimidos producidos mediante dos métodos de granulación. Se seleccionan 12 comprimidos de cada método. Los comprimidos son distintos, por lo que las muestras son independientes.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>metodo_A <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">18.2</span>, <span class="fl">17.5</span>, <span class="fl">19.1</span>, <span class="fl">18.7</span>, <span class="fl">17.9</span>, <span class="fl">18.4</span>,</span>
@@ -678,8 +682,8 @@ Tip
 </div>
 </div>
 </section>
-<section id="tamaño-del-efecto-para-dos-grupos" class="level1" data-number="14">
-<h1 data-number="14"><span class="header-section-number">14</span> Tamaño del efecto para dos grupos</h1>
+<section id="tamaño-del-efecto-para-dos-grupos" class="level2" data-number="8.7">
+<h2 data-number="8.7" class="anchored" data-anchor-id="tamaño-del-efecto-para-dos-grupos"><span class="header-section-number">8.7</span> Tamaño del efecto para dos grupos</h2>
 <p>Un p-valor depende tanto del tamaño del efecto como del tamaño muestral. Para describir la magnitud de una diferencia pueden usarse:</p>
 <ul>
 <li>La <strong>diferencia de medias</strong>, que conserva las unidades originales y suele ser la medida más interpretable.</li>
@@ -727,8 +731,8 @@ Advertencia
 </div>
 </div>
 </section>
-<section id="prueba-t-para-muestras-emparejadas" class="level1" data-number="15">
-<h1 data-number="15"><span class="header-section-number">15</span> Prueba t para muestras emparejadas</h1>
+<section id="prueba-t-para-muestras-emparejadas" class="level2" data-number="8.8">
+<h2 data-number="8.8" class="anchored" data-anchor-id="prueba-t-para-muestras-emparejadas"><span class="header-section-number">8.8</span> Prueba t para muestras emparejadas</h2>
 <p>Supongamos que medimos una variable antes y después de una intervención en los mismos <span class="math inline">\(n\)</span> sujetos. Sean <span class="math inline">\(X_{1i}\)</span> y <span class="math inline">\(X_{2i}\)</span> las dos mediciones de la pareja <span class="math inline">\(i\)</span>. Definimos</p>
 <p><span class="math display">\[
 D_i=X_{1i}-X_{2i}.
@@ -756,8 +760,8 @@ Importante
 </div>
 <p>El emparejamiento aprovecha la correlación entre las dos mediciones. Cuando esta correlación es positiva, el error típico puede ser menor que el de un análisis que ignore las parejas.</p>
 </section>
-<section id="ejemplo-farmacéutico-2-glucemia-antes-y-después" class="level1" data-number="16">
-<h1 data-number="16"><span class="header-section-number">16</span> Ejemplo farmacéutico 2: glucemia antes y después</h1>
+<section id="ejemplo-farmacéutico-2-glucemia-antes-y-después" class="level2" data-number="8.9">
+<h2 data-number="8.9" class="anchored" data-anchor-id="ejemplo-farmacéutico-2-glucemia-antes-y-después"><span class="header-section-number">8.9</span> Ejemplo farmacéutico 2: glucemia antes y después</h2>
 <p>Se registra la glucemia en ayunas de 15 pacientes antes y cuatro semanas después de iniciar un tratamiento. Las observaciones están emparejadas porque cada paciente aporta dos mediciones.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>antes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">142</span>, <span class="dv">155</span>, <span class="dv">149</span>, <span class="dv">161</span>, <span class="dv">138</span>, <span class="dv">172</span>, <span class="dv">158</span>, <span class="dv">146</span>,</span>
@@ -828,8 +832,8 @@ Advertencia
 </div>
 </div>
 </section>
-<section id="alternativas-cuando-la-normalidad-es-dudosa" class="level1" data-number="17">
-<h1 data-number="17"><span class="header-section-number">17</span> Alternativas cuando la normalidad es dudosa</h1>
+<section id="alternativas-cuando-la-normalidad-es-dudosa" class="level2" data-number="8.10">
+<h2 data-number="8.10" class="anchored" data-anchor-id="alternativas-cuando-la-normalidad-es-dudosa"><span class="header-section-number">8.10</span> Alternativas cuando la normalidad es dudosa</h2>
 <p>Las pruebas t son bastante robustas con muestras moderadas y distribuciones no extremadamente asimétricas. No obstante, con muestras pequeñas, valores extremos o distribuciones muy sesgadas, conviene valorar:</p>
 <ul>
 <li>Una transformación científicamente interpretable, por ejemplo el logaritmo para concentraciones positivas con asimetría multiplicativa.</li>
@@ -851,8 +855,8 @@ Advertencia
 </div>
 </div>
 </section>
-<section id="de-dos-grupos-a-varios-grupos" class="level1" data-number="18">
-<h1 data-number="18"><span class="header-section-number">18</span> De dos grupos a varios grupos</h1>
+<section id="de-dos-grupos-a-varios-grupos" class="level2" data-number="8.11">
+<h2 data-number="8.11" class="anchored" data-anchor-id="de-dos-grupos-a-varios-grupos"><span class="header-section-number">8.11</span> De dos grupos a varios grupos</h2>
 <p>Si queremos comparar tres o más medias, realizar muchas pruebas t por parejas aumenta la probabilidad de cometer al menos un error de tipo I.</p>
 <p>Por ejemplo, con cuatro grupos hay</p>
 <p><span class="math display">\[
@@ -864,8 +868,8 @@ Advertencia
 \]</span></p>
 <p>El <strong>análisis de la varianza</strong>, ANOVA, permite realizar primero una prueba global de igualdad de medias.</p>
 </section>
-<section id="anova-de-un-factor" class="level1" data-number="19">
-<h1 data-number="19"><span class="header-section-number">19</span> ANOVA de un factor</h1>
+<section id="anova-de-un-factor" class="level2" data-number="8.12">
+<h2 data-number="8.12" class="anchored" data-anchor-id="anova-de-un-factor"><span class="header-section-number">8.12</span> ANOVA de un factor</h2>
 <p>Supongamos que tenemos <span class="math inline">\(k\)</span> grupos independientes. Para el grupo <span class="math inline">\(j\)</span>:</p>
 <ul>
 <li><span class="math inline">\(n_j\)</span> es el tamaño muestral.</li>
@@ -894,8 +898,8 @@ Importante
 </div>
 </div>
 </section>
-<section id="descomposición-de-la-variabilidad" class="level1" data-number="20">
-<h1 data-number="20"><span class="header-section-number">20</span> Descomposición de la variabilidad</h1>
+<section id="descomposición-de-la-variabilidad" class="level2" data-number="8.13">
+<h2 data-number="8.13" class="anchored" data-anchor-id="descomposición-de-la-variabilidad"><span class="header-section-number">8.13</span> Descomposición de la variabilidad</h2>
 <p>Sea <span class="math inline">\(X_{ij}\)</span> la observación <span class="math inline">\(i\)</span> del grupo <span class="math inline">\(j\)</span>, <span class="math inline">\(\overline{X}_j\)</span> la media de su grupo y <span class="math inline">\(\overline{X}\)</span> la media global. La variabilidad total se descompone en:</p>
 <p><span class="math display">\[
 SS_{Total}=SS_{Entre}+SS_{Dentro},
@@ -916,8 +920,8 @@ SS_{Dentro}=\sum_{j=1}^k\sum_{i=1}^{n_j}
 \]</span></p>
 <p>La suma de cuadrados entre grupos mide cuánto se separan las medias de grupo de la media global. La suma de cuadrados dentro de los grupos mide la dispersión de las observaciones alrededor de sus respectivas medias.</p>
 </section>
-<section id="la-tabla-anova" class="level1" data-number="21">
-<h1 data-number="21"><span class="header-section-number">21</span> La tabla ANOVA</h1>
+<section id="la-tabla-anova" class="level2" data-number="8.14">
+<h2 data-number="8.14" class="anchored" data-anchor-id="la-tabla-anova"><span class="header-section-number">8.14</span> La tabla ANOVA</h2>
 <p>Las sumas de cuadrados se transforman en cuadrados medios dividiendo por sus grados de libertad:</p>
 <p><span class="math display">\[
 MS_{Entre}=\frac{SS_{Entre}}{k-1},
@@ -995,8 +999,8 @@ Nota
 </div>
 </div>
 </section>
-<section id="modelo-lineal-del-anova" class="level1" data-number="22">
-<h1 data-number="22"><span class="header-section-number">22</span> Modelo lineal del ANOVA</h1>
+<section id="modelo-lineal-del-anova" class="level2" data-number="8.15">
+<h2 data-number="8.15" class="anchored" data-anchor-id="modelo-lineal-del-anova"><span class="header-section-number">8.15</span> Modelo lineal del ANOVA</h2>
 <p>El ANOVA de un factor puede escribirse como</p>
 <p><span class="math display">\[
 X_{ij}=\mu+\alpha_j+\varepsilon_{ij},
@@ -1020,8 +1024,8 @@ X_{ij}=\mu+\alpha_j+\varepsilon_{ij},
 </ol>
 <p>La independencia suele ser el supuesto más importante y no puede diagnosticarse únicamente con un gráfico. Depende de cómo se obtuvieron los datos.</p>
 </section>
-<section id="ejemplo-farmacéutico-3-cuatro-formulaciones" class="level1" data-number="23">
-<h1 data-number="23"><span class="header-section-number">23</span> Ejemplo farmacéutico 3: cuatro formulaciones</h1>
+<section id="ejemplo-farmacéutico-3-cuatro-formulaciones" class="level2" data-number="8.16">
+<h2 data-number="8.16" class="anchored" data-anchor-id="ejemplo-farmacéutico-3-cuatro-formulaciones"><span class="header-section-number">8.16</span> Ejemplo farmacéutico 3: cuatro formulaciones</h2>
 <p>Un laboratorio compara la cantidad de principio activo liberada a los 30 minutos, en porcentaje, para cuatro formulaciones de un comprimido. Se analizan 10 comprimidos diferentes por formulación.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>liberacion <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
@@ -1114,8 +1118,8 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
 </section>
-<section id="diagnóstico-del-anova" class="level1" data-number="24">
-<h1 data-number="24"><span class="header-section-number">24</span> Diagnóstico del ANOVA</h1>
+<section id="diagnóstico-del-anova" class="level2" data-number="8.17">
+<h2 data-number="8.17" class="anchored" data-anchor-id="diagnóstico-del-anova"><span class="header-section-number">8.17</span> Diagnóstico del ANOVA</h2>
 <p>Los residuos son</p>
 <p><span class="math display">\[
 e_{ij}=X_{ij}-\widehat{X}_{ij}.
@@ -1158,8 +1162,8 @@ Advertencia
 </div>
 </div>
 </section>
-<section id="comparaciones-post-hoc" class="level1" data-number="25">
-<h1 data-number="25"><span class="header-section-number">25</span> Comparaciones post hoc</h1>
+<section id="comparaciones-post-hoc" class="level2" data-number="8.18">
+<h2 data-number="8.18" class="anchored" data-anchor-id="comparaciones-post-hoc"><span class="header-section-number">8.18</span> Comparaciones post hoc</h2>
 <p>Si el ANOVA global rechaza la igualdad de medias y queremos comparar todas las parejas, puede utilizarse el procedimiento de Tukey. Este controla la tasa de error familiar para el conjunto de comparaciones por parejas.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">TukeyHSD</span>(modelo_anova, <span class="at">conf.level =</span> <span class="fl">0.95</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1206,8 +1210,8 @@ Importante
 </div>
 <p>En un ensayo con un placebo y tres dosis de un fármaco, Dunnett suele ser más adecuado que comparar todas las parejas si la pregunta principal es qué dosis difieren del placebo.</p>
 </section>
-<section id="tamaños-del-efecto-en-anova" class="level1" data-number="26">
-<h1 data-number="26"><span class="header-section-number">26</span> Tamaños del efecto en ANOVA</h1>
+<section id="tamaños-del-efecto-en-anova" class="level2" data-number="8.19">
+<h2 data-number="8.19" class="anchored" data-anchor-id="tamaños-del-efecto-en-anova"><span class="header-section-number">8.19</span> Tamaños del efecto en ANOVA</h2>
 <p>Una medida habitual es eta cuadrado:</p>
 <p><span class="math display">\[
 \eta^2=\frac{SS_{Entre}}{SS_{Total}}.
@@ -1238,8 +1242,8 @@ Importante
 </div>
 <p>Estas medidas no sustituyen las diferencias entre formulaciones ni sus intervalos. Una proporción de varianza puede ser estadísticamente clara pero poco relevante desde el punto de vista farmacéutico.</p>
 </section>
-<section id="anova-de-welch" class="level1" data-number="27">
-<h1 data-number="27"><span class="header-section-number">27</span> ANOVA de Welch</h1>
+<section id="anova-de-welch" class="level2" data-number="8.20">
+<h2 data-number="8.20" class="anchored" data-anchor-id="anova-de-welch"><span class="header-section-number">8.20</span> ANOVA de Welch</h2>
 <p>Si los grupos son independientes pero las varianzas son diferentes, puede utilizarse el ANOVA de Welch. No requiere homogeneidad de varianzas y ajusta los grados de libertad.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">oneway.test</span>(liberacion <span class="sc">~</span> formulacion,</span>
@@ -1278,8 +1282,8 @@ Tip
 </div>
 </div>
 </section>
-<section id="relación-entre-la-prueba-t-y-el-anova" class="level1" data-number="28">
-<h1 data-number="28"><span class="header-section-number">28</span> Relación entre la prueba t y el ANOVA</h1>
+<section id="relación-entre-la-prueba-t-y-el-anova" class="level2" data-number="8.21">
+<h2 data-number="8.21" class="anchored" data-anchor-id="relación-entre-la-prueba-t-y-el-anova"><span class="header-section-number">8.21</span> Relación entre la prueba t y el ANOVA</h2>
 <p>Cuando solo hay dos grupos independientes y se usa el mismo supuesto de varianzas, la prueba t bilateral y el ANOVA de un factor son equivalentes:</p>
 <p><span class="math display">\[
 F=t^2.
@@ -1302,8 +1306,8 @@ F=t^2.
 </div>
 </div>
 </section>
-<section id="ejemplo-farmacéutico-4-tres-dosis-y-un-control" class="level1" data-number="29">
-<h1 data-number="29"><span class="header-section-number">29</span> Ejemplo farmacéutico 4: tres dosis y un control</h1>
+<section id="ejemplo-farmacéutico-4-tres-dosis-y-un-control" class="level2" data-number="8.22">
+<h2 data-number="8.22" class="anchored" data-anchor-id="ejemplo-farmacéutico-4-tres-dosis-y-un-control"><span class="header-section-number">8.22</span> Ejemplo farmacéutico 4: tres dosis y un control</h2>
 <p>Se compara la reducción de presión arterial sistólica tras ocho semanas entre un grupo placebo y tres dosis de un antihipertensivo. El objetivo principal es valorar cada dosis frente al placebo.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
@@ -1380,8 +1384,8 @@ Dosis_20-Dosis_10 0.971018 -3.071570  5.013606 0.9211639</code></pre>
 <span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a><span class="fu">confint</span>(comparaciones_control)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="cómo-informar-una-prueba-t" class="level1" data-number="30">
-<h1 data-number="30"><span class="header-section-number">30</span> Cómo informar una prueba t</h1>
+<section id="cómo-informar-una-prueba-t" class="level2" data-number="8.23">
+<h2 data-number="8.23" class="anchored" data-anchor-id="cómo-informar-una-prueba-t"><span class="header-section-number">8.23</span> Cómo informar una prueba t</h2>
 <p>Un informe debe incluir:</p>
 <ol type="1">
 <li>Diseño y grupos comparados.</li>
@@ -1411,8 +1415,8 @@ Advertencia
 </div>
 </div>
 </section>
-<section id="cómo-informar-un-anova" class="level1" data-number="31">
-<h1 data-number="31"><span class="header-section-number">31</span> Cómo informar un ANOVA</h1>
+<section id="cómo-informar-un-anova" class="level2" data-number="8.24">
+<h2 data-number="8.24" class="anchored" data-anchor-id="cómo-informar-un-anova"><span class="header-section-number">8.24</span> Cómo informar un ANOVA</h2>
 <p>Un informe ANOVA debe incluir:</p>
 <ol type="1">
 <li>Factor y variable respuesta.</li>
@@ -1429,8 +1433,8 @@ Advertencia
 <p>La liberación media difirió entre las cuatro formulaciones, <span class="math inline">\(F(3,36)=F\)</span>, <span class="math inline">\(p=P\)</span>, <span class="math inline">\(\eta^2=E\)</span>. Las comparaciones de Tukey mostraron que <strong>[grupos]</strong> presentaron diferencias, mientras que <strong>[grupos]</strong> no mostraron evidencia suficiente de diferencia. Las estimaciones se informaron con intervalos simultáneos del 95%.</p>
 </blockquote>
 </section>
-<section id="errores-frecuentes" class="level1" data-number="32">
-<h1 data-number="32"><span class="header-section-number">32</span> Errores frecuentes</h1>
+<section id="errores-frecuentes" class="level2" data-number="8.25">
+<h2 data-number="8.25" class="anchored" data-anchor-id="errores-frecuentes"><span class="header-section-number">8.25</span> Errores frecuentes</h2>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1510,8 +1514,8 @@ Advertencia
 </div>
 </div>
 </section>
-<section id="elección-rápida-del-método" class="level1" data-number="33">
-<h1 data-number="33"><span class="header-section-number">33</span> Elección rápida del método</h1>
+<section id="elección-rápida-del-método" class="level2" data-number="8.26">
+<h2 data-number="8.26" class="anchored" data-anchor-id="elección-rápida-del-método"><span class="header-section-number">8.26</span> Elección rápida del método</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -1569,10 +1573,10 @@ Advertencia
 </tbody>
 </table>
 </section>
-<section id="ejercicios" class="level1" data-number="34">
-<h1 data-number="34"><span class="header-section-number">34</span> Ejercicios</h1>
-<section id="ejercicio-1" class="level2" data-number="34.1">
-<h2 data-number="34.1" class="anchored" data-anchor-id="ejercicio-1"><span class="header-section-number">34.1</span> Ejercicio 1</h2>
+<section id="ejercicios" class="level2" data-number="8.27">
+<h2 data-number="8.27" class="anchored" data-anchor-id="ejercicios"><span class="header-section-number">8.27</span> Ejercicios</h2>
+<section id="ejercicio-1" class="level3" data-number="8.27.1">
+<h3 data-number="8.27.1" class="anchored" data-anchor-id="ejercicio-1"><span class="header-section-number">8.27.1</span> Ejercicio 1</h3>
 <p>Se comparan dos formulaciones de liberación prolongada. En 20 comprimidos de la formulación A se obtiene una liberación media a 12 horas del 81% con DE 6%. En 14 comprimidos de la formulación B, la media es 76% con DE 9%.</p>
 <ol type="1">
 <li>Identificad el parámetro de interés.</li>
@@ -1605,8 +1609,8 @@ Advertencia
 </div>
 </div>
 </section>
-<section id="ejercicio-2" class="level2" data-number="34.2">
-<h2 data-number="34.2" class="anchored" data-anchor-id="ejercicio-2"><span class="header-section-number">34.2</span> Ejercicio 2</h2>
+<section id="ejercicio-2" class="level3" data-number="8.27.2">
+<h3 data-number="8.27.2" class="anchored" data-anchor-id="ejercicio-2"><span class="header-section-number">8.27.2</span> Ejercicio 2</h3>
 <p>Doce pacientes registran su intensidad de dolor, en una escala de 0 a 10, antes y después de recibir un analgésico.</p>
 <ol type="1">
 <li>¿Las muestras son independientes o emparejadas?</li>
@@ -1615,8 +1619,8 @@ Advertencia
 <li>¿Qué procedimiento alternativo consideraríais si las diferencias contienen valores extremos severos?</li>
 </ol>
 </section>
-<section id="ejercicio-3" class="level2" data-number="34.3">
-<h2 data-number="34.3" class="anchored" data-anchor-id="ejercicio-3"><span class="header-section-number">34.3</span> Ejercicio 3</h2>
+<section id="ejercicio-3" class="level3" data-number="8.27.3">
+<h3 data-number="8.27.3" class="anchored" data-anchor-id="ejercicio-3"><span class="header-section-number">8.27.3</span> Ejercicio 3</h3>
 <p>Un estudio compara la concentración máxima <span class="math inline">\(C_{max}\)</span> obtenida con cuatro formulaciones. El ANOVA produce <span class="math inline">\(F(3,76)=5.42\)</span> y <span class="math inline">\(p=0.002\)</span>.</p>
 <ol type="1">
 <li>¿Puede concluirse que todas las formulaciones difieren entre sí?</li>
@@ -1625,8 +1629,8 @@ Advertencia
 <li>¿Qué usaríais si las varianzas son claramente diferentes?</li>
 </ol>
 </section>
-<section id="ejercicio-4" class="level2" data-number="34.4">
-<h2 data-number="34.4" class="anchored" data-anchor-id="ejercicio-4"><span class="header-section-number">34.4</span> Ejercicio 4</h2>
+<section id="ejercicio-4" class="level3" data-number="8.27.4">
+<h3 data-number="8.27.4" class="anchored" data-anchor-id="ejercicio-4"><span class="header-section-number">8.27.4</span> Ejercicio 4</h3>
 <p>En un ensayo, tres dosis se comparan con placebo. El investigador realiza seis pruebas t sin ajuste y destaca únicamente la de menor p-valor.</p>
 <ol type="1">
 <li>Explicad el problema de multiplicidad.</li>
@@ -1635,8 +1639,8 @@ Advertencia
 </ol>
 </section>
 </section>
-<section id="resumen" class="level1" data-number="35">
-<h1 data-number="35"><span class="header-section-number">35</span> Resumen</h1>
+<section id="resumen" class="level2" data-number="8.28">
+<h2 data-number="8.28" class="anchored" data-anchor-id="resumen"><span class="header-section-number">8.28</span> Resumen</h2>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
