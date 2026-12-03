@@ -2,12 +2,12 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>8&nbsp; Manejo de errores de medición – Matemáticas y Estadística Farmacia</title>
+<title>9&nbsp; Manejo de errores de medición – Matemáticas y Estadística Farmacia</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -72,7 +72,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./referencias.html" rel="next">
-<link href="./t7_ch.html" rel="prev">
+<link href="./t7B_ANOVA.html" rel="prev">
 <link href="./Figuras/atlas.jpeg" rel="icon" type="image/jpeg">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -80,7 +80,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-631496449bf32ff9b0bb69a6bfd9195d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -153,7 +153,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./t8_errores.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Manejo de errores de medición</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./t8_errores.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Manejo de errores de medición</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
@@ -236,8 +236,14 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./t7B_ANOVA.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Tablas ANOVA y prueba t</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./t8_errores.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Manejo de errores de medición</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Manejo de errores de medición</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -256,32 +262,32 @@ window.Quarto = {
     <h2 id="toc-title">Tabla de contenidos</h2>
    
   <ul>
-  <li><a href="#parte-i-errores-de-medición-y-del-método" id="toc-parte-i-errores-de-medición-y-del-método" class="nav-link active" data-scroll-target="#parte-i-errores-de-medición-y-del-método"><span class="header-section-number">9</span> Parte I: Errores de medición y del método</a>
+  <li><a href="#parte-i-errores-de-medición-y-del-método" id="toc-parte-i-errores-de-medición-y-del-método" class="nav-link active" data-scroll-target="#parte-i-errores-de-medición-y-del-método"><span class="header-section-number">10</span> Parte I: Errores de medición y del método</a>
   <ul class="collapse">
-  <li><a href="#conceptos-básicos" id="toc-conceptos-básicos" class="nav-link" data-scroll-target="#conceptos-básicos"><span class="header-section-number">9.1</span> Conceptos básicos</a></li>
-  <li><a href="#ejemplo-en-r" id="toc-ejemplo-en-r" class="nav-link" data-scroll-target="#ejemplo-en-r"><span class="header-section-number">9.2</span> Ejemplo en R</a></li>
-  <li><a href="#error-estándar-y-propagación-de-errores" id="toc-error-estándar-y-propagación-de-errores" class="nav-link" data-scroll-target="#error-estándar-y-propagación-de-errores"><span class="header-section-number">9.3</span> Error estándar y propagación de errores</a></li>
-  <li><a href="#errores-del-instrumento-de-medición" id="toc-errores-del-instrumento-de-medición" class="nav-link" data-scroll-target="#errores-del-instrumento-de-medición"><span class="header-section-number">9.4</span> Errores del instrumento de medición</a>
+  <li><a href="#conceptos-básicos" id="toc-conceptos-básicos" class="nav-link" data-scroll-target="#conceptos-básicos"><span class="header-section-number">10.1</span> Conceptos básicos</a></li>
+  <li><a href="#ejemplo-en-r" id="toc-ejemplo-en-r" class="nav-link" data-scroll-target="#ejemplo-en-r"><span class="header-section-number">10.2</span> Ejemplo en R</a></li>
+  <li><a href="#error-estándar-y-propagación-de-errores" id="toc-error-estándar-y-propagación-de-errores" class="nav-link" data-scroll-target="#error-estándar-y-propagación-de-errores"><span class="header-section-number">10.3</span> Error estándar y propagación de errores</a></li>
+  <li><a href="#errores-del-instrumento-de-medición" id="toc-errores-del-instrumento-de-medición" class="nav-link" data-scroll-target="#errores-del-instrumento-de-medición"><span class="header-section-number">10.4</span> Errores del instrumento de medición</a>
   <ul class="collapse">
-  <li><a href="#cifras-significativas" id="toc-cifras-significativas" class="nav-link" data-scroll-target="#cifras-significativas"><span class="header-section-number">9.4.1</span> Cifras significativas</a></li>
-  <li><a href="#combinación-de-errores-instrumentales" id="toc-combinación-de-errores-instrumentales" class="nav-link" data-scroll-target="#combinación-de-errores-instrumentales"><span class="header-section-number">9.4.2</span> Combinación de errores instrumentales</a></li>
+  <li><a href="#cifras-significativas" id="toc-cifras-significativas" class="nav-link" data-scroll-target="#cifras-significativas"><span class="header-section-number">10.4.1</span> Cifras significativas</a></li>
+  <li><a href="#combinación-de-errores-instrumentales" id="toc-combinación-de-errores-instrumentales" class="nav-link" data-scroll-target="#combinación-de-errores-instrumentales"><span class="header-section-number">10.4.2</span> Combinación de errores instrumentales</a></li>
   </ul></li>
-  <li><a href="#errores-del-método" id="toc-errores-del-método" class="nav-link" data-scroll-target="#errores-del-método"><span class="header-section-number">9.5</span> Errores del método</a></li>
+  <li><a href="#errores-del-método" id="toc-errores-del-método" class="nav-link" data-scroll-target="#errores-del-método"><span class="header-section-number">10.5</span> Errores del método</a></li>
   </ul></li>
-  <li><a href="#parte-ii-opcional-modelo-con-error-de-muestreo-y-error-de-medición" id="toc-parte-ii-opcional-modelo-con-error-de-muestreo-y-error-de-medición" class="nav-link" data-scroll-target="#parte-ii-opcional-modelo-con-error-de-muestreo-y-error-de-medición"><span class="header-section-number">10</span> Parte II (Opcional): Modelo con error de muestreo y error de medición</a>
+  <li><a href="#parte-ii-opcional-modelo-con-error-de-muestreo-y-error-de-medición" id="toc-parte-ii-opcional-modelo-con-error-de-muestreo-y-error-de-medición" class="nav-link" data-scroll-target="#parte-ii-opcional-modelo-con-error-de-muestreo-y-error-de-medición"><span class="header-section-number">11</span> Parte II (Opcional): Modelo con error de muestreo y error de medición</a>
   <ul class="collapse">
-  <li><a href="#simulación-básica" id="toc-simulación-básica" class="nav-link" data-scroll-target="#simulación-básica"><span class="header-section-number">10.1</span> Simulación básica</a></li>
-  <li><a href="#corrección-por-atenuación" id="toc-corrección-por-atenuación" class="nav-link" data-scroll-target="#corrección-por-atenuación"><span class="header-section-number">10.2</span> Corrección por atenuación</a></li>
-  <li><a href="#representación-visual-del-sesgo" id="toc-representación-visual-del-sesgo" class="nav-link" data-scroll-target="#representación-visual-del-sesgo"><span class="header-section-number">10.3</span> Representación visual del sesgo</a></li>
+  <li><a href="#simulación-básica" id="toc-simulación-básica" class="nav-link" data-scroll-target="#simulación-básica"><span class="header-section-number">11.1</span> Simulación básica</a></li>
+  <li><a href="#corrección-por-atenuación" id="toc-corrección-por-atenuación" class="nav-link" data-scroll-target="#corrección-por-atenuación"><span class="header-section-number">11.2</span> Corrección por atenuación</a></li>
+  <li><a href="#representación-visual-del-sesgo" id="toc-representación-visual-del-sesgo" class="nav-link" data-scroll-target="#representación-visual-del-sesgo"><span class="header-section-number">11.3</span> Representación visual del sesgo</a></li>
   </ul></li>
-  <li><a href="#parte-iii-ejercicios-prácticos" id="toc-parte-iii-ejercicios-prácticos" class="nav-link" data-scroll-target="#parte-iii-ejercicios-prácticos"><span class="header-section-number">11</span> Parte III: Ejercicios prácticos</a>
+  <li><a href="#parte-iii-ejercicios-prácticos" id="toc-parte-iii-ejercicios-prácticos" class="nav-link" data-scroll-target="#parte-iii-ejercicios-prácticos"><span class="header-section-number">12</span> Parte III: Ejercicios prácticos</a>
   <ul class="collapse">
-  <li><a href="#ejercicio-1-estimación-de-errores-experimentales" id="toc-ejercicio-1-estimación-de-errores-experimentales" class="nav-link" data-scroll-target="#ejercicio-1-estimación-de-errores-experimentales"><span class="header-section-number">11.0.1</span> Ejercicio 1: Estimación de errores experimentales</a></li>
-  <li><a href="#ejercicio-2-propagación-de-errores-en-una-función-no-lineal" id="toc-ejercicio-2-propagación-de-errores-en-una-función-no-lineal" class="nav-link" data-scroll-target="#ejercicio-2-propagación-de-errores-en-una-función-no-lineal"><span class="header-section-number">11.0.2</span> Ejercicio 2: Propagación de errores en una función no lineal</a></li>
-  <li><a href="#ejercicio-3-efecto-del-error-de-medición-en-la-regresión" id="toc-ejercicio-3-efecto-del-error-de-medición-en-la-regresión" class="nav-link" data-scroll-target="#ejercicio-3-efecto-del-error-de-medición-en-la-regresión"><span class="header-section-number">11.0.3</span> Ejercicio 3: Efecto del error de medición en la regresión</a></li>
-  <li><a href="#ejercicio-4-identificación-del-error-del-método" id="toc-ejercicio-4-identificación-del-error-del-método" class="nav-link" data-scroll-target="#ejercicio-4-identificación-del-error-del-método"><span class="header-section-number">11.0.4</span> Ejercicio 4: Identificación del error del método</a></li>
+  <li><a href="#ejercicio-1-estimación-de-errores-experimentales" id="toc-ejercicio-1-estimación-de-errores-experimentales" class="nav-link" data-scroll-target="#ejercicio-1-estimación-de-errores-experimentales"><span class="header-section-number">12.0.1</span> Ejercicio 1: Estimación de errores experimentales</a></li>
+  <li><a href="#ejercicio-2-propagación-de-errores-en-una-función-no-lineal" id="toc-ejercicio-2-propagación-de-errores-en-una-función-no-lineal" class="nav-link" data-scroll-target="#ejercicio-2-propagación-de-errores-en-una-función-no-lineal"><span class="header-section-number">12.0.2</span> Ejercicio 2: Propagación de errores en una función no lineal</a></li>
+  <li><a href="#ejercicio-3-efecto-del-error-de-medición-en-la-regresión" id="toc-ejercicio-3-efecto-del-error-de-medición-en-la-regresión" class="nav-link" data-scroll-target="#ejercicio-3-efecto-del-error-de-medición-en-la-regresión"><span class="header-section-number">12.0.3</span> Ejercicio 3: Efecto del error de medición en la regresión</a></li>
+  <li><a href="#ejercicio-4-identificación-del-error-del-método" id="toc-ejercicio-4-identificación-del-error-del-método" class="nav-link" data-scroll-target="#ejercicio-4-identificación-del-error-del-método"><span class="header-section-number">12.0.4</span> Ejercicio 4: Identificación del error del método</a></li>
   </ul></li>
-  <li><a href="#conclusiones" id="toc-conclusiones" class="nav-link" data-scroll-target="#conclusiones"><span class="header-section-number">12</span> Conclusiones</a></li>
+  <li><a href="#conclusiones" id="toc-conclusiones" class="nav-link" data-scroll-target="#conclusiones"><span class="header-section-number">13</span> Conclusiones</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/Cruzalirio/Farmacia/edit/main/t8_errores.qmd" class="toc-action"><i class="bi bi-github"></i>Editar esta página</a></li><li><a href="https://github.com/Cruzalirio/Farmacia/issues/new" class="toc-action"><i class="bi empty"></i>Informar sobre problema</a></li></ul></div></nav>
     </div>
@@ -290,7 +296,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Manejo de errores de medición</span></h1>
+<h1 class="title"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Manejo de errores de medición</span></h1>
 </div>
 
 
@@ -314,18 +320,18 @@ window.Quarto = {
 <li><strong>Errores aleatorios:</strong> varían de forma impredecible entre mediciones repetidas.</li>
 </ul>
 <p>El objetivo de esta sección es estudiar cómo estos errores afectan las estimaciones estadísticas, y cómo corregir o mitigar su impacto mediante métodos adecuados.</p>
-<section id="parte-i-errores-de-medición-y-del-método" class="level1" data-number="9">
-<h1 data-number="9"><span class="header-section-number">9</span> Parte I: Errores de medición y del método</h1>
-<section id="conceptos-básicos" class="level2" data-number="9.1">
-<h2 data-number="9.1" class="anchored" data-anchor-id="conceptos-básicos"><span class="header-section-number">9.1</span> Conceptos básicos</h2>
+<section id="parte-i-errores-de-medición-y-del-método" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> Parte I: Errores de medición y del método</h1>
+<section id="conceptos-básicos" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="conceptos-básicos"><span class="header-section-number">10.1</span> Conceptos básicos</h2>
 <p>Supongamos que queremos medir una magnitud física <span class="math inline">\(X_v\)</span> (valor verdadero). Cada medición <span class="math inline">\(x_i\)</span> difiere del valor verdadero debido a un error <span class="math inline">\(e_i\)</span>:</p>
 <p><span class="math display">\[x_i = X_v + e_i\]</span></p>
 <p>El <strong>error absoluto</strong> y el <strong>error relativo</strong> se definen como:</p>
 <p><span class="math display">\[E_i = |x_i - X_v|, \quad e_i = \frac{E_i}{|X_v|}\]</span></p>
 <p>Estos errores describen la magnitud y proporción del desvío respecto al valor verdadero. Si el error es pequeño en términos relativos, la medida se considera precisa.</p>
 </section>
-<section id="ejemplo-en-r" class="level2" data-number="9.2">
-<h2 data-number="9.2" class="anchored" data-anchor-id="ejemplo-en-r"><span class="header-section-number">9.2</span> Ejemplo en R</h2>
+<section id="ejemplo-en-r" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="ejemplo-en-r"><span class="header-section-number">10.2</span> Ejemplo en R</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>x_verdadero <span class="ot">&lt;-</span> <span class="dv">100</span></span>
@@ -344,8 +350,8 @@ window.Quarto = {
 </div>
 <p>El error medio absoluto y relativo resumen la precisión global de las mediciones.</p>
 </section>
-<section id="error-estándar-y-propagación-de-errores" class="level2" data-number="9.3">
-<h2 data-number="9.3" class="anchored" data-anchor-id="error-estándar-y-propagación-de-errores"><span class="header-section-number">9.3</span> Error estándar y propagación de errores</h2>
+<section id="error-estándar-y-propagación-de-errores" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="error-estándar-y-propagación-de-errores"><span class="header-section-number">10.3</span> Error estándar y propagación de errores</h2>
 <p>Cuando una cantidad <span class="math inline">\(Q\)</span> depende de otras variables medidas <span class="math inline">\(x_1, x_2, \ldots, x_n\)</span>, el error total se propaga según:</p>
 <p><span class="math display">\[s_Q = \sqrt{\sum_i \left(\frac{\partial Q}{\partial x_i} s_{x_i}\right)^2}\]</span></p>
 <p>Por ejemplo, si <span class="math inline">\(Q = x_1 x_2\)</span>, entonces:</p>
@@ -362,13 +368,13 @@ window.Quarto = {
 </div>
 </div>
 </section>
-<section id="errores-del-instrumento-de-medición" class="level2" data-number="9.4">
-<h2 data-number="9.4" class="anchored" data-anchor-id="errores-del-instrumento-de-medición"><span class="header-section-number">9.4</span> Errores del instrumento de medición</h2>
+<section id="errores-del-instrumento-de-medición" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="errores-del-instrumento-de-medición"><span class="header-section-number">10.4</span> Errores del instrumento de medición</h2>
 <p>Los errores instrumentales provienen de las limitaciones del aparato utilizado. Cada instrumento tiene una resolución mínima o sensibilidad, que determina la menor variación detectable.</p>
 <p>Por ejemplo, una regla graduada en milímetros tiene una incertidumbre de ±0.5 mm. Esta incertidumbre se debe reportar junto con la medida.</p>
 <p><span class="math display">\[ x = 23.4 \pm 0.05 \text{ cm} \]</span></p>
-<section id="cifras-significativas" class="level3" data-number="9.4.1">
-<h3 data-number="9.4.1" class="anchored" data-anchor-id="cifras-significativas"><span class="header-section-number">9.4.1</span> Cifras significativas</h3>
+<section id="cifras-significativas" class="level3" data-number="10.4.1">
+<h3 data-number="10.4.1" class="anchored" data-anchor-id="cifras-significativas"><span class="header-section-number">10.4.1</span> Cifras significativas</h3>
 <p>Las cifras significativas son los dígitos que aportan información sobre la precisión de una medida. Las reglas básicas son:</p>
 <ol type="1">
 <li>Los ceros entre cifras significativas cuentan (ej. 205 → 3 cifras significativas).</li>
@@ -389,8 +395,8 @@ window.Quarto = {
 </div>
 </div>
 </section>
-<section id="combinación-de-errores-instrumentales" class="level3" data-number="9.4.2">
-<h3 data-number="9.4.2" class="anchored" data-anchor-id="combinación-de-errores-instrumentales"><span class="header-section-number">9.4.2</span> Combinación de errores instrumentales</h3>
+<section id="combinación-de-errores-instrumentales" class="level3" data-number="10.4.2">
+<h3 data-number="10.4.2" class="anchored" data-anchor-id="combinación-de-errores-instrumentales"><span class="header-section-number">10.4.2</span> Combinación de errores instrumentales</h3>
 <p>Cuando se suman o restan magnitudes, el error absoluto se combina:</p>
 <p><span class="math display">\[E_Q = \sqrt{E_1^2 + E_2^2}\]</span></p>
 <p>Cuando se multiplican o dividen, se combinan los errores relativos:</p>
@@ -411,8 +417,8 @@ window.Quarto = {
 <p>Estas reglas permiten reportar resultados consistentes con la precisión del instrumento.</p>
 </section>
 </section>
-<section id="errores-del-método" class="level2" data-number="9.5">
-<h2 data-number="9.5" class="anchored" data-anchor-id="errores-del-método"><span class="header-section-number">9.5</span> Errores del método</h2>
+<section id="errores-del-método" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="errores-del-método"><span class="header-section-number">10.5</span> Errores del método</h2>
 <p>El error del método se refiere a la diferencia sistemática entre el valor estimado por un modelo o procedimiento y el valor verdadero de la magnitud. A diferencia de los errores de medición, estos provienen de supuestos teóricos incorrectos, simplificaciones o aproximaciones.</p>
 <p>Ejemplo: suponer linealidad entre dos variables cuando la relación es realmente cuadrática.</p>
 <div class="cell">
@@ -434,10 +440,10 @@ window.Quarto = {
 <p>El error del método se manifiesta en el ajuste deficiente del modelo lineal, con un <span class="math inline">\(R^2\)</span> mucho menor que el del modelo correcto.</p>
 </section>
 </section>
-<section id="parte-ii-opcional-modelo-con-error-de-muestreo-y-error-de-medición" class="level1" data-number="10">
-<h1 data-number="10"><span class="header-section-number">10</span> Parte II (Opcional): Modelo con error de muestreo y error de medición</h1>
-<section id="simulación-básica" class="level2" data-number="10.1">
-<h2 data-number="10.1" class="anchored" data-anchor-id="simulación-básica"><span class="header-section-number">10.1</span> Simulación básica</h2>
+<section id="parte-ii-opcional-modelo-con-error-de-muestreo-y-error-de-medición" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Parte II (Opcional): Modelo con error de muestreo y error de medición</h1>
+<section id="simulación-básica" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="simulación-básica"><span class="header-section-number">11.1</span> Simulación básica</h2>
 <p>En un modelo lineal clásico <span class="math inline">\(Y = \beta_0 + \beta_1 X + \varepsilon\)</span>, si <span class="math inline">\(X\)</span> está medido con error, el estimador OLS de <span class="math inline">\(\beta_1\)</span> tiende a estar atenuado hacia cero.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
@@ -496,8 +502,8 @@ F-statistic:  1670 on 1 and 198 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 <p>El modelo con error de medición subestima la pendiente verdadera (atenuación), mientras que el error de muestreo afecta la variabilidad de los estimadores pero no genera sesgo.</p>
 </section>
-<section id="corrección-por-atenuación" class="level2" data-number="10.2">
-<h2 data-number="10.2" class="anchored" data-anchor-id="corrección-por-atenuación"><span class="header-section-number">10.2</span> Corrección por atenuación</h2>
+<section id="corrección-por-atenuación" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="corrección-por-atenuación"><span class="header-section-number">11.2</span> Corrección por atenuación</h2>
 <p>Si conocemos la fiabilidad de la medición:</p>
 <p><span class="math display">\[R_x^2 = 1 - \frac{Var(U)}{Var(X)}\]</span></p>
 <p>la pendiente corregida es:</p>
@@ -516,30 +522,28 @@ F-statistic:  1670 on 1 and 198 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 <p>La corrección aumenta el valor estimado hacia el verdadero, mitigando el sesgo de atenuación.</p>
 </section>
-<section id="representación-visual-del-sesgo" class="level2" data-number="10.3">
-<h2 data-number="10.3" class="anchored" data-anchor-id="representación-visual-del-sesgo"><span class="header-section-number">10.3</span> Representación visual del sesgo</h2>
+<section id="representación-visual-del-sesgo" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="representación-visual-del-sesgo"><span class="header-section-number">11.3</span> Representación visual del sesgo</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning: package 'ggplot2' was built under R version 4.6.1</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>data_plot <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(X_true, X_obs, Y)</span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>modelo_err <span class="ot">&lt;-</span> <span class="fu">lm</span>(Y <span class="sc">~</span> X_obs)</span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>modelo_true <span class="ot">&lt;-</span> <span class="fu">lm</span>(Y <span class="sc">~</span> X_true)</span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(data_plot, <span class="fu">aes</span>(X_obs, Y)) <span class="sc">+</span></span>
-<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
-<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_abline</span>(<span class="at">intercept =</span> <span class="fu">coef</span>(modelo_err)[<span class="dv">1</span>], <span class="at">slope =</span> <span class="fu">coef</span>(modelo_err)[<span class="dv">2</span>], <span class="at">color =</span> <span class="st">"red"</span>, <span class="at">size =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
-<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_abline</span>(<span class="at">intercept =</span> <span class="fu">coef</span>(modelo_true)[<span class="dv">1</span>], <span class="at">slope =</span> <span class="fu">coef</span>(modelo_true)[<span class="dv">2</span>], <span class="at">color =</span> <span class="st">"blue"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">size =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
-<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Efecto de la atenuación por error de medición"</span>,</span>
-<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Línea roja: modelo con error | Línea azul: modelo verdadero"</span>,</span>
-<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"X observada"</span>, <span class="at">y =</span> <span class="st">"Y"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>data_plot <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(X_true, X_obs, Y)</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>modelo_err <span class="ot">&lt;-</span> <span class="fu">lm</span>(Y <span class="sc">~</span> X_obs)</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>modelo_true <span class="ot">&lt;-</span> <span class="fu">lm</span>(Y <span class="sc">~</span> X_true)</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(data_plot, <span class="fu">aes</span>(X_obs, Y)) <span class="sc">+</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_abline</span>(<span class="at">intercept =</span> <span class="fu">coef</span>(modelo_err)[<span class="dv">1</span>], <span class="at">slope =</span> <span class="fu">coef</span>(modelo_err)[<span class="dv">2</span>], <span class="at">color =</span> <span class="st">"red"</span>, <span class="at">size =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_abline</span>(<span class="at">intercept =</span> <span class="fu">coef</span>(modelo_true)[<span class="dv">1</span>], <span class="at">slope =</span> <span class="fu">coef</span>(modelo_true)[<span class="dv">2</span>], <span class="at">color =</span> <span class="st">"blue"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">size =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Efecto de la atenuación por error de medición"</span>,</span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Línea roja: modelo con error | Línea azul: modelo verdadero"</span>,</span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"X observada"</span>, <span class="at">y =</span> <span class="st">"Y"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
 ℹ Please use `linewidth` instead.</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>p</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>p</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -550,28 +554,28 @@ F-statistic:  1670 on 1 and 198 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 </section>
 </section>
-<section id="parte-iii-ejercicios-prácticos" class="level1" data-number="11">
-<h1 data-number="11"><span class="header-section-number">11</span> Parte III: Ejercicios prácticos</h1>
+<section id="parte-iii-ejercicios-prácticos" class="level1" data-number="12">
+<h1 data-number="12"><span class="header-section-number">12</span> Parte III: Ejercicios prácticos</h1>
 <p>A continuación se proponen ejercicios para reforzar la comprensión de los errores de medición y muestreo:</p>
-<section id="ejercicio-1-estimación-de-errores-experimentales" class="level3" data-number="11.0.1">
-<h3 data-number="11.0.1" class="anchored" data-anchor-id="ejercicio-1-estimación-de-errores-experimentales"><span class="header-section-number">11.0.1</span> Ejercicio 1: Estimación de errores experimentales</h3>
+<section id="ejercicio-1-estimación-de-errores-experimentales" class="level3" data-number="12.0.1">
+<h3 data-number="12.0.1" class="anchored" data-anchor-id="ejercicio-1-estimación-de-errores-experimentales"><span class="header-section-number">12.0.1</span> Ejercicio 1: Estimación de errores experimentales</h3>
 <p>Simula 50 mediciones de una magnitud con valor verdadero 25, con error normal <span class="math inline">\(N(0, 0.5^2)\)</span>. Calcula: 1. El error absoluto medio. 2. El error relativo medio. 3. La desviación estándar de las mediciones.</p>
 </section>
-<section id="ejercicio-2-propagación-de-errores-en-una-función-no-lineal" class="level3" data-number="11.0.2">
-<h3 data-number="11.0.2" class="anchored" data-anchor-id="ejercicio-2-propagación-de-errores-en-una-función-no-lineal"><span class="header-section-number">11.0.2</span> Ejercicio 2: Propagación de errores en una función no lineal</h3>
+<section id="ejercicio-2-propagación-de-errores-en-una-función-no-lineal" class="level3" data-number="12.0.2">
+<h3 data-number="12.0.2" class="anchored" data-anchor-id="ejercicio-2-propagación-de-errores-en-una-función-no-lineal"><span class="header-section-number">12.0.2</span> Ejercicio 2: Propagación de errores en una función no lineal</h3>
 <p>Supón que <span class="math inline">\(Q = x^2 y\)</span>, donde <span class="math inline">\(x = 10 \pm 0.2\)</span> y <span class="math inline">\(y = 5 \pm 0.1\)</span>. Calcula el error total en <span class="math inline">\(Q\)</span> usando la fórmula de propagación.</p>
 </section>
-<section id="ejercicio-3-efecto-del-error-de-medición-en-la-regresión" class="level3" data-number="11.0.3">
-<h3 data-number="11.0.3" class="anchored" data-anchor-id="ejercicio-3-efecto-del-error-de-medición-en-la-regresión"><span class="header-section-number">11.0.3</span> Ejercicio 3: Efecto del error de medición en la regresión</h3>
+<section id="ejercicio-3-efecto-del-error-de-medición-en-la-regresión" class="level3" data-number="12.0.3">
+<h3 data-number="12.0.3" class="anchored" data-anchor-id="ejercicio-3-efecto-del-error-de-medición-en-la-regresión"><span class="header-section-number">12.0.3</span> Ejercicio 3: Efecto del error de medición en la regresión</h3>
 <p>Repite la simulación del modelo lineal, pero incrementa la varianza del error de medición a 10. Observa cómo cambia el valor de <span class="math inline">\(\hat{\beta}_1\)</span> y la fiabilidad <span class="math inline">\(R_x^2\)</span>.</p>
 </section>
-<section id="ejercicio-4-identificación-del-error-del-método" class="level3" data-number="11.0.4">
-<h3 data-number="11.0.4" class="anchored" data-anchor-id="ejercicio-4-identificación-del-error-del-método"><span class="header-section-number">11.0.4</span> Ejercicio 4: Identificación del error del método</h3>
+<section id="ejercicio-4-identificación-del-error-del-método" class="level3" data-number="12.0.4">
+<h3 data-number="12.0.4" class="anchored" data-anchor-id="ejercicio-4-identificación-del-error-del-método"><span class="header-section-number">12.0.4</span> Ejercicio 4: Identificación del error del método</h3>
 <p>Genera datos a partir de una función cúbica y ajusta modelos lineal, cuadrático y cúbico. Evalúa cómo cambia el <span class="math inline">\(R^2\)</span> y discute cuál representa un error de método y cuál un modelo correcto.</p>
 </section>
 </section>
-<section id="conclusiones" class="level1" data-number="12">
-<h1 data-number="12"><span class="header-section-number">12</span> Conclusiones</h1>
+<section id="conclusiones" class="level1" data-number="13">
+<h1 data-number="13"><span class="header-section-number">13</span> Conclusiones</h1>
 <p>Los errores son inherentes a todo proceso de medición y modelización. Comprender su origen y naturaleza permite:</p>
 <ul>
 <li>Cuantificar la incertidumbre real de los resultados.</li>
@@ -986,8 +990,8 @@ F-statistic:  1670 on 1 and 198 DF,  p-value: &lt; 2.2e-16</code></pre>
   </script>
 <nav class="page-navigation column-body">
   <div class="nav-page nav-page-previous">
-      <a href="./t7_ch.html" class="pagination-link" aria-label="Contrastes de hipótesis">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Contrastes de hipótesis</span></span>
+      <a href="./t7B_ANOVA.html" class="pagination-link" aria-label="Tablas ANOVA y prueba t">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Tablas ANOVA y prueba t</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

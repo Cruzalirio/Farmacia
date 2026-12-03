@@ -1,5 +1,5 @@
-
-# Comparar dos grupos
+# Tablas ANOVA y prueba t
+##  Comparar dos grupos
 
 En muchos estudios de farmacia, biomedicina y ciencias de la salud no queremos estimar una sola media, sino **comparar las medias de dos poblaciones**. Por ejemplo:
 
@@ -31,7 +31,7 @@ Antes de elegir una prueba estadística hay que identificar el diseño:
 Esta decisión depende del diseño del estudio, no de los valores observados.
 :::
 
-# La lógica de una prueba de hipótesis
+##  La lógica de una prueba de hipótesis
 
 Una prueba de hipótesis comienza formulando una **hipótesis nula** $H_0$ y una **hipótesis alternativa** $H_1$. Para comparar dos medias poblacionales, la formulación bilateral habitual es
 
@@ -53,7 +53,7 @@ $$
 
 si la pregunta científica es si la media del primer grupo es mayor que la del segundo. La dirección del contraste debe fijarse **antes de observar los resultados**.
 
-## El estadístico de contraste
+###  El estadístico de contraste
 
 La estructura general de las pruebas t es
 
@@ -70,7 +70,7 @@ $$
 
 Un valor de $t$ cercano a 0 indica que la diferencia observada es pequeña en relación con su error típico. Un valor de $|t|$ grande indica que la diferencia es grande comparada con la variabilidad esperada por muestreo.
 
-## El p-valor
+###  El p-valor
 
 El **p-valor** es la probabilidad, suponiendo que $H_0$ sea cierta y que se cumpla el modelo estadístico, de obtener un estadístico de contraste tan extremo como el observado o más extremo.
 
@@ -94,7 +94,7 @@ No rechazar $H_0$ no demuestra que las medias sean iguales. Puede significar que
 Conviene informar siempre la diferencia estimada, su intervalo de confianza y el p-valor. La decisión dicotómica “significativo/no significativo” por sí sola contiene poca información.
 :::
 
-# Prueba t para dos muestras independientes
+##  Prueba t para dos muestras independientes
 
 Sean $X_1$ y $X_2$ dos variables con medias poblacionales $\mu_1$ y $\mu_2$. Disponemos de dos muestras independientes:
 
@@ -111,7 +111,7 @@ $$
 
 Hay dos versiones principales: la prueba t de Student con varianzas iguales y la prueba t de Welch.
 
-## Supuestos generales
+###  Supuestos generales
 
 Para que la inferencia sea válida necesitamos:
 
@@ -125,7 +125,7 @@ La igualdad de varianzas solo es necesaria para la versión clásica de Student,
 Dos columnas de datos no implican automáticamente dos muestras independientes. Si se mide la concentración de un fármaco antes y después en los mismos pacientes, los datos son emparejados.
 :::
 
-# Prueba t de Student con varianzas iguales
+##  Prueba t de Student con varianzas iguales
 
 Si suponemos que
 
@@ -171,7 +171,7 @@ $$
 S_p\sqrt{\frac{1}{n_1}+\frac{1}{n_2}}.
 $$
 
-## ¿Cuándo es razonable suponer varianzas iguales?
+###  ¿Cuándo es razonable suponer varianzas iguales?
 
 La igualdad de varianzas debe justificarse por el conocimiento del proceso y por la exploración de los datos. Comparar únicamente dos desviaciones típicas muestrales no permite saber con certeza si las varianzas poblacionales son iguales.
 
@@ -187,7 +187,7 @@ Un p-valor pequeño aporta evidencia contra la igualdad de varianzas. Un p-valor
 En la práctica, la prueba de Welch es una opción segura por defecto: mantiene buen comportamiento cuando las varianzas son iguales y protege mejor cuando son diferentes, especialmente si los tamaños de grupo también son distintos.
 :::
 
-# Prueba t de Welch
+##  Prueba t de Welch
 
 Welch no supone igualdad de varianzas. El error típico se calcula como
 
@@ -232,7 +232,7 @@ La prueba de Welch suele ser preferible cuando:
 * No existe una razón científica fuerte para suponer varianzas poblacionales iguales.
 :::
 
-# Ejemplo farmacéutico 1: tiempo de disolución
+##  Ejemplo farmacéutico 1: tiempo de disolución
 
 Un laboratorio compara el tiempo de disolución, en minutos, de comprimidos producidos mediante dos métodos de granulación. Se seleccionan 12 comprimidos de cada método. Los comprimidos son distintos, por lo que las muestras son independientes.
 
@@ -298,7 +298,7 @@ Una redacción adecuada sería:
 Después deben añadirse los valores numéricos producidos por el análisis.
 :::
 
-# Tamaño del efecto para dos grupos
+##  Tamaño del efecto para dos grupos
 
 Un p-valor depende tanto del tamaño del efecto como del tamaño muestral. Para describir la magnitud de una diferencia pueden usarse:
 
@@ -338,7 +338,7 @@ c(d_Cohen = d_cohen, g_Hedges = g_hedges)
 Los umbrales 0.2, 0.5 y 0.8 para interpretar $|d|$ como efecto pequeño, medio y grande son convenciones generales, no criterios clínicos. En farmacia, la importancia debe juzgarse con límites de relevancia clínica, terapéutica o de control de calidad definidos para el problema.
 :::
 
-# Prueba t para muestras emparejadas
+##  Prueba t para muestras emparejadas
 
 Supongamos que medimos una variable antes y después de una intervención en los mismos $n$ sujetos. Sean $X_{1i}$ y $X_{2i}$ las dos mediciones de la pareja $i$. Definimos
 
@@ -364,7 +364,7 @@ En la prueba emparejada, la normalidad relevante es la de las **diferencias** $D
 
 El emparejamiento aprovecha la correlación entre las dos mediciones. Cuando esta correlación es positiva, el error típico puede ser menor que el de un análisis que ignore las parejas.
 
-# Ejemplo farmacéutico 2: glucemia antes y después
+##  Ejemplo farmacéutico 2: glucemia antes y después
 
 Se registra la glucemia en ayunas de 15 pacientes antes y cuatro semanas después de iniciar un tratamiento. Las observaciones están emparejadas porque cada paciente aporta dos mediciones.
 
@@ -406,7 +406,7 @@ La estimación positiva representa `antes - después`. Por tanto, un intervalo c
 No se deben analizar estos datos con una prueba t para muestras independientes. Hacerlo ignora la correspondencia entre pacientes y modifica incorrectamente el error típico.
 :::
 
-# Alternativas cuando la normalidad es dudosa
+##  Alternativas cuando la normalidad es dudosa
 
 Las pruebas t son bastante robustas con muestras moderadas y distribuciones no extremadamente asimétricas. No obstante, con muestras pequeñas, valores extremos o distribuciones muy sesgadas, conviene valorar:
 
@@ -419,7 +419,7 @@ Las pruebas t son bastante robustas con muestras moderadas y distribuciones no e
 Mann-Whitney no es simplemente “la prueba no paramétrica para comparar medias”. Su interpretación depende de las distribuciones y, bajo supuestos adicionales, puede relacionarse con diferencias de localización.
 :::
 
-# De dos grupos a varios grupos
+##  De dos grupos a varios grupos
 
 Si queremos comparar tres o más medias, realizar muchas pruebas t por parejas aumenta la probabilidad de cometer al menos un error de tipo I.
 
@@ -437,7 +437,7 @@ $$
 
 El **análisis de la varianza**, ANOVA, permite realizar primero una prueba global de igualdad de medias.
 
-# ANOVA de un factor
+##  ANOVA de un factor
 
 Supongamos que tenemos $k$ grupos independientes. Para el grupo $j$:
 
@@ -461,7 +461,7 @@ $$
 Rechazar la hipótesis nula del ANOVA no indica qué grupos difieren. Solo concluye que los datos no son compatibles con la igualdad de todas las medias. Para localizar las diferencias se necesitan comparaciones planificadas o procedimientos post hoc.
 :::
 
-# Descomposición de la variabilidad
+##  Descomposición de la variabilidad
 
 Sea $X_{ij}$ la observación $i$ del grupo $j$, $\overline{X}_j$ la media de su grupo y $\overline{X}$ la media global. La variabilidad total se descompone en:
 
@@ -490,7 +490,7 @@ $$
 
 La suma de cuadrados entre grupos mide cuánto se separan las medias de grupo de la media global. La suma de cuadrados dentro de los grupos mide la dispersión de las observaciones alrededor de sus respectivas medias.
 
-# La tabla ANOVA
+##  La tabla ANOVA
 
 Las sumas de cuadrados se transforman en cuadrados medios dividiendo por sus grados de libertad:
 
@@ -528,7 +528,7 @@ Una tabla ANOVA típica tiene la forma:
 El nombre “análisis de la varianza” puede resultar extraño porque contrasta medias. La idea es comparar la variabilidad explicada por las diferencias entre medias con la variabilidad residual dentro de los grupos.
 :::
 
-# Modelo lineal del ANOVA
+##  Modelo lineal del ANOVA
 
 El ANOVA de un factor puede escribirse como
 
@@ -557,7 +557,7 @@ Por tanto, los supuestos son:
 
 La independencia suele ser el supuesto más importante y no puede diagnosticarse únicamente con un gráfico. Depende de cómo se obtuvieron los datos.
 
-# Ejemplo farmacéutico 3: cuatro formulaciones
+##  Ejemplo farmacéutico 3: cuatro formulaciones
 
 Un laboratorio compara la cantidad de principio activo liberada a los 30 minutos, en porcentaje, para cuatro formulaciones de un comprimido. Se analizan 10 comprimidos diferentes por formulación.
 
@@ -624,7 +624,7 @@ c(SS_entre = SS_entre,
   SS_total = SS_total)
 ```
 
-# Diagnóstico del ANOVA
+##  Diagnóstico del ANOVA
 
 Los residuos son
 
@@ -657,7 +657,7 @@ leveneTest(liberacion ~ formulacion, data = datos_formulacion)
 No conviene usar pruebas de normalidad de forma mecánica. Con muestras pequeñas tienen poca potencia y con muestras muy grandes detectan desviaciones irrelevantes. Los gráficos, el diseño, la presencia de valores extremos y la robustez del procedimiento deben considerarse conjuntamente.
 :::
 
-# Comparaciones post hoc
+##  Comparaciones post hoc
 
 Si el ANOVA global rechaza la igualdad de medias y queremos comparar todas las parejas, puede utilizarse el procedimiento de Tukey. Este controla la tasa de error familiar para el conjunto de comparaciones por parejas.
 
@@ -682,7 +682,7 @@ Las comparaciones deben elegirse según la pregunta científica:
 
 En un ensayo con un placebo y tres dosis de un fármaco, Dunnett suele ser más adecuado que comparar todas las parejas si la pregunta principal es qué dosis difieren del placebo.
 
-# Tamaños del efecto en ANOVA
+##  Tamaños del efecto en ANOVA
 
 Una medida habitual es eta cuadrado:
 
@@ -715,7 +715,7 @@ omega2
 
 Estas medidas no sustituyen las diferencias entre formulaciones ni sus intervalos. Una proporción de varianza puede ser estadísticamente clara pero poco relevante desde el punto de vista farmacéutico.
 
-# ANOVA de Welch
+##  ANOVA de Welch
 
 Si los grupos son independientes pero las varianzas son diferentes, puede utilizarse el ANOVA de Welch. No requiere homogeneidad de varianzas y ajusta los grados de libertad.
 
@@ -742,7 +742,7 @@ Regla práctica:
 * Comparaciones contra un control: valorar Dunnett.
 :::
 
-# Relación entre la prueba t y el ANOVA
+##  Relación entre la prueba t y el ANOVA
 
 Cuando solo hay dos grupos independientes y se usa el mismo supuesto de varianzas, la prueba t bilateral y el ANOVA de un factor son equivalentes:
 
@@ -765,7 +765,7 @@ c(t_cuadrado = unname(t_student$statistic^2),
   F_ANOVA = unname(summary(anova_dos)[[1]]["metodo", "F value"]))
 ```
 
-# Ejemplo farmacéutico 4: tres dosis y un control
+##  Ejemplo farmacéutico 4: tres dosis y un control
 
 Se compara la reducción de presión arterial sistólica tras ocho semanas entre un grupo placebo y tres dosis de un antihipertensivo. El objetivo principal es valorar cada dosis frente al placebo.
 
@@ -810,7 +810,7 @@ summary(comparaciones_control)
 confint(comparaciones_control)
 ```
 
-# Cómo informar una prueba t
+##  Cómo informar una prueba t
 
 Un informe debe incluir:
 
@@ -831,7 +831,7 @@ Una plantilla es:
 No escribáis “se aceptó la hipótesis nula” solo porque $p\geq 0.05$. Es preferible decir “no se rechazó la hipótesis nula” y acompañarlo del intervalo de confianza, que muestra qué diferencias siguen siendo compatibles con los datos.
 :::
 
-# Cómo informar un ANOVA
+##  Cómo informar un ANOVA
 
 Un informe ANOVA debe incluir:
 
@@ -848,45 +848,45 @@ Una plantilla es:
 
 > La liberación media difirió entre las cuatro formulaciones, $F(3,36)=F$, $p=P$, $\eta^2=E$. Las comparaciones de Tukey mostraron que **[grupos]** presentaron diferencias, mientras que **[grupos]** no mostraron evidencia suficiente de diferencia. Las estimaciones se informaron con intervalos simultáneos del 95%.
 
-# Errores frecuentes
+##  Errores frecuentes
 
 :::{.callout-warning}
-## 1. Elegir independencia o emparejamiento mirando los datos
+###  1. Elegir independencia o emparejamiento mirando los datos
 
 El emparejamiento lo determina el diseño. Dos mediciones del mismo paciente son dependientes aunque la correlación observada sea pequeña.
 :::
 
 :::{.callout-warning}
-## 2. Usar Student después de “aceptar” igualdad de varianzas
+###  2. Usar Student después de “aceptar” igualdad de varianzas
 
 Una prueba de Levene no demuestra igualdad. Si hay dudas, Welch suele ser una opción adecuada.
 :::
 
 :::{.callout-warning}
-## 3. Interpretar $p>0.05$ como equivalencia
+###  3. Interpretar $p>0.05$ como equivalencia
 
 Demostrar equivalencia requiere márgenes de equivalencia definidos previamente y una prueba específica, como TOST, no una prueba t convencional no significativa.
 :::
 
 :::{.callout-warning}
-## 4. Confundir significación estadística con relevancia clínica
+###  4. Confundir significación estadística con relevancia clínica
 
 Una reducción media de 1 mmHg puede resultar estadísticamente significativa con una muestra enorme y, aun así, no ser farmacológicamente importante.
 :::
 
 :::{.callout-warning}
-## 5. Hacer muchas pruebas t sin corrección
+###  5. Hacer muchas pruebas t sin corrección
 
 La multiplicidad eleva el riesgo de falsos positivos. Deben utilizarse ANOVA, contrastes planificados o ajustes como Holm, Tukey o Dunnett.
 :::
 
 :::{.callout-warning}
-## 6. Ignorar la unidad experimental
+###  6. Ignorar la unidad experimental
 
 Medir varias tabletas del mismo lote no siempre equivale a disponer de lotes independientes. Si el tratamiento se aplicó por lote, el lote puede ser la unidad experimental. Tratar réplicas técnicas como independientes produce pseudorreplicación.
 :::
 
-# Elección rápida del método
+##  Elección rápida del método
 
 | Situación | Método principal | Observación |
 |---|---|---|
@@ -899,9 +899,9 @@ Medir varias tabletas del mismo lote no siempre equivale a disponer de lotes ind
 | Objetivo de demostrar equivalencia | TOST | Requiere margen clínico previo |
 | Datos jerárquicos o repetidos | Modelo mixto | No ignorar paciente, lote o centro |
 
-# Ejercicios
+##  Ejercicios
 
-## Ejercicio 1
+###  Ejercicio 1
 
 Se comparan dos formulaciones de liberación prolongada. En 20 comprimidos de la formulación A se obtiene una liberación media a 12 horas del 81% con DE 6%. En 14 comprimidos de la formulación B, la media es 76% con DE 9%.
 
@@ -931,7 +931,7 @@ c(diferencia = diferencia, SE = SE, gl = nu,
   inferior = IC[1], superior = IC[2])
 ```
 
-## Ejercicio 2
+###  Ejercicio 2
 
 Doce pacientes registran su intensidad de dolor, en una escala de 0 a 10, antes y después de recibir un analgésico.
 
@@ -940,7 +940,7 @@ Doce pacientes registran su intensidad de dolor, en una escala de 0 a 10, antes 
 3. ¿Qué significa una diferencia media `antes - después` positiva?
 4. ¿Qué procedimiento alternativo consideraríais si las diferencias contienen valores extremos severos?
 
-## Ejercicio 3
+###  Ejercicio 3
 
 Un estudio compara la concentración máxima $C_{max}$ obtenida con cuatro formulaciones. El ANOVA produce $F(3,76)=5.42$ y $p=0.002$.
 
@@ -949,7 +949,7 @@ Un estudio compara la concentración máxima $C_{max}$ obtenida con cuatro formu
 3. ¿Qué método usaríais para todas las comparaciones por parejas si las varianzas son homogéneas?
 4. ¿Qué usaríais si las varianzas son claramente diferentes?
 
-## Ejercicio 4
+###  Ejercicio 4
 
 En un ensayo, tres dosis se comparan con placebo. El investigador realiza seis pruebas t sin ajuste y destaca únicamente la de menor p-valor.
 
@@ -957,7 +957,7 @@ En un ensayo, tres dosis se comparan con placebo. El investigador realiza seis p
 2. Proponed un análisis global.
 3. Proponed un método de comparación especialmente adecuado si solo interesan las tres comparaciones contra placebo.
 
-# Resumen
+##  Resumen
 
 :::{.callout-important}
 * La prueba t de dos grupos contrasta una diferencia de medias respecto de un valor, normalmente 0.
