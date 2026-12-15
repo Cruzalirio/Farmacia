@@ -357,7 +357,7 @@ Importante
 <thead>
 <tr class="header">
 <th style="text-align: right;">Presión de <span class="math inline">\(CO_2\)</span> (atm)</th>
-<th style="text-align: right;">n</th>
+<th style="text-align: right;"><span class="math inline">\(n_j\)</span></th>
 <th style="text-align: right;">Incremento medio (%)</th>
 </tr>
 </thead>
@@ -456,13 +456,13 @@ c=\binom{k}{2}=\frac{k(k-1)}{2}
 <p>Consideremos un experimento en el que queremos comparar <span class="math inline">\(k\geq 3\)</span> grupos independientes. Para cada grupo se dispone de una muestra de observaciones de una variable cuantitativa.</p>
 <p>Denotaremos por <span class="math inline">\(X_{ij}\)</span> el resultado observado en la unidad experimental <span class="math inline">\(j\)</span> del tratamiento <span class="math inline">\(i\)</span>, donde:</p>
 <ul>
-<li><span class="math inline">\(i=1,\ldots,k\)</span> identifica el tratamiento.</li>
-<li><span class="math inline">\(j=1,\ldots,n_i\)</span> identifica la observación dentro del tratamiento.</li>
-<li><span class="math inline">\(n_i\)</span> es el tamaño muestral del grupo <span class="math inline">\(i\)</span>.</li>
+<li><span class="math inline">\(j=1,\ldots,k\)</span> identifica el tratamiento.</li>
+<li><span class="math inline">\(i=1,\ldots,n_j\)</span> identifica la observación dentro del tratamiento.</li>
+<li><span class="math inline">\(n_j\)</span> es el tamaño muestral del grupo <span class="math inline">\(i\)</span>.</li>
 </ul>
 <p>El tamaño muestral total es:</p>
 <p><span class="math display">\[
-N=\sum_{i=1}^k n_i.
+n=\sum_{j=1}^k n_j.
 \]</span></p>
 <p>Los grupos no tienen por qué contener el mismo número de observaciones, aunque los diseños equilibrados suelen facilitar la interpretación y pueden ofrecer propiedades estadísticas favorables.</p>
 <p>Para que el ANOVA clásico proporcione inferencias adecuadas debemos considerar una serie de supuestos relacionados con el diseño experimental y con el comportamiento de los errores del modelo.</p>
@@ -555,11 +555,11 @@ Nota
 <p>Finalmente, necesitamos disponer de suficientes observaciones para estimar la variabilidad residual.</p>
 <p>En el ANOVA de una vía, los grados de libertad del error son:</p>
 <p><span class="math display">\[
-gl_E=N-k.
+gl_E=n-k.
 \]</span></p>
 <p>Por tanto, necesitamos:</p>
 <p><span class="math display">\[
-N&gt;k.
+n&gt;k.
 \]</span></p>
 <p>Si cada grupo contiene una única observación, no es posible estimar la variabilidad dentro de los tratamientos y, por tanto, no podemos construir el contraste ANOVA clásico.</p>
 <p>Además, aunque el modelo pueda calcularse con muestras pequeñas, la precisión de las estimaciones y la capacidad para detectar diferencias dependen del tamaño muestral y de la variabilidad de los datos.</p>
@@ -609,13 +609,13 @@ N&gt;k.
 <h3 data-number="8.2.2" class="anchored" data-anchor-id="modelo-estadístico"><span class="header-section-number">8.2.2</span> Modelo estadístico</h3>
 <p>El modelo de efectos fijos de una vía puede escribirse como:</p>
 <p><span class="math display">\[
-X_{ij}=\mu+\alpha_i+\varepsilon_{ij},
+X_{ij}=\mu+\alpha_j+\varepsilon_{ij},
 \]</span></p>
 <p>donde:</p>
 <ul>
 <li><span class="math inline">\(\mu\)</span> representa la media global de referencia.</li>
-<li><span class="math inline">\(\alpha_i\)</span> representa el efecto del tratamiento <span class="math inline">\(i\)</span>.</li>
-<li><span class="math inline">\(\varepsilon_{ij}\)</span> representa el error aleatorio de la observación <span class="math inline">\(j\)</span> en el tratamiento <span class="math inline">\(i\)</span>.</li>
+<li><span class="math inline">\(\alpha_j\)</span> representa el efecto del tratamiento <span class="math inline">\(j\)</span>.</li>
+<li><span class="math inline">\(\varepsilon_{ij}\)</span> representa el error aleatorio de la observación <span class="math inline">\(i\)</span> en el tratamiento <span class="math inline">\(j\)</span>.</li>
 </ul>
 <p>La expresión indica que cada observación está formada por una parte asociada al comportamiento medio general, una contribución correspondiente al tratamiento y una desviación aleatoria.</p>
 <p>En el modelo clásico, los errores se consideran independientes, normales, con media cero y varianza común:</p>
@@ -624,7 +624,7 @@ X_{ij}=\mu+\alpha_i+\varepsilon_{ij},
 \]</span></p>
 <p>La media del grupo <span class="math inline">\(i\)</span> puede expresarse como:</p>
 <p><span class="math display">\[
-\mu_i=\mu+\alpha_i.
+\mu_j=\mu+\alpha_j.
 \]</span></p>
 <p>Por tanto, contrastar la igualdad de las medias equivale a contrastar que todos los efectos de tratamiento son iguales a cero:</p>
 <p><span class="math display">\[
@@ -635,18 +635,18 @@ H_0:\alpha_1=\alpha_2=\cdots=\alpha_k=0.
 <section id="descomposición-de-la-variabilidad" class="level3" data-number="8.2.3">
 <h3 data-number="8.2.3" class="anchored" data-anchor-id="descomposición-de-la-variabilidad"><span class="header-section-number">8.2.3</span> Descomposición de la variabilidad</h3>
 <p>Para construir el estadístico del ANOVA necesitamos separar la variabilidad total en dos componentes: la variabilidad explicada por las diferencias entre tratamientos y la variabilidad que permanece dentro de los grupos.</p>
-<p>Sean <span class="math inline">\(\bar X_i\)</span> la media muestral del tratamiento <span class="math inline">\(i\)</span> y <span class="math inline">\(\bar X\)</span> la media global:</p>
+<p>Sean <span class="math inline">\(\bar X_j\)</span> la media muestral del tratamiento <span class="math inline">\(j\)</span> y <span class="math inline">\(\bar X\)</span> la media global:</p>
 <p><span class="math display">\[
-\bar X_i=\frac{1}{n_i}\sum_{j=1}^{n_i}X_{ij},
+\bar X_j=\frac{1}{n_j}\sum_{i=1}^{n_j}X_{ij},
 \]</span></p>
 <p><span class="math display">\[
-\bar X=\frac{1}{N}\sum_{i=1}^k\sum_{j=1}^{n_i}X_{ij}.
+\bar X=\frac{1}{n}\sum_{j=1}^k\sum_{i=1}^{n_j}X_{ij}.
 \]</span></p>
 <p>La media global se calcula utilizando todas las observaciones, mientras que cada media de grupo se obtiene exclusivamente a partir de las observaciones correspondientes a ese tratamiento.</p>
 <p>La variabilidad total se calcula sumando las desviaciones cuadráticas de todas las observaciones respecto a la media global:</p>
 <p><span class="math display">\[
 SS_{Total}=
-\sum_{i=1}^k\sum_{j=1}^{n_i}(X_{ij}-\bar X)^2.
+\sum_{j=1}^k\sum_{i=1}^{n_j}(X_{ij}-\bar X)^2.
 \]</span></p>
 <p>Este valor cuantifica cuánto varían las observaciones en su conjunto.</p>
 <p>Podemos descomponer esta cantidad en dos partes:</p>
@@ -654,10 +654,10 @@ SS_{Total}=
 \begin{aligned}
 SS_{Total}
 &amp;=
-\underbrace{\sum_{i=1}^k n_i(\bar X_i-\bar X)^2}_{SS_{Trat}}\\
+\underbrace{\sum_{j=1}^k n_j(\bar X_j-\bar X)^2}_{SS_{Trat}}\\
 &amp;\quad+
-\underbrace{\sum_{i=1}^k\sum_{j=1}^{n_i}
-(X_{ij}-\bar X_i)^2}_{SS_E}.
+\underbrace{\sum_{j=1}^k\sum_{i=1}^{n_j}
+(X_{ij}-\bar X_j)^2}_{SS_E}.
 \end{aligned}
 \]</span></p>
 <p>El primer componente, <span class="math inline">\(SS_{Trat}\)</span>, mide la variabilidad entre tratamientos. Para calcularlo se compara cada media de grupo con la media global, ponderando por el tamaño muestral correspondiente.</p>
@@ -680,14 +680,14 @@ gl_{Trat}=k-1.
 \]</span></p>
 <p>Los grados de libertad residuales son:</p>
 <p><span class="math display">\[
-gl_E=N-k.
+gl_E=n-k.
 \]</span></p>
 <p>Por tanto, los cuadrados medios son:</p>
 <p><span class="math display">\[
 MS_{Trat}=\frac{SS_{Trat}}{k-1},
 \]</span></p>
 <p><span class="math display">\[
-MS_E=\frac{SS_E}{N-k}.
+MS_E=\frac{SS_E}{n-k}.
 \]</span></p>
 <p>El cuadrado medio entre tratamientos representa una medida de variabilidad asociada a las diferencias entre las medias de los grupos.</p>
 <p>El cuadrado medio residual proporciona una estimación de la varianza común dentro de los grupos, bajo los supuestos del modelo clásico.</p>
@@ -703,7 +703,7 @@ F=\frac{MS_{Trat}}{MS_E}.
 <p>Por ello, valores grandes de <span class="math inline">\(F\)</span> constituyen evidencia contra la hipótesis nula.</p>
 <p>Bajo <span class="math inline">\(H_0\)</span> y los supuestos del ANOVA clásico:</p>
 <p><span class="math display">\[
-F\sim F_{k-1,N-k}.
+F\sim F_{k-1,n-k}.
 \]</span></p>
 <p>El valor <em>p</em> se calcula como la probabilidad de obtener un estadístico <span class="math inline">\(F\)</span> igual o mayor que el observado si la hipótesis nula fuera cierta.</p>
 <p>Para dos grupos, el ANOVA clásico es equivalente a la prueba <em>t</em> de dos muestras independientes con varianzas iguales:</p>
@@ -742,14 +742,14 @@ F=t^2.
 </tr>
 <tr class="even">
 <td>Error</td>
-<td style="text-align: right;"><span class="math inline">\(N-k\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(n-k\)</span></td>
 <td style="text-align: right;"><span class="math inline">\(SS_E\)</span></td>
-<td style="text-align: right;"><span class="math inline">\(SS_E/(N-k)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(SS_E/(n-k)\)</span></td>
 <td style="text-align: right;"></td>
 </tr>
 <tr class="odd">
 <td>Total</td>
-<td style="text-align: right;"><span class="math inline">\(N-1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(n-1\)</span></td>
 <td style="text-align: right;"><span class="math inline">\(SS_{Total}\)</span></td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
@@ -770,7 +770,7 @@ F=t^2.
 <p>La pregunta es si las diferencias observadas en el incremento de masa celular pueden atribuirse únicamente a la variabilidad entre cultivos o si existe evidencia de que la presión modifica el crecimiento medio.</p>
 <p>A partir de los datos se obtiene:</p>
 <ul>
-<li><span class="math inline">\(N=50\)</span>, <span class="math inline">\(k=5\)</span>.</li>
+<li><span class="math inline">\(n=50\)</span>, <span class="math inline">\(k=5\)</span>.</li>
 <li>Media global: <span class="math inline">\(\bar X=36.708\)</span>.</li>
 <li><span class="math inline">\(SS_{Total}=12522.36\)</span>.</li>
 <li><span class="math inline">\(SS_{Trat}=11274.32\)</span>.</li>
@@ -898,7 +898,7 @@ F(4,45)\approx101.63,\qquad p&lt;0.001.
 <thead>
 <tr class="header">
 <th>Tratamiento</th>
-<th style="text-align: right;">n</th>
+<th style="text-align: right;"><span class="math inline">\(n_j\)</span></th>
 <th style="text-align: right;">Media de expresión</th>
 </tr>
 </thead>
@@ -931,7 +931,7 @@ F(4,45)\approx101.63,\qquad p&lt;0.001.
 <h3 data-number="8.4.2" class="anchored" data-anchor-id="anova-e-interpretación"><span class="header-section-number">8.4.2</span> ANOVA e interpretación</h3>
 <p>A partir de los datos se obtiene:</p>
 <ul>
-<li><span class="math inline">\(N=20\)</span>, <span class="math inline">\(k=4\)</span>, <span class="math inline">\(\bar X=83.65\)</span>.</li>
+<li><span class="math inline">\(n=20\)</span>, <span class="math inline">\(k=4\)</span>, <span class="math inline">\(\bar X=83.65\)</span>.</li>
 <li><span class="math inline">\(SS_{Total}=2766.55\)</span>, <span class="math inline">\(SS_{Trat}=1528.15\)</span>, <span class="math inline">\(SS_E=1238.40\)</span>.</li>
 <li><span class="math inline">\(MS_{Trat}=509.38\)</span>, <span class="math inline">\(MS_E=77.40\)</span>.</li>
 <li><span class="math inline">\(F(3,16)=6.58\)</span>; <span class="math inline">\(p\approx0.0042\)</span>.</li>
@@ -1011,11 +1011,11 @@ c=\binom{k}{2}=\frac{k(k-1)}{2}
 <p><span class="math display">\[
 T_{ij}=
 \frac{\bar X_i-\bar X_j}
-{\sqrt{MS_E\left(\frac1{n_i}+\frac1{n_j}\right)}}.
+{\sqrt{MS_E\left(\frac1{n_j}+\frac1{n_j}\right)}}.
 \]</span></p>
 <p>La diferencia entre las medias muestrales se compara con su error estándar estimado.</p>
 <p>La ventaja de utilizar <span class="math inline">\(MS_E\)</span> es que la estimación de la variabilidad residual utiliza información procedente de todos los grupos, en lugar de calcular una varianza independiente para cada pareja.</p>
-<p>Bajo la hipótesis nula de esa comparación y los supuestos del modelo clásico, se utiliza una distribución <em>t</em> con <span class="math inline">\(N-k\)</span> grados de libertad.</p>
+<p>Bajo la hipótesis nula de esa comparación y los supuestos del modelo clásico, se utiliza una distribución <em>t</em> con <span class="math inline">\(n-k\)</span> grados de libertad.</p>
 <p>Una vez obtenidos los valores <em>p</em> individuales, debemos aplicar un procedimiento de ajuste para controlar el error familiar.</p>
 </section>
 <section id="ajuste-de-bonferroni" class="level3" data-number="8.5.3">
