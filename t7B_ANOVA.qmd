@@ -1,972 +1,1002 @@
-# Tablas ANOVA y prueba t
-##  Comparar dos grupos
+# Tablas ANOVA
 
-En muchos estudios de farmacia, biomedicina y ciencias de la salud no queremos estimar una sola media, sino **comparar las medias de dos poblaciones**. Por ejemplo:
+## Introducción
+En temas anteriores hemos estudiado cómo comparar dos medias poblacionales mediante una prueba *t* para muestras independientes. Sin embargo, en muchos problemas de investigación farmacéutica no estamos interesados únicamente en comparar dos tratamientos. Es habitual que un investigador quiera evaluar simultáneamente varias formulaciones, concentraciones, técnicas de fabricación o condiciones experimentales.
 
-* Comparar la reducción media de la presión arterial obtenida con dos antihipertensivos.
-* Comparar el tiempo medio de disolución de comprimidos fabricados mediante dos procedimientos.
-* Comparar la concentración plasmática media de un principio activo en pacientes que reciben dos formulaciones.
-* Comparar el colesterol medio antes y después de iniciar un tratamiento.
+Por ejemplo, podemos preguntarnos si cuatro formulaciones de un medicamento producen concentraciones plasmáticas medias diferentes, si cinco concentraciones de un compuesto modifican el crecimiento de un cultivo celular o si distintos procedimientos de fabricación afectan al porcentaje de disolución de un comprimido.
 
-La pregunta inferencial ya no es simplemente cuánto vale una media poblacional, sino cuánto vale una **diferencia de medias**:
+En estas situaciones necesitamos una metodología que permita comparar tres o más medias mediante un único contraste global. El análisis de la varianza, conocido como ANOVA (*Analysis of Variance*), proporciona precisamente este procedimiento.
+
+La idea fundamental consiste en estudiar si las diferencias observadas entre las medias de los grupos son suficientemente grandes en relación con la variabilidad que existe dentro de cada grupo. De esta manera podemos distinguir entre diferencias que podrían explicarse por la variabilidad aleatoria de las observaciones y diferencias que proporcionan evidencia de efectos asociados a los tratamientos.
+
+Al finalizar el tema, el estudiante podrá:
+
+- Reconocer cuándo corresponde utilizar un ANOVA de una vía.
+- Comprender la descomposición de la variabilidad y la construcción del estadístico $F$.
+- Formular e interpretar las hipótesis de un contraste global de igualdad de medias.
+- Organizar los datos en jamovi y realizar un ANOVA.
+- Evaluar los supuestos del modelo y comprender las consecuencias de sus posibles incumplimientos.
+- Realizar comparaciones múltiples y redactar conclusiones apropiadas en el contexto farmacéutico.
+
+
+### Un problema de microbiología farmacéutica
+
+Consideremos una situación habitual en microbiología y tecnología farmacéutica. Durante el almacenamiento y conservación de determinados productos, el crecimiento de microorganismos puede comprometer la calidad y seguridad del producto final. Por ello, resulta de interés estudiar qué condiciones ambientales favorecen o dificultan el desarrollo microbiano.
+
+Una de las variables que puede modificarse experimentalmente es la presión parcial de dióxido de carbono ($CO_2$). En determinadas condiciones, el aumento de esta presión puede inhibir el crecimiento de algunos microorganismos. Conocer la magnitud de este efecto permite evaluar estrategias de conservación y establecer condiciones adecuadas para el almacenamiento de productos.
+
+**Ejemplo** Se investiga el efecto de la presión de $CO_2$ sobre el crecimiento de *Pseudomonas fragi*, microorganismo relevante para el control microbiológico y la conservación de productos. Para ello, se ensayan cinco presiones de $CO_2$: 0.00, 0.08, 0.29, 0.50 y 0.86 atm. En cada condición se estudian diez cultivos independientes y se registra el porcentaje de incremento de la masa celular tras una hora.
+
+El objetivo científico es determinar si el crecimiento medio del microorganismo es el mismo bajo las cinco condiciones o si, por el contrario, algunas presiones producen respuestas diferentes.
+
+La pregunta estadística puede formularse mediante las hipótesis:
 
 $$
-\Delta=\mu_1-\mu_2.
+H_0:\mu_{0.00}=\mu_{0.08}=\mu_{0.29}=\mu_{0.50}=\mu_{0.86},
 $$
 
-A partir de las muestras calcularemos
-
 $$
-\widehat{\Delta}=\overline{X}_1-\overline{X}_2.
+H_1:\text{al menos dos de estas medias son diferentes}.
 $$
 
-Sin embargo, una diferencia observada entre medias muestrales puede deberse a una diferencia real entre las poblaciones o a la variabilidad propia del muestreo. Las pruebas t permiten valorar si la diferencia observada es demasiado grande para atribuirla razonablemente al azar bajo un modelo determinado.
+La hipótesis nula establece que la presión de $CO_2$ no produce diferencias en el crecimiento medio entre las condiciones experimentales. La alternativa indica que existe al menos una diferencia entre dos de las medias poblacionales.
 
-:::{.callout-important}
-Antes de elegir una prueba estadística hay que identificar el diseño:
+Es importante observar que la hipótesis alternativa no afirma que todas las medias sean diferentes. Podría ocurrir, por ejemplo, que cuatro presiones produjeran respuestas similares y únicamente una de ellas generase una respuesta distinta.
 
-* **Muestras independientes**: cada sujeto pertenece a un único grupo y no existe un emparejamiento natural entre observaciones.
-* **Muestras emparejadas**: las dos mediciones pertenecen al mismo sujeto o cada observación de un grupo está vinculada explícitamente con una observación del otro.
-
-Esta decisión depende del diseño del estudio, no de los valores observados.
+::: {.callout-important}
+El ANOVA permite contrastar si todas las medias poblacionales son iguales frente a la posibilidad de que al menos dos sean diferentes. No identifica por sí solo qué grupos presentan esas diferencias.
 :::
 
-##  La lógica de una prueba de hipótesis
+Los datos completos se encuentran en el archivo complementario `cultivos_CO2_jamovi.csv`. Las medias observadas son:
 
-Una prueba de hipótesis comienza formulando una **hipótesis nula** $H_0$ y una **hipótesis alternativa** $H_1$. Para comparar dos medias poblacionales, la formulación bilateral habitual es
+| Presión de $CO_2$ (atm) | n | Incremento medio (%) |
+|------------------------:|--:|---------------------:|
+| 0.00 | 10 | 59.14 |
+| 0.08 | 10 | 46.04 |
+| 0.29 | 10 | 36.45 |
+| 0.50 | 10 | 25.47 |
+| 0.86 | 10 | 16.44 |
 
-$$
-H_0:\mu_1-\mu_2=0,
-\qquad
-H_1:\mu_1-\mu_2\neq 0.
-$$
+Se aprecia una disminución progresiva del incremento medio de masa celular a medida que aumenta la presión de $CO_2$. Sin embargo, observar diferencias entre medias muestrales no es suficiente para concluir que existen diferencias poblacionales. Incluso si todas las poblaciones tuvieran la misma media, sería esperable encontrar pequeñas diferencias entre las medias calculadas a partir de muestras independientes.
 
-La hipótesis nula afirma que no hay diferencia entre las medias poblacionales. La hipótesis alternativa afirma que sí existe una diferencia, sin especificar su dirección.
+El ANOVA permite valorar si las diferencias observadas son suficientemente grandes en relación con la variabilidad experimental.
 
-También pueden plantearse contrastes unilaterales:
+En este ejemplo, la variable dependiente es el incremento porcentual de masa celular y el factor es la presión de $CO_2$, tratada como una variable categórica con cinco niveles. Aunque la presión es numérica en origen, aquí se comparan cinco condiciones experimentales concretas. No se pretende ajustar una relación lineal entre presión y crecimiento, sino comparar las respuestas medias correspondientes a las condiciones ensayadas.
 
-$$
-H_0:\mu_1-\mu_2\leq 0,
-\qquad
-H_1:\mu_1-\mu_2>0,
-$$
+### Poblaciones, factores y tratamientos
 
-si la pregunta científica es si la media del primer grupo es mayor que la del segundo. La dirección del contraste debe fijarse **antes de observar los resultados**.
+En un ANOVA de una vía consideramos una variable cuantitativa que queremos explicar o comparar y un factor categórico que define los grupos de interés.
 
-###  El estadístico de contraste
+Por ejemplo, en Farmacia podríamos estudiar:
 
-La estructura general de las pruebas t es
+- La concentración plasmática de un fármaco bajo cuatro formulaciones diferentes.
+- El porcentaje de disolución de comprimidos elaborados mediante tres procesos de fabricación.
+- La respuesta de cultivos celulares expuestos a cinco concentraciones de un compuesto.
+- La expresión de un gen tras aplicar cuatro tratamientos experimentales.
 
-$$
-t=\frac{\text{estimación observada}-\text{valor planteado por }H_0}
-{\text{error típico de la estimación}}.
-$$
+En todos estos problemas existe una variable cuantitativa cuya media puede variar entre diferentes condiciones experimentales.
 
-En una comparación de dos medias con diferencia nula bajo $H_0$:
+Denotaremos por $\mu_1,\ldots,\mu_k$ las medias poblacionales de los $k$ grupos. El contraste global se expresa como:
 
 $$
-t=\frac{\overline{X}_1-\overline{X}_2}{SE(\overline{X}_1-\overline{X}_2)}.
+\begin{aligned}
+H_0 &: \mu_1=\mu_2=\cdots=\mu_k,\\
+H_1 &: \exists\,i\ne j\text{ tales que }\mu_i\ne\mu_j.
+\end{aligned}
 $$
 
-Un valor de $t$ cercano a 0 indica que la diferencia observada es pequeña en relación con su error típico. Un valor de $|t|$ grande indica que la diferencia es grande comparada con la variabilidad esperada por muestreo.
+La hipótesis nula establece que las medias de todas las poblaciones son iguales. La alternativa indica que existe al menos una pareja de grupos con medias diferentes.
 
-###  El p-valor
+Una posibilidad sería realizar pruebas *t* independientes entre todas las parejas de grupos. Sin embargo, esta estrategia presenta un problema: cuanto mayor sea el número de comparaciones realizadas, mayor será la probabilidad de encontrar al menos una diferencia significativa simplemente por azar.
 
-El **p-valor** es la probabilidad, suponiendo que $H_0$ sea cierta y que se cumpla el modelo estadístico, de obtener un estadístico de contraste tan extremo como el observado o más extremo.
+Con $k$ grupos existen:
 
-:::{.callout-warning}
-El p-valor no es:
+$$
+c=\binom{k}{2}=\frac{k(k-1)}{2}
+$$
 
-* La probabilidad de que $H_0$ sea cierta.
-* La probabilidad de que el resultado se deba al azar.
-* El tamaño o la importancia clínica del efecto.
-* La probabilidad de reproducir el resultado en otro estudio.
+comparaciones posibles por parejas.
+
+Por ejemplo, con cinco tratamientos existen diez comparaciones diferentes. Realizar todas estas pruebas sin controlar la multiplicidad puede aumentar considerablemente el riesgo de cometer errores de tipo I.
+
+Por este motivo, el ANOVA proporciona primero un contraste global. Si el resultado es significativo, podremos estudiar posteriormente qué grupos presentan diferencias mediante procedimientos de comparaciones múltiples.
+
+### ¿Por qué se llama análisis de la varianza?
+
+Aunque el objetivo científico suele ser comparar medias, el procedimiento utiliza la variabilidad de las observaciones para construir el contraste estadístico.
+
+Para comprender esta idea, imaginemos que medimos el porcentaje de disolución de comprimidos fabricados mediante tres procedimientos distintos.
+
+Si los tres procedimientos producen medias muy parecidas y, además, las observaciones de cada procedimiento presentan una dispersión considerable, las diferencias entre las medias podrían explicarse fácilmente por la variabilidad experimental.
+
+En cambio, si las medias están muy separadas y las observaciones de cada grupo presentan poca dispersión, sería menos razonable atribuir esas diferencias únicamente al azar.
+
+El ANOVA compara precisamente estos dos componentes de variabilidad.
+
+Podemos distinguir:
+
+1. Variabilidad total: representa la dispersión de todas las observaciones respecto a la media global.
+2. Variabilidad entre tratamientos: representa cuánto se separan las medias de los distintos grupos respecto a la media global.
+3. Variabilidad dentro de los tratamientos: representa cuánto se dispersan las observaciones individuales respecto a la media de su propio grupo.
+
+La idea central es que, si las medias poblacionales son iguales, las diferencias entre las medias muestrales deberían ser compatibles con la variabilidad que observamos dentro de los grupos.
+
+Cuando la variabilidad entre tratamientos es considerablemente mayor que la variabilidad residual, obtenemos evidencia contra la hipótesis de igualdad de medias.
+
+### Diseños básicos de ANOVA
+
+El ANOVA puede utilizarse en diferentes diseños experimentales. Es importante distinguirlos porque no todos los datos pueden analizarse mediante el mismo modelo.
+
+- ANOVA de una vía: considera un único factor categórico y grupos independientes. Es el objeto principal de este tema.
+- ANOVA en bloques o de medidas relacionadas: incorpora el apareamiento o bloqueo de las observaciones. Se utiliza, por ejemplo, cuando los mismos sujetos reciben diferentes tratamientos o cuando las unidades experimentales se agrupan en bloques homogéneos.
+- ANOVA de dos vías: considera dos factores y permite estudiar sus efectos y, según el diseño, la interacción entre ellos.
+
+En Farmacia, comparar cuatro formulaciones administradas a cuatro grupos diferentes de pacientes corresponde a un diseño de una vía.
+
+Por el contrario, si los mismos pacientes reciben las cuatro formulaciones en diferentes periodos y se mide su concentración plasmática, las observaciones están relacionadas. En ese caso no sería adecuado utilizar directamente un ANOVA de una vía para grupos independientes.
+
+## ANOVA de una vía
+
+### Diseño experimental y condiciones del modelo
+
+Consideremos un experimento en el que queremos comparar $k\geq 3$ grupos independientes. Para cada grupo se dispone de una muestra de observaciones de una variable cuantitativa.
+
+Denotaremos por $X_{ij}$ el resultado observado en la unidad experimental $j$ del tratamiento $i$, donde:
+
+- $i=1,\ldots,k$ identifica el tratamiento.
+- $j=1,\ldots,n_i$ identifica la observación dentro del tratamiento.
+- $n_i$ es el tamaño muestral del grupo $i$.
+
+El tamaño muestral total es:
+
+$$
+N=\sum_{i=1}^k n_i.
+$$
+
+Los grupos no tienen por qué contener el mismo número de observaciones, aunque los diseños equilibrados suelen facilitar la interpretación y pueden ofrecer propiedades estadísticas favorables.
+
+Para que el ANOVA clásico proporcione inferencias adecuadas debemos considerar una serie de supuestos relacionados con el diseño experimental y con el comportamiento de los errores del modelo.
+
+#### Independencia de las observaciones
+
+La independencia significa que el resultado de una unidad experimental no debe proporcionar información adicional sobre el resultado de otra unidad, una vez consideradas las condiciones del diseño.
+
+Por ejemplo, si estudiamos el efecto de un medicamento sobre veinte pacientes, lo habitual es que cada paciente constituya una unidad experimental independiente. Una observación correspondiente a un paciente no debería estar condicionada directamente por la respuesta de otro.
+
+En cambio, si medimos la concentración plasmática de un medicamento en los mismos pacientes durante cinco momentos diferentes, las cinco observaciones de cada paciente no son independientes. Todas proceden del mismo individuo y, por tanto, pueden compartir características fisiológicas que influyen en las mediciones.
+
+Algo parecido ocurre en microbiología. Si obtenemos diez mediciones de un mismo cultivo, no podemos considerarlas automáticamente diez réplicas independientes. Son mediciones relacionadas de una misma unidad experimental.
+
+La independencia también puede verse comprometida cuando los pacientes proceden de centros diferentes, cuando existen lotes de fabricación compartidos o cuando las unidades experimentales están agrupadas en familias, hospitales o laboratorios.
+
+Por tanto, este supuesto depende fundamentalmente de cómo se haya diseñado y ejecutado el experimento.
+
+No existe un contraste estadístico sencillo que permita garantizar la independencia. Debemos conocer cómo se seleccionaron las unidades experimentales, cómo se asignaron los tratamientos y cómo se obtuvieron las observaciones.
+
+::: {.callout-warning}
+Si las observaciones están relacionadas, no debemos resolver el problema simplemente aplicando otra prueba de igualdad de medias para grupos independientes. Es necesario utilizar un modelo que represente correctamente la estructura de dependencia, como un ANOVA de medidas repetidas o un modelo mixto.
 :::
 
-Si fijamos un nivel de significación $\alpha=0.05$:
+#### Normalidad de los errores
 
-* Si $p<0.05$, rechazamos $H_0$ al nivel 0.05.
-* Si $p\geq 0.05$, no rechazamos $H_0$ al nivel 0.05.
+El segundo supuesto del ANOVA clásico es que los errores del modelo presentan una distribución aproximadamente normal dentro de cada grupo.
 
-No rechazar $H_0$ no demuestra que las medias sean iguales. Puede significar que la diferencia es pequeña, que la muestra tiene poca precisión o ambas cosas.
+Esto no significa que todas las variables cuantitativas deban seguir necesariamente una distribución normal ni que las medias de los grupos tengan que coincidir.
 
-:::{.callout-tip}
-Conviene informar siempre la diferencia estimada, su intervalo de confianza y el p-valor. La decisión dicotómica “significativo/no significativo” por sí sola contiene poca información.
+Lo que se supone es que, una vez descontada la media correspondiente a cada tratamiento, las desviaciones de las observaciones presentan un comportamiento aproximadamente normal.
+
+Por ejemplo, imaginemos que medimos la concentración plasmática de un fármaco en tres grupos de pacientes tratados con formulaciones diferentes.
+
+Para cada formulación existiría una concentración media poblacional. Las concentraciones individuales fluctuarían alrededor de esa media debido a diferencias fisiológicas, variabilidad de absorción, metabolismo y error de medición.
+
+El modelo clásico supone que estas desviaciones pueden describirse razonablemente mediante una distribución normal.
+
+La normalidad es especialmente importante para obtener la distribución exacta del estadístico $F$ bajo la hipótesis nula en muestras finitas.
+
+En la práctica, el ANOVA suele tolerar desviaciones moderadas de normalidad, especialmente cuando los tamaños muestrales son similares y no existen observaciones extremadamente alejadas del resto.
+
+Sin embargo, pueden aparecer problemas cuando:
+
+- Las distribuciones presentan una asimetría muy pronunciada.
+- Existen valores extremos que influyen considerablemente en las medias.
+- Los tamaños muestrales son pequeños.
+- La forma de las distribuciones es muy diferente entre los grupos.
+
+En estos casos, la aproximación del modelo clásico puede resultar menos adecuada.
+
+La normalidad debe estudiarse mediante una combinación de herramientas gráficas y procedimientos estadísticos. En particular, los gráficos Q-Q permiten comprobar si los cuantiles observados se aproximan razonablemente a los cuantiles esperados bajo una distribución normal.
+
+También podemos utilizar el contraste de Shapiro–Wilk, aunque debemos recordar que su interpretación depende del tamaño muestral.
+
+Un resultado no significativo no demuestra que la distribución sea normal. Simplemente indica que no se ha encontrado evidencia suficiente para rechazar esa hipótesis.
+
+#### Homogeneidad de varianzas
+
+El tercer supuesto es la homogeneidad de varianzas, también denominada homocedasticidad.
+
+Significa que la variabilidad de la variable respuesta es aproximadamente la misma en todos los grupos.
+
+Si denotamos por $\sigma_i^2$ la varianza poblacional del tratamiento $i$, el supuesto se expresa como:
+
+$$
+\sigma_1^2=\sigma_2^2=\cdots=\sigma_k^2=\sigma^2.
+$$
+
+Este supuesto tiene una interpretación experimental muy importante.
+
+Imaginemos que queremos comparar el porcentaje de disolución de comprimidos elaborados mediante tres procedimientos de fabricación.
+
+Podría ocurrir que los tres procedimientos produjeran porcentajes medios similares, pero que uno de ellos generase resultados muy variables, mientras que los otros dos produjeran comprimidos con porcentajes de disolución mucho más homogéneos.
+
+En ese caso, las medias no serían la única característica que cambiaría entre tratamientos. También existirían diferencias en la variabilidad de las respuestas.
+
+El ANOVA clásico utiliza una estimación común de la varianza residual, calculada a partir de todos los grupos. Para que esta estimación sea apropiada, suponemos que las varianzas poblacionales son iguales.
+
+Si las varianzas son muy diferentes, especialmente cuando también existen tamaños muestrales distintos, el estadístico $F$ puede no seguir adecuadamente la distribución teórica utilizada para calcular el valor *p*.
+
+Por tanto, no basta con observar que las medias son diferentes o similares. También debemos estudiar cómo se distribuyen las observaciones dentro de cada grupo.
+
+La homogeneidad puede examinarse mediante:
+
+- Diagramas de caja de los diferentes grupos.
+- Comparación de las desviaciones estándar.
+- Contraste de Levene.
+- Otros procedimientos, como Bartlett o Fligner–Killeen.
+
+El contraste de Levene evalúa si existen diferencias entre las varianzas de los grupos. Su hipótesis nula es que todas las varianzas son iguales.
+
+Si obtenemos un valor $p$ pequeño, encontramos evidencia contra la homogeneidad de varianzas.
+
+No obstante, la decisión no debe basarse exclusivamente en este contraste. También debemos observar las diferencias de dispersión y los tamaños de los grupos.
+
+::: {.callout-note}
+La igualdad de varianzas no significa que los grupos tengan la misma media ni que las observaciones sean idénticas. Significa que la dispersión alrededor de la media es comparable entre las poblaciones estudiadas.
 :::
 
-##  Prueba t para dos muestras independientes
+#### Tamaño muestral e información residual
 
-Sean $X_1$ y $X_2$ dos variables con medias poblacionales $\mu_1$ y $\mu_2$. Disponemos de dos muestras independientes:
+Finalmente, necesitamos disponer de suficientes observaciones para estimar la variabilidad residual.
 
-* Una muestra de tamaño $n_1$, media $\overline{X}_1$ y varianza muestral $S_1^2$.
-* Una muestra de tamaño $n_2$, media $\overline{X}_2$ y varianza muestral $S_2^2$.
-
-Queremos contrastar
+En el ANOVA de una vía, los grados de libertad del error son:
 
 $$
-H_0:\mu_1=\mu_2
-\qquad\text{frente a}\qquad
-H_1:\mu_1\neq\mu_2.
+gl_E=N-k.
 $$
 
-Hay dos versiones principales: la prueba t de Student con varianzas iguales y la prueba t de Welch.
-
-###  Supuestos generales
-
-Para que la inferencia sea válida necesitamos:
-
-1. **Independencia entre observaciones.** Una medición no debe determinar ni condicionar otra de forma ignorada por el análisis.
-2. **Muestreo o asignación justificable.** La aleatorización permite separar el efecto del tratamiento de otros factores; el muestreo razonablemente representativo permite generalizar a la población.
-3. **Normalidad aproximada dentro de cada población**, especialmente con muestras pequeñas. Con muestras grandes, la prueba suele ser robusta frente a desviaciones moderadas, pero no frente a dependencia, sesgo de selección o valores extremos muy influyentes.
-
-La igualdad de varianzas solo es necesaria para la versión clásica de Student, no para Welch.
-
-:::{.callout-warning}
-Dos columnas de datos no implican automáticamente dos muestras independientes. Si se mide la concentración de un fármaco antes y después en los mismos pacientes, los datos son emparejados.
-:::
-
-##  Prueba t de Student con varianzas iguales
-
-Si suponemos que
+Por tanto, necesitamos:
 
 $$
-\sigma_1^2=\sigma_2^2=\sigma^2,
+N>k.
 $$
 
-podemos combinar la información de ambas muestras para estimar la varianza común. La varianza agrupada es
+Si cada grupo contiene una única observación, no es posible estimar la variabilidad dentro de los tratamientos y, por tanto, no podemos construir el contraste ANOVA clásico.
+
+Además, aunque el modelo pueda calcularse con muestras pequeñas, la precisión de las estimaciones y la capacidad para detectar diferencias dependen del tamaño muestral y de la variabilidad de los datos.
+
+En general, una mayor variabilidad dentro de los grupos dificulta detectar diferencias entre las medias. Para conseguir una potencia estadística adecuada, puede ser necesario aumentar el número de unidades experimentales.
+
+#### Resumen de los supuestos
+
+| Supuesto | Qué significa | Cómo se estudia |
+|---|---|---|
+| Independencia | Las observaciones no presentan dependencia entre sí. | Diseño experimental y conocimiento de la recogida de datos. |
+| Normalidad | Los errores presentan una distribución aproximadamente normal. | Gráficos Q-Q y Shapiro–Wilk. |
+| Homogeneidad | Las varianzas poblacionales son iguales. | Gráficos, desviaciones estándar y Levene. |
+| Información residual | Existe suficiente información para estimar el error. | Tamaños muestrales y grados de libertad. |
+
+### Modelo estadístico
+
+El modelo de efectos fijos de una vía puede escribirse como:
 
 $$
-S_p^2=
-\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}.
+X_{ij}=\mu+\alpha_i+\varepsilon_{ij},
 $$
 
-El error típico de la diferencia de medias es
+donde:
+
+- $\mu$ representa la media global de referencia.
+- $\alpha_i$ representa el efecto del tratamiento $i$.
+- $\varepsilon_{ij}$ representa el error aleatorio de la observación $j$ en el tratamiento $i$.
+
+La expresión indica que cada observación está formada por una parte asociada al comportamiento medio general, una contribución correspondiente al tratamiento y una desviación aleatoria.
+
+En el modelo clásico, los errores se consideran independientes, normales, con media cero y varianza común:
 
 $$
-SE(\overline{X}_1-\overline{X}_2)
-=S_p\sqrt{\frac{1}{n_1}+\frac{1}{n_2}},
+\varepsilon_{ij}\sim N(0,\sigma^2).
 $$
 
-y el estadístico de contraste es
+La media del grupo $i$ puede expresarse como:
 
 $$
-t=
-\frac{\overline{X}_1-\overline{X}_2}
-{S_p\sqrt{\frac{1}{n_1}+\frac{1}{n_2}}}.
+\mu_i=\mu+\alpha_i.
 $$
 
-Si $H_0$ es cierta, el estadístico sigue una distribución t de Student con
+Por tanto, contrastar la igualdad de las medias equivale a contrastar que todos los efectos de tratamiento son iguales a cero:
 
 $$
-\nu=n_1+n_2-2
+H_0:\alpha_1=\alpha_2=\cdots=\alpha_k=0.
 $$
 
-grados de libertad.
+La elección de la media global de referencia requiere una convención de identificación de los efectos, por ejemplo imponer una suma ponderada de efectos igual a cero. Esto no altera el contraste de igualdad de medias.
 
-Un IC-$q$ para $\mu_1-\mu_2$ es
+### Descomposición de la variabilidad
 
-$$
-(\overline{X}_1-\overline{X}_2)
-\pm t_{\nu,(1+q)/2}
-S_p\sqrt{\frac{1}{n_1}+\frac{1}{n_2}}.
-$$
+Para construir el estadístico del ANOVA necesitamos separar la variabilidad total en dos componentes: la variabilidad explicada por las diferencias entre tratamientos y la variabilidad que permanece dentro de los grupos.
 
-###  ¿Cuándo es razonable suponer varianzas iguales?
-
-La igualdad de varianzas debe justificarse por el conocimiento del proceso y por la exploración de los datos. Comparar únicamente dos desviaciones típicas muestrales no permite saber con certeza si las varianzas poblacionales son iguales.
-
-La prueba de Levene contrasta
+Sean $\bar X_i$ la media muestral del tratamiento $i$ y $\bar X$ la media global:
 
 $$
-H_0:\sigma_1^2=\sigma_2^2.
-$$
-
-Un p-valor pequeño aporta evidencia contra la igualdad de varianzas. Un p-valor grande significa que no se ha detectado una diferencia, pero no demuestra igualdad.
-
-:::{.callout-note}
-En la práctica, la prueba de Welch es una opción segura por defecto: mantiene buen comportamiento cuando las varianzas son iguales y protege mejor cuando son diferentes, especialmente si los tamaños de grupo también son distintos.
-:::
-
-##  Prueba t de Welch
-
-Welch no supone igualdad de varianzas. El error típico se calcula como
-
-$$
-SE_W=\sqrt{\frac{S_1^2}{n_1}+\frac{S_2^2}{n_2}},
-$$
-
-y el estadístico es
-
-$$
-t_W=\frac{\overline{X}_1-\overline{X}_2}
-{\sqrt{S_1^2/n_1+S_2^2/n_2}}.
-$$
-
-Los grados de libertad se aproximan mediante la fórmula de Welch-Satterthwaite:
-
-$$
-\nu=
-\frac{
-\left(S_1^2/n_1+S_2^2/n_2\right)^2
-}{
-\dfrac{(S_1^2/n_1)^2}{n_1-1}
-+
-\dfrac{(S_2^2/n_2)^2}{n_2-1}
-}.
-$$
-
-Estos grados de libertad pueden no ser enteros. Un IC-$q$ para la diferencia es
-
-$$
-(\overline{X}_1-\overline{X}_2)
-\pm t_{\nu,(1+q)/2}
-\sqrt{\frac{S_1^2}{n_1}+\frac{S_2^2}{n_2}}.
-$$
-
-:::{.callout-important}
-La prueba de Welch suele ser preferible cuando:
-
-* Las desviaciones típicas son claramente diferentes.
-* Los tamaños de los grupos son distintos.
-* El grupo pequeño es precisamente el más variable.
-* No existe una razón científica fuerte para suponer varianzas poblacionales iguales.
-:::
-
-##  Ejemplo farmacéutico 1: tiempo de disolución
-
-Un laboratorio compara el tiempo de disolución, en minutos, de comprimidos producidos mediante dos métodos de granulación. Se seleccionan 12 comprimidos de cada método. Los comprimidos son distintos, por lo que las muestras son independientes.
-
-```{r}
-metodo_A <- c(18.2, 17.5, 19.1, 18.7, 17.9, 18.4,
-              19.3, 18.6, 17.8, 18.9, 18.1, 18.5)
-metodo_B <- c(20.4, 19.2, 21.1, 18.8, 22.0, 20.7,
-              19.5, 21.6, 20.1, 22.3, 19.0, 21.4)
-
-datos_disolucion <- data.frame(
-  tiempo = c(metodo_A, metodo_B),
-  metodo = factor(rep(c("A", "B"), each = 12))
-)
-
-aggregate(tiempo ~ metodo, datos_disolucion,
-          function(x) c(n = length(x), media = mean(x), sd = sd(x)))
-```
-
-Primero exploramos la distribución de los datos.
-
-```{r}
-boxplot(tiempo ~ metodo,
-        data = datos_disolucion,
-        xlab = "Método de granulación",
-        ylab = "Tiempo de disolución (min)",
-        main = "Tiempo de disolución por método")
-```
-
-Las desviaciones típicas no parecen idénticas y las muestras son pequeñas. Aplicaremos Welch.
-
-```{r}
-resultado_welch <- t.test(tiempo ~ metodo,
-                          data = datos_disolucion,
-                          var.equal = FALSE,
-                          conf.level = 0.95)
-resultado_welch
-```
-
-La función calcula la diferencia siguiendo el orden de los niveles del factor. En este caso estima $\mu_A-\mu_B$. Si el intervalo es completamente negativo, el tiempo medio del método A es menor que el del método B.
-
-También podemos calcular la versión con varianzas iguales:
-
-```{r}
-t.test(tiempo ~ metodo,
-       data = datos_disolucion,
-       var.equal = TRUE,
-       conf.level = 0.95)
-```
-
-Y la prueba de Levene, si está instalado el paquete `car`:
-
-```{r}
-#| eval: false
-library(car)
-leveneTest(tiempo ~ metodo, data = datos_disolucion)
-```
-
-:::{.callout-tip}
-Una redacción adecuada sería:
-
-“El método A presentó un tiempo medio de disolución inferior al método B. La diferencia se estimó mediante una prueba t de Welch y se informó junto con su IC-95% y p-valor.”
-
-Después deben añadirse los valores numéricos producidos por el análisis.
-:::
-
-##  Tamaño del efecto para dos grupos
-
-Un p-valor depende tanto del tamaño del efecto como del tamaño muestral. Para describir la magnitud de una diferencia pueden usarse:
-
-* La **diferencia de medias**, que conserva las unidades originales y suele ser la medida más interpretable.
-* La **diferencia estandarizada**, como la $d$ de Cohen.
-
-Con varianzas iguales:
-
-$$
-d=\frac{\overline{X}_1-\overline{X}_2}{S_p}.
-$$
-
-Una corrección para muestras pequeñas da la $g$ de Hedges:
-
-$$
-g=Jd,
-\qquad
-J\approx 1-\frac{3}{4(n_1+n_2)-9}.
-$$
-
-```{r}
-n1 <- length(metodo_A)
-n2 <- length(metodo_B)
-s1 <- sd(metodo_A)
-s2 <- sd(metodo_B)
-sp <- sqrt(((n1 - 1) * s1^2 + (n2 - 1) * s2^2) /
-           (n1 + n2 - 2))
-
-d_cohen <- (mean(metodo_A) - mean(metodo_B)) / sp
-J <- 1 - 3 / (4 * (n1 + n2) - 9)
-g_hedges <- J * d_cohen
-
-c(d_Cohen = d_cohen, g_Hedges = g_hedges)
-```
-
-:::{.callout-warning}
-Los umbrales 0.2, 0.5 y 0.8 para interpretar $|d|$ como efecto pequeño, medio y grande son convenciones generales, no criterios clínicos. En farmacia, la importancia debe juzgarse con límites de relevancia clínica, terapéutica o de control de calidad definidos para el problema.
-:::
-
-##  Prueba t para muestras emparejadas
-
-Supongamos que medimos una variable antes y después de una intervención en los mismos $n$ sujetos. Sean $X_{1i}$ y $X_{2i}$ las dos mediciones de la pareja $i$. Definimos
-
-$$
-D_i=X_{1i}-X_{2i}.
-$$
-
-La comparación emparejada se reduce a una prueba t de una muestra aplicada a las diferencias. Si $\overline{D}$ es la media de las diferencias y $S_D$ su desviación típica muestral:
-
-$$
-t=\frac{\overline{D}-0}{S_D/\sqrt{n}}.
-$$
-
-Bajo $H_0:\mu_D=0$, el estadístico sigue una distribución $t_{n-1}$ si las diferencias son normales. Un IC-$q$ para la diferencia media es
-
-$$
-\overline{D}\pm t_{n-1,(1+q)/2}\frac{S_D}{\sqrt{n}}.
-$$
-
-:::{.callout-important}
-En la prueba emparejada, la normalidad relevante es la de las **diferencias** $D_i$, no necesariamente la de cada medición por separado.
-:::
-
-El emparejamiento aprovecha la correlación entre las dos mediciones. Cuando esta correlación es positiva, el error típico puede ser menor que el de un análisis que ignore las parejas.
-
-##  Ejemplo farmacéutico 2: glucemia antes y después
-
-Se registra la glucemia en ayunas de 15 pacientes antes y cuatro semanas después de iniciar un tratamiento. Las observaciones están emparejadas porque cada paciente aporta dos mediciones.
-
-```{r}
-antes <- c(142, 155, 149, 161, 138, 172, 158, 146,
-           151, 165, 143, 169, 157, 148, 160)
-despues <- c(134, 147, 145, 150, 136, 158, 151, 139,
-             146, 154, 140, 160, 150, 144, 151)
-
-diferencias <- antes - despues
-summary(diferencias)
-sd(diferencias)
-```
-
-Exploramos las diferencias:
-
-```{r}
-par(mfrow = c(1, 2))
-boxplot(diferencias,
-        ylab = "Antes - después (mg/dL)",
-        main = "Diferencias")
-qqnorm(diferencias, main = "Gráfico Q-Q de las diferencias")
-qqline(diferencias)
-par(mfrow = c(1, 1))
-```
-
-Aplicamos la prueba t emparejada:
-
-```{r}
-t.test(antes, despues,
-       paired = TRUE,
-       alternative = "two.sided",
-       conf.level = 0.95)
-```
-
-La estimación positiva representa `antes - después`. Por tanto, un intervalo completamente positivo indica que la glucemia media disminuyó después del tratamiento.
-
-:::{.callout-warning}
-No se deben analizar estos datos con una prueba t para muestras independientes. Hacerlo ignora la correspondencia entre pacientes y modifica incorrectamente el error típico.
-:::
-
-##  Alternativas cuando la normalidad es dudosa
-
-Las pruebas t son bastante robustas con muestras moderadas y distribuciones no extremadamente asimétricas. No obstante, con muestras pequeñas, valores extremos o distribuciones muy sesgadas, conviene valorar:
-
-* Una transformación científicamente interpretable, por ejemplo el logaritmo para concentraciones positivas con asimetría multiplicativa.
-* Un intervalo bootstrap para la diferencia de medias.
-* La prueba de permutación apropiada al diseño.
-* La prueba de Wilcoxon para datos emparejados o la prueba de Mann-Whitney para grupos independientes, entendiendo que no contrastan en general la igualdad de medias.
-
-:::{.callout-warning}
-Mann-Whitney no es simplemente “la prueba no paramétrica para comparar medias”. Su interpretación depende de las distribuciones y, bajo supuestos adicionales, puede relacionarse con diferencias de localización.
-:::
-
-##  De dos grupos a varios grupos
-
-Si queremos comparar tres o más medias, realizar muchas pruebas t por parejas aumenta la probabilidad de cometer al menos un error de tipo I.
-
-Por ejemplo, con cuatro grupos hay
-
-$$
-\binom{4}{2}=6
-$$
-
-comparaciones por parejas. Si cada una usa $\alpha=0.05$ y fueran independientes, la probabilidad de al menos un falso positivo sería
-
-$$
-1-(1-0.05)^6\approx 0.265.
-$$
-
-El **análisis de la varianza**, ANOVA, permite realizar primero una prueba global de igualdad de medias.
-
-##  ANOVA de un factor
-
-Supongamos que tenemos $k$ grupos independientes. Para el grupo $j$:
-
-* $n_j$ es el tamaño muestral.
-* $\overline{X}_j$ es la media muestral.
-* $\mu_j$ es la media poblacional.
-
-El ANOVA de un factor contrasta
-
-$$
-H_0:\mu_1=\mu_2=\cdots=\mu_k
-$$
-
-frente a
-
-$$
-H_1:\text{al menos una media poblacional es diferente}.
-$$
-
-:::{.callout-important}
-Rechazar la hipótesis nula del ANOVA no indica qué grupos difieren. Solo concluye que los datos no son compatibles con la igualdad de todas las medias. Para localizar las diferencias se necesitan comparaciones planificadas o procedimientos post hoc.
-:::
-
-##  Descomposición de la variabilidad
-
-Sea $X_{ij}$ la observación $i$ del grupo $j$, $\overline{X}_j$ la media de su grupo y $\overline{X}$ la media global. La variabilidad total se descompone en:
-
-$$
-SS_{Total}=SS_{Entre}+SS_{Dentro},
-$$
-
-donde
-
-$$
-SS_{Total}=\sum_{j=1}^k\sum_{i=1}^{n_j}
-(X_{ij}-\overline{X})^2,
+\bar X_i=\frac{1}{n_i}\sum_{j=1}^{n_i}X_{ij},
 $$
 
 $$
-SS_{Entre}=\sum_{j=1}^k n_j
-(\overline{X}_j-\overline{X})^2,
+\bar X=\frac{1}{N}\sum_{i=1}^k\sum_{j=1}^{n_i}X_{ij}.
 $$
 
-y
+La media global se calcula utilizando todas las observaciones, mientras que cada media de grupo se obtiene exclusivamente a partir de las observaciones correspondientes a ese tratamiento.
+
+La variabilidad total se calcula sumando las desviaciones cuadráticas de todas las observaciones respecto a la media global:
 
 $$
-SS_{Dentro}=\sum_{j=1}^k\sum_{i=1}^{n_j}
-(X_{ij}-\overline{X}_j)^2.
+SS_{Total}=
+\sum_{i=1}^k\sum_{j=1}^{n_i}(X_{ij}-\bar X)^2.
 $$
 
-La suma de cuadrados entre grupos mide cuánto se separan las medias de grupo de la media global. La suma de cuadrados dentro de los grupos mide la dispersión de las observaciones alrededor de sus respectivas medias.
+Este valor cuantifica cuánto varían las observaciones en su conjunto.
 
-##  La tabla ANOVA
-
-Las sumas de cuadrados se transforman en cuadrados medios dividiendo por sus grados de libertad:
+Podemos descomponer esta cantidad en dos partes:
 
 $$
-MS_{Entre}=\frac{SS_{Entre}}{k-1},
+\begin{aligned}
+SS_{Total}
+&=
+\underbrace{\sum_{i=1}^k n_i(\bar X_i-\bar X)^2}_{SS_{Trat}}\\
+&\quad+
+\underbrace{\sum_{i=1}^k\sum_{j=1}^{n_i}
+(X_{ij}-\bar X_i)^2}_{SS_E}.
+\end{aligned}
+$$
+
+El primer componente, $SS_{Trat}$, mide la variabilidad entre tratamientos. Para calcularlo se compara cada media de grupo con la media global, ponderando por el tamaño muestral correspondiente.
+
+El segundo componente, $SS_E$, mide la variabilidad residual o variabilidad dentro de los tratamientos. Para calcularlo se compara cada observación con la media de su propio grupo.
+
+La identidad fundamental es:
+
+$$
+SS_{Total}=SS_{Trat}+SS_E.
+$$
+
+Podemos interpretar esta descomposición de la siguiente manera: la variabilidad total de las observaciones puede explicarse por las diferencias entre los grupos y por las diferencias individuales que permanecen dentro de cada grupo.
+
+Si las medias de los tratamientos son muy diferentes, la suma de cuadrados entre tratamientos será relativamente grande.
+
+Por el contrario, si las observaciones de cada grupo presentan una dispersión elevada, la suma de cuadrados residual será grande.
+
+El ANOVA utiliza ambos componentes para evaluar si las diferencias entre tratamientos son suficientemente importantes en comparación con la variabilidad residual.
+
+### Cuadrados medios y estadístico F
+
+Las sumas de cuadrados dependen del número de observaciones y del número de grupos. Para compararlas adecuadamente, debemos dividirlas por sus correspondientes grados de libertad.
+
+Los grados de libertad entre tratamientos son:
+
+$$
+gl_{Trat}=k-1.
+$$
+
+Los grados de libertad residuales son:
+
+$$
+gl_E=N-k.
+$$
+
+Por tanto, los cuadrados medios son:
+
+$$
+MS_{Trat}=\frac{SS_{Trat}}{k-1},
 $$
 
 $$
-MS_{Dentro}=\frac{SS_{Dentro}}{N-k},
+MS_E=\frac{SS_E}{N-k}.
 $$
 
-donde $N=\sum_j n_j$.
+El cuadrado medio entre tratamientos representa una medida de variabilidad asociada a las diferencias entre las medias de los grupos.
 
-El estadístico ANOVA es
+El cuadrado medio residual proporciona una estimación de la varianza común dentro de los grupos, bajo los supuestos del modelo clásico.
+
+El estadístico del contraste se construye como el cociente:
 
 $$
-F=\frac{MS_{Entre}}{MS_{Dentro}}.
+F=\frac{MS_{Trat}}{MS_E}.
 $$
 
-Bajo $H_0$ y los supuestos del modelo,
+La interpretación es directa:
+
+- Si las medias poblacionales son iguales, las diferencias observadas entre las medias muestrales deberían ser compatibles con la variabilidad residual.
+- Si existen diferencias entre las medias poblacionales, la variabilidad entre tratamientos tenderá a aumentar respecto a la variabilidad residual.
+
+Por ello, valores grandes de $F$ constituyen evidencia contra la hipótesis nula.
+
+Bajo $H_0$ y los supuestos del ANOVA clásico:
 
 $$
 F\sim F_{k-1,N-k}.
 $$
 
-Una tabla ANOVA típica tiene la forma:
+El valor *p* se calcula como la probabilidad de obtener un estadístico $F$ igual o mayor que el observado si la hipótesis nula fuera cierta.
 
-| Fuente de variación | Suma de cuadrados | g.l. | Cuadrado medio | $F$ | p-valor |
-|---|---:|---:|---:|---:|---:|
-| Entre grupos | $SS_{Entre}$ | $k-1$ | $MS_{Entre}$ | $MS_{Entre}/MS_{Dentro}$ | $p$ |
-| Dentro de grupos | $SS_{Dentro}$ | $N-k$ | $MS_{Dentro}$ |  |  |
-| Total | $SS_{Total}$ | $N-1$ |  |  |  |
-
-:::{.callout-note}
-El nombre “análisis de la varianza” puede resultar extraño porque contrasta medias. La idea es comparar la variabilidad explicada por las diferencias entre medias con la variabilidad residual dentro de los grupos.
-:::
-
-##  Modelo lineal del ANOVA
-
-El ANOVA de un factor puede escribirse como
-
-$$
-X_{ij}=\mu+\alpha_j+\varepsilon_{ij},
-$$
-
-donde:
-
-* $\mu$ es una media general.
-* $\alpha_j$ es el efecto del nivel $j$.
-* $\varepsilon_{ij}$ es el error aleatorio.
-
-En el ANOVA clásico se supone
-
-$$
-\varepsilon_{ij}\overset{ind}{\sim}N(0,\sigma^2).
-$$
-
-Por tanto, los supuestos son:
-
-1. Independencia de los errores.
-2. Normalidad aproximada de los errores dentro de cada grupo.
-3. Igualdad de varianzas poblacionales.
-4. Especificación adecuada del factor y del diseño.
-
-La independencia suele ser el supuesto más importante y no puede diagnosticarse únicamente con un gráfico. Depende de cómo se obtuvieron los datos.
-
-##  Ejemplo farmacéutico 3: cuatro formulaciones
-
-Un laboratorio compara la cantidad de principio activo liberada a los 30 minutos, en porcentaje, para cuatro formulaciones de un comprimido. Se analizan 10 comprimidos diferentes por formulación.
-
-```{r}
-liberacion <- c(
-  72, 75, 74, 71, 76, 73, 75, 74, 72, 77,
-  78, 80, 79, 81, 77, 82, 80, 79, 81, 78,
-  84, 86, 85, 87, 83, 88, 86, 85, 84, 87,
-  79, 83, 81, 85, 78, 84, 80, 82, 86, 77
-)
-
-formulacion <- factor(rep(c("F1", "F2", "F3", "F4"), each = 10))
-
-datos_formulacion <- data.frame(formulacion, liberacion)
-
-aggregate(liberacion ~ formulacion, datos_formulacion,
-          function(x) c(n = length(x), media = mean(x), sd = sd(x)))
-```
-
-Representamos los datos:
-
-```{r}
-boxplot(liberacion ~ formulacion,
-        data = datos_formulacion,
-        xlab = "Formulación",
-        ylab = "Principio activo liberado a 30 min (%)",
-        main = "Liberación por formulación")
-stripchart(liberacion ~ formulacion,
-           data = datos_formulacion,
-           vertical = TRUE,
-           method = "jitter",
-           pch = 16,
-           add = TRUE)
-```
-
-Ajustamos el ANOVA:
-
-```{r}
-modelo_anova <- aov(liberacion ~ formulacion,
-                    data = datos_formulacion)
-summary(modelo_anova)
-```
-
-La tabla muestra:
-
-* Los grados de libertad del factor y de los residuos.
-* Las sumas de cuadrados.
-* Los cuadrados medios.
-* El estadístico $F$.
-* El p-valor de la prueba global.
-
-También podemos obtener manualmente algunos componentes:
-
-```{r}
-tabla_anova <- anova(modelo_anova)
-tabla_anova
-
-SS_entre <- tabla_anova["formulacion", "Sum Sq"]
-SS_dentro <- tabla_anova["Residuals", "Sum Sq"]
-SS_total <- SS_entre + SS_dentro
-
-c(SS_entre = SS_entre,
-  SS_dentro = SS_dentro,
-  SS_total = SS_total)
-```
-
-##  Diagnóstico del ANOVA
-
-Los residuos son
-
-$$
-e_{ij}=X_{ij}-\widehat{X}_{ij}.
-$$
-
-En un ANOVA de un factor, el valor ajustado de una observación es la media de su grupo. Conviene examinar:
-
-* Residuos frente a valores ajustados, para detectar cambios de dispersión y patrones.
-* Gráfico Q-Q de residuos, para valorar desviaciones fuertes de la normalidad.
-* Observaciones influyentes o valores extremos.
-
-```{r}
-par(mfrow = c(1, 2))
-plot(modelo_anova, which = 1)
-plot(modelo_anova, which = 2)
-par(mfrow = c(1, 1))
-```
-
-La prueba de Levene puede usarse como complemento:
-
-```{r}
-#| eval: false
-library(car)
-leveneTest(liberacion ~ formulacion, data = datos_formulacion)
-```
-
-:::{.callout-warning}
-No conviene usar pruebas de normalidad de forma mecánica. Con muestras pequeñas tienen poca potencia y con muestras muy grandes detectan desviaciones irrelevantes. Los gráficos, el diseño, la presencia de valores extremos y la robustez del procedimiento deben considerarse conjuntamente.
-:::
-
-##  Comparaciones post hoc
-
-Si el ANOVA global rechaza la igualdad de medias y queremos comparar todas las parejas, puede utilizarse el procedimiento de Tukey. Este controla la tasa de error familiar para el conjunto de comparaciones por parejas.
-
-```{r}
-TukeyHSD(modelo_anova, conf.level = 0.95)
-```
-
-Para cada pareja se obtiene:
-
-* La diferencia estimada de medias.
-* Los extremos del intervalo de confianza simultáneo.
-* Un p-valor ajustado.
-
-:::{.callout-important}
-Las comparaciones deben elegirse según la pregunta científica:
-
-* **Tukey**: todas las parejas de medias.
-* **Dunnett**: varios tratamientos frente a un control.
-* **Contrastes planificados**: comparaciones concretas definidas antes del análisis.
-* **Holm**: ajuste flexible para una familia de pruebas especificada.
-:::
-
-En un ensayo con un placebo y tres dosis de un fármaco, Dunnett suele ser más adecuado que comparar todas las parejas si la pregunta principal es qué dosis difieren del placebo.
-
-##  Tamaños del efecto en ANOVA
-
-Una medida habitual es eta cuadrado:
-
-$$
-\eta^2=\frac{SS_{Entre}}{SS_{Total}}.
-$$
-
-Representa la proporción de variabilidad total asociada al factor en la muestra.
-
-```{r}
-eta2 <- SS_entre / SS_total
-eta2
-```
-
-Omega cuadrado corrige parcialmente el sesgo de eta cuadrado:
-
-$$
-\omega^2=
-\frac{SS_{Entre}-(k-1)MS_{Dentro}}
-{SS_{Total}+MS_{Dentro}}.
-$$
-
-```{r}
-k <- nlevels(datos_formulacion$formulacion)
-MS_dentro <- tabla_anova["Residuals", "Mean Sq"]
-omega2 <- (SS_entre - (k - 1) * MS_dentro) /
-          (SS_total + MS_dentro)
-omega2
-```
-
-Estas medidas no sustituyen las diferencias entre formulaciones ni sus intervalos. Una proporción de varianza puede ser estadísticamente clara pero poco relevante desde el punto de vista farmacéutico.
-
-##  ANOVA de Welch
-
-Si los grupos son independientes pero las varianzas son diferentes, puede utilizarse el ANOVA de Welch. No requiere homogeneidad de varianzas y ajusta los grados de libertad.
-
-```{r}
-oneway.test(liberacion ~ formulacion,
-            data = datos_formulacion,
-            var.equal = FALSE)
-```
-
-Si el ANOVA de Welch es significativo, las comparaciones posteriores deben ser compatibles con varianzas desiguales. Un procedimiento habitual es Games-Howell, disponible en paquetes como `rstatix`.
-
-```{r}
-#| eval: false
-library(rstatix)
-games_howell_test(datos_formulacion,
-                  liberacion ~ formulacion)
-```
-
-:::{.callout-tip}
-Regla práctica:
-
-* Varianzas razonablemente iguales: ANOVA clásico y Tukey.
-* Varianzas diferentes: ANOVA de Welch y Games-Howell.
-* Comparaciones contra un control: valorar Dunnett.
-:::
-
-##  Relación entre la prueba t y el ANOVA
-
-Cuando solo hay dos grupos independientes y se usa el mismo supuesto de varianzas, la prueba t bilateral y el ANOVA de un factor son equivalentes:
+Para dos grupos, el ANOVA clásico es equivalente a la prueba *t* de dos muestras independientes con varianzas iguales:
 
 $$
 F=t^2.
 $$
 
-Tienen el mismo p-valor. El signo de $t$ indica la dirección de la diferencia; $F$, al ser un cuadrado, no la conserva.
+Esta equivalencia permite entender el ANOVA como una generalización de la comparación de dos medias a un número mayor de grupos.
 
-```{r}
-solo_dos <- subset(datos_disolucion, metodo %in% c("A", "B"))
+### Tabla ANOVA
 
-t_student <- t.test(tiempo ~ metodo,
-                    data = solo_dos,
-                    var.equal = TRUE)
+Todos los cálculos anteriores se resumen en una tabla ANOVA:
 
-anova_dos <- aov(tiempo ~ metodo, data = solo_dos)
+| Fuente | Grados de libertad | Suma de cuadrados | Cuadrado medio | Estadístico |
+|---------------|--------------:|--------------:|--------------:|--------------:|
+| Tratamientos | $k-1$ | $SS_{Trat}$ | $SS_{Trat}/(k-1)$ | $F=MS_{Trat}/MS_E$ |
+| Error | $N-k$ | $SS_E$ | $SS_E/(N-k)$ | |
+| Total | $N-1$ | $SS_{Total}$ | | |
 
-c(t_cuadrado = unname(t_student$statistic^2),
-  F_ANOVA = unname(summary(anova_dos)[[1]]["metodo", "F value"]))
-```
+La tabla permite identificar de dónde procede la variabilidad observada y cómo se construye el estadístico de contraste.
 
-##  Ejemplo farmacéutico 4: tres dosis y un control
+Para un nivel de significación $\alpha=0.05$, la regla de decisión es:
 
-Se compara la reducción de presión arterial sistólica tras ocho semanas entre un grupo placebo y tres dosis de un antihipertensivo. El objetivo principal es valorar cada dosis frente al placebo.
+- Si $p<0.05$, rechazamos la hipótesis de igualdad de todas las medias.
+- Si $p\geq0.05$, no rechazamos esa hipótesis.
 
-```{r}
-set.seed(2026)
+No rechazar la hipótesis nula no significa que hayamos demostrado que todas las medias sean iguales. Significa que los datos disponibles no proporcionan evidencia estadística suficiente para afirmar que existen diferencias.
 
-grupo <- factor(rep(c("Placebo", "Dosis_5", "Dosis_10", "Dosis_20"),
-                    each = 18),
-                levels = c("Placebo", "Dosis_5", "Dosis_10", "Dosis_20"))
+### Ejemplo: análisis del crecimiento microbiano
 
-reduccion <- c(
-  rnorm(18, mean = 3,  sd = 5),
-  rnorm(18, mean = 6,  sd = 5),
-  rnorm(18, mean = 10, sd = 5),
-  rnorm(18, mean = 13, sd = 6)
-)
+Volvamos al experimento sobre el crecimiento de *Pseudomonas fragi*. Disponemos de cinco grupos independientes, correspondientes a las cinco presiones de $CO_2$, y diez cultivos por grupo.
 
-datos_dosis <- data.frame(grupo, reduccion)
+La pregunta es si las diferencias observadas en el incremento de masa celular pueden atribuirse únicamente a la variabilidad entre cultivos o si existe evidencia de que la presión modifica el crecimiento medio.
 
-aggregate(reduccion ~ grupo, datos_dosis,
-          function(x) c(media = mean(x), sd = sd(x), n = length(x)))
-```
+A partir de los datos se obtiene:
 
-:::{.callout-note}
-Este ejemplo usa datos simulados únicamente con fines docentes. En un análisis real deben emplearse los datos observados y un plan estadístico definido antes de conocer los resultados.
+- $N=50$, $k=5$.
+- Media global: $\bar X=36.708$.
+- $SS_{Total}=12522.36$.
+- $SS_{Trat}=11274.32$.
+- $SS_E=1248.038$.
+- $MS_{Trat}=2818.58$.
+- $MS_E=27.734$.
+- $F(4,45)=101.63$, con $p<0.001$.
+
+La tabla ANOVA es:
+
+| Fuente | gl | SC | CM | F | p |
+|-------------------|---:|---------:|--------:|-------:|---------:|
+| Presión de $CO_2$ | 4 | 11274.32 | 2818.58 | 101.63 | < 0.001 |
+| Error | 45 | 1248.04 | 27.73 | | |
+
+El valor del estadístico $F$ es considerablemente elevado. Esto indica que la variabilidad asociada a las diferencias entre las medias de los tratamientos es mucho mayor que la variabilidad residual estimada dentro de los grupos.
+
+El valor *p* es inferior a 0.001, por lo que rechazamos la hipótesis nula de igualdad de medias.
+
+En términos del problema experimental, existe evidencia estadística de que el incremento medio de masa celular de *P. fragi* no es el mismo bajo todas las presiones de $CO_2$ ensayadas.
+
+Sin embargo, este resultado no permite determinar qué presiones producen diferencias entre sí. Para responder a esa pregunta necesitaremos realizar comparaciones posteriores.
+
+## Cómo realizar el ANOVA de una vía en jamovi
+
+### Preparar e importar los datos
+
+En jamovi, cada fila representa una unidad experimental y cada columna una variable.
+
+Para reproducir el ejemplo microbiológico necesitamos dos variables:
+
+- `Inc`: incremento porcentual de masa celular, definida como variable continua.
+- `Pre`: presión de $CO_2$, definida como variable nominal con cinco niveles.
+
+Es importante configurar correctamente los tipos de medida. Aunque la presión se haya registrado mediante valores numéricos, en este experimento representa cinco condiciones experimentales diferentes.
+
+Procedimiento:
+
+1. Abrir jamovi e importar `cultivos_CO2_jamovi.csv` mediante **Abrir** (Open).
+2. Comprobar que hay 50 filas, una por cultivo.
+3. Seleccionar la columna `Inc` y establecer su tipo de medida como Continua.
+4. Seleccionar `Pre` y establecer su tipo de medida como Nominal.
+5. Revisar que no existan valores ausentes o niveles mal codificados.
+
+::: {.callout-warning}
+Si se interpreta `Pre` como predictor numérico en un modelo de regresión, la pregunta cambia. En ese caso se estaría estimando una tendencia con la presión, en lugar de comparar libremente las cinco medias.
 :::
 
-```{r}
-modelo_dosis <- aov(reduccion ~ grupo, data = datos_dosis)
-summary(modelo_dosis)
-TukeyHSD(modelo_dosis)
-```
+### Explorar los datos
 
-Tukey responde a todas las comparaciones por parejas, pero incluye comparaciones entre dosis que quizá no forman parte del objetivo principal. Para contrastes frente al placebo puede utilizarse Dunnett con el paquete `multcomp`:
+Antes de realizar el contraste, conviene estudiar cómo se distribuyen las observaciones.
 
-```{r}
-#| eval: false
-library(multcomp)
-comparaciones_control <- glht(modelo_dosis,
-  linfct = mcp(grupo = "Dunnett"))
-summary(comparaciones_control)
-confint(comparaciones_control)
-```
+En jamovi:
 
-##  Cómo informar una prueba t
+1. Ir a **Análisis → Exploración → Descriptivos** (*Analyses → Exploration → Descriptives*).
+2. Pasar `Inc` a Variables y `Pre` a Dividir por (*Split by*).
+3. Solicitar tamaño muestral, media, desviación estándar, mínimo y máximo.
+4. Activar gráficos de puntos o diagramas de caja y, cuando estén disponibles, gráficos Q-Q.
 
-Un informe debe incluir:
+Esta exploración permite comprobar si los incrementos medios disminuyen a medida que aumenta la presión y si la dispersión dentro de cada grupo es comparable.
 
-1. Diseño y grupos comparados.
-2. Estadísticos descriptivos por grupo: $n$, media y desviación típica.
-3. Versión de la prueba: Student, Welch o emparejada.
-4. Diferencia de medias y su dirección.
-5. Intervalo de confianza.
-6. Estadístico $t$, grados de libertad y p-valor.
-7. Tamaño del efecto cuando sea útil.
-8. Unidad de medida y significado farmacéutico.
+También ayuda a identificar observaciones extremas o patrones inesperados que podrían afectar a los resultados.
 
-Una plantilla es:
+Un gráfico no sustituye al contraste estadístico, pero proporciona información necesaria para interpretar adecuadamente el análisis.
 
-> El tiempo medio de disolución fue de **M1 min (DE = SD1)** con el método A y de **M2 min (DE = SD2)** con el método B. La prueba t de Welch estimó una diferencia A−B de **D min**, IC-95% **[LI, LS]**, $t(\nu)=T$, $p=P$. La magnitud y relevancia del resultado deben interpretarse respecto del criterio de calidad establecido para la formulación.
+### Ejecutar el contraste global
 
-:::{.callout-warning}
-No escribáis “se aceptó la hipótesis nula” solo porque $p\geq 0.05$. Es preferible decir “no se rechazó la hipótesis nula” y acompañarlo del intervalo de confianza, que muestra qué diferencias siguen siendo compatibles con los datos.
+Una vez revisados los datos, podemos realizar el ANOVA.
+
+1. Ir a **Análisis → ANOVA → ANOVA de una vía** (*Analyses → ANOVA → One-Way ANOVA*).
+2. Arrastrar `Inc` a Variable dependiente (*Dependent Variable*).
+3. Arrastrar `Pre` a Variable de agrupación (*Grouping Variable*).
+4. En el apartado de pruebas, seleccionar el ANOVA clásico de Fisher (*Fisher's*) si se considera razonable la igualdad de varianzas. Jamovi también ofrece el ANOVA de Welch, que no exige varianzas iguales.
+5. Activar Descriptivos y, si se desea, el gráfico de medias.
+6. Interpretar el estadístico $F$, los grados de libertad y el valor *p* en el panel de resultados.
+
+Para estos datos, el resultado esperado con el ANOVA clásico es:
+
+$$
+F(4,45)\approx101.63,\qquad p<0.001.
+$$
+
+Los nombres de algunas opciones pueden variar ligeramente según el idioma y la versión instalada de jamovi.
+
+## Segundo ejemplo: comparación de tratamientos experimentales
+
+### Planteamiento
+
+En investigación farmacológica y biomédica es habitual estudiar cómo diferentes tratamientos modifican la actividad de determinados genes relacionados con enfermedades.
+
+La expresión génica puede utilizarse como variable de respuesta para investigar mecanismos biológicos, comparar tratamientos experimentales y estudiar si una intervención produce cambios en determinadas rutas moleculares.
+
+Supongamos que un equipo de investigación está evaluando cuatro tratamientos experimentales destinados a modificar la expresión de un gen asociado con una enfermedad.
+
+El interés no está únicamente en observar si cada tratamiento modifica la expresión respecto a una situación inicial, sino en determinar si existen diferencias entre los cuatro tratamientos.
+
+Para ello se realiza un experimento en el que se asignan aleatoriamente 20 pacientes a cuatro grupos de cinco personas. Después de aplicar el tratamiento correspondiente, se mide una variable cuantitativa de expresión génica.
+
+**Ejemplo** Se comparan cuatro tratamientos experimentales destinados a modificar la expresión de un gen asociado con una enfermedad. Se asignan aleatoriamente 20 pacientes a cuatro grupos de cinco personas y se mide una variable cuantitativa de expresión génica tras el tratamiento.
+
+La pregunta estadística es si los cuatro tratamientos presentan la misma expresión génica media.
+
+En este ejemplo, la expresión génica es la variable de respuesta. No debe interpretarse automáticamente como eficacia clínica, ya que para ello sería necesario justificar que el biomarcador representa el beneficio terapéutico.
+
+Los datos se encuentran en `expresion_genica_jamovi.csv`.
+
+| Tratamiento | n | Media de expresión |
+|-------------|--:|-------------------:|
+| 1 | 5 | 96.6 |
+| 2 | 5 | 85.6 |
+| 3 | 5 | 79.6 |
+| 4 | 5 | 72.8 |
+
+A primera vista, parece existir una disminución progresiva de la expresión génica entre los tratamientos. Sin embargo, necesitamos determinar si estas diferencias son suficientemente grandes en relación con la variabilidad de las observaciones.
+
+### ANOVA e interpretación
+
+A partir de los datos se obtiene:
+
+- $N=20$, $k=4$, $\bar X=83.65$.
+- $SS_{Total}=2766.55$, $SS_{Trat}=1528.15$, $SS_E=1238.40$.
+- $MS_{Trat}=509.38$, $MS_E=77.40$.
+- $F(3,16)=6.58$; $p\approx0.0042$.
+
+La tabla ANOVA es:
+
+| Fuente | gl | SC | CM | F | p |
+|-------------|---:|--------:|-------:|-----:|-------:|
+| Tratamiento | 3 | 1528.15 | 509.38 | 6.58 | 0.0042 |
+| Error | 16 | 1238.40 | 77.40 | | |
+
+Como $p=0.0042<0.05$, rechazamos la hipótesis de igualdad de las cuatro medias.
+
+Por tanto, existe evidencia estadística de que la expresión génica media no es igual bajo los cuatro tratamientos experimentales.
+
+Este resultado es relevante desde el punto de vista experimental porque indica que las condiciones de tratamiento están asociadas con respuestas medias diferentes.
+
+Sin embargo, el contraste global no permite saber qué tratamientos son responsables de las diferencias. Para ello necesitamos realizar comparaciones posteriores.
+
+#### Cómo hacerlo en jamovi
+
+1. Importar `expresion_genica_jamovi.csv`.
+2. Definir `Expr` como Continua y `Tract` como Nominal.
+3. Ir a **Análisis → ANOVA → ANOVA de una vía**.
+4. Colocar `Expr` en Variable dependiente y `Tract` en Variable de agrupación.
+5. Seleccionar Fisher's para reproducir el ANOVA clásico y consultar el valor *p*.
+
+Los códigos 1, 2, 3 y 4 identifican tratamientos distintos. No son una escala cuantitativa de dosis y deben analizarse como categorías.
+
+## Comparaciones posteriores entre tratamientos
+
+### ¿Por qué necesitamos comparaciones múltiples?
+
+El ANOVA proporciona una respuesta a una pregunta global: ¿existen diferencias entre las medias poblacionales?
+
+Cuando rechazamos la hipótesis nula sabemos que no todas las medias son iguales, pero todavía desconocemos dónde se encuentran las diferencias.
+
+En el ejemplo de expresión génica, el resultado significativo indica que al menos dos tratamientos producen respuestas medias diferentes. Sin embargo, no sabemos si las diferencias se encuentran entre los tratamientos 1 y 2, entre los tratamientos 1 y 4 o entre otras parejas.
+
+Para responder a esta cuestión necesitamos realizar comparaciones posteriores.
+
+Con $k$ grupos hay:
+
+$$
+c=\binom{k}{2}=\frac{k(k-1)}{2}
+$$
+
+comparaciones posibles.
+
+Si realizamos pruebas individuales sin ningún ajuste, aumenta la probabilidad de cometer al menos un error de tipo I.
+
+Cuando las pruebas fueran independientes, ese riesgo sería:
+
+$$
+1-(1-\alpha)^c.
+$$
+
+En las comparaciones por parejas, los contrastes suelen estar correlacionados, por lo que esta expresión es solo ilustrativa y no una igualdad general.
+
+Por este motivo se utilizan procedimientos de ajuste de comparaciones múltiples que permiten controlar el error familiar.
+
+### Pruebas t por parejas y varianza residual común
+
+Para comparar los grupos $i$ y $j$, utilizando la varianza residual estimada con todos los grupos, puede utilizarse el estadístico:
+
+$$
+T_{ij}=
+\frac{\bar X_i-\bar X_j}
+{\sqrt{MS_E\left(\frac1{n_i}+\frac1{n_j}\right)}}.
+$$
+
+La diferencia entre las medias muestrales se compara con su error estándar estimado.
+
+La ventaja de utilizar $MS_E$ es que la estimación de la variabilidad residual utiliza información procedente de todos los grupos, en lugar de calcular una varianza independiente para cada pareja.
+
+Bajo la hipótesis nula de esa comparación y los supuestos del modelo clásico, se utiliza una distribución *t* con $N-k$ grados de libertad.
+
+Una vez obtenidos los valores *p* individuales, debemos aplicar un procedimiento de ajuste para controlar el error familiar.
+
+### Ajuste de Bonferroni
+
+El procedimiento de Bonferroni es uno de los métodos más sencillos para controlar la multiplicidad.
+
+Si realizamos $c$ comparaciones, el valor *p* ajustado se calcula como:
+
+$$
+p_{ajustado}=\min(1,c\,p).
+$$
+
+También podemos interpretar este procedimiento como una modificación del nivel de significación utilizado en cada contraste.
+
+En lugar de comparar cada valor *p* con $\alpha$, utilizamos:
+
+$$
+\alpha_{individual}=\frac{\alpha}{c}.
+$$
+
+El procedimiento controla el error familiar incluso cuando las pruebas son dependientes, aunque puede resultar conservador cuando el número de comparaciones es elevado.
+
+En el ejemplo de expresión génica tenemos cuatro tratamientos, por lo que existen:
+
+$$
+\binom{4}{2}=6
+$$
+
+comparaciones.
+
+Para un nivel global $\alpha=0.05$, el umbral individual de Bonferroni es:
+
+$$
+\frac{0.05}{6}\approx0.0083.
+$$
+
+Por tanto, únicamente consideraremos significativas las comparaciones cuyo valor *p* sea inferior a 0.0083.
+
+### Ajuste de Holm
+
+El procedimiento de Holm también controla el error familiar y suele ser más potente que Bonferroni.
+
+La idea consiste en ordenar los valores *p* de menor a mayor y aplicar umbrales progresivamente menos restrictivos.
+
+El procedimiento se desarrolla de la siguiente manera:
+
+1. Ordenar los $c$ valores *p* sin ajustar:
+
+$$
+p_{(1)}\leq p_{(2)}\leq\cdots\leq p_{(c)}.
+$$
+
+2. Calcular los valores ajustados:
+
+$$
+\tilde p_{(j)}=
+\min\left\{
+1,
+\max_{1\leq i\leq j}
+\left[(c-i+1)p_{(i)}\right]
+\right\}.
+$$
+
+3. Comparar los valores ajustados con $\alpha$ y devolverlos a sus parejas originales.
+
+El máximo acumulado es esencial para garantizar que los valores ajustados mantengan la propiedad de monotonía. No basta con multiplicar cada valor *p* por su factor y compararlo de manera aislada.
+
+### Ejemplo de comparaciones entre tratamientos
+
+Para el ejemplo de expresión génica, las comparaciones *t* con varianza residual común dan aproximadamente:
+
+| Pareja | p sin ajustar | p Bonferroni | p Holm |
+|--------|--------------:|-------------:|-------:|
+| 1–2 | 0.06554 | 0.3933 | 0.1966 |
+| 1–3 | 0.00756 | 0.0453 | 0.0378 |
+| 1–4 | 0.00058 | 0.0035 | 0.0035 |
+| 2–3 | 0.29688 | 1.0000 | 0.4787 |
+| 2–4 | 0.03522 | 0.2113 | 0.1409 |
+| 3–4 | 0.23937 | 1.0000 | 0.4787 |
+
+Con $\alpha=0.05$, ambos ajustes detectan diferencias entre los tratamientos 1 y 3 y entre 1 y 4.
+
+No se obtiene evidencia suficiente de diferencias en las demás parejas.
+
+Esto permite concretar la interpretación del ANOVA global: las diferencias observadas en la expresión génica se localizan principalmente en las comparaciones que involucran al tratamiento 1 frente a los tratamientos 3 y 4.
+
+### Comparaciones post hoc en jamovi
+
+En el análisis ANOVA de una vía:
+
+1. Abrir el apartado **Post Hoc Tests** o Comparaciones post hoc.
+2. Si se asumen varianzas iguales, seleccionar Tukey para todas las parejas.
+3. Si no se asumen varianzas iguales, seleccionar Games–Howell, preferiblemente junto con el ANOVA de Welch.
+4. Revisar diferencias de medias, intervalos de confianza y valores *p* ajustados.
+
+Es importante distinguir los diferentes procedimientos. El módulo de ANOVA de una vía de jamovi ofrece Tukey y Games–Howell como opciones habituales de post hoc.
+
+Sus valores *p* no tienen por qué coincidir con los ajustes Bonferroni o Holm de las pruebas *t* mostradas anteriormente, porque son procedimientos diferentes.
+
+En el ejemplo de los cultivos, las comparaciones *t* ajustadas por Holm indican diferencias entre todas las parejas de presiones ($p_{ajustado}<0.001$). La conclusión sustantiva es que cada presión ensayada presenta un crecimiento medio distinto, bajo los supuestos del modelo.
+
+## Comprobación de los supuestos en jamovi
+
+Una parte fundamental del análisis estadístico consiste en comprobar si el modelo que hemos utilizado resulta razonable para los datos disponibles.
+
+No basta con obtener un valor *p* significativo. También debemos estudiar si las condiciones que justifican el procedimiento se cumplen de forma suficientemente adecuada.
+
+En jamovi podemos utilizar herramientas gráficas y contrastes estadísticos para examinar los supuestos del ANOVA.
+
+### Independencia de las observaciones
+
+La independencia depende principalmente del diseño experimental y de la forma en que se han obtenido los datos.
+
+En el ejemplo de microbiología, cada cultivo debe representar una unidad experimental independiente. No sería adecuado considerar como réplicas independientes varias mediciones realizadas sobre un mismo cultivo.
+
+En el ejemplo de expresión génica, cada paciente debe contribuir una sola observación independiente, salvo que se utilice un modelo específico para medidas repetidas.
+
+También debemos considerar si existen estructuras de agrupación. Por ejemplo, los pacientes pueden proceder de diferentes hospitales o los cultivos pueden haberse preparado en distintos lotes.
+
+Si esas características generan dependencia entre observaciones, puede ser necesario incorporarlas al modelo.
+
+La independencia no se verifica simplemente mediante un valor *p*. Debe justificarse mediante el conocimiento del diseño y del proceso de recogida de datos.
+
+### Normalidad
+
+En jamovi:
+
+1. Abrir el análisis ANOVA de una vía.
+2. En Assumption Checks o Comprobación de supuestos, activar Normality test (Shapiro–Wilk) y el Q-Q plot si están disponibles.
+3. Interpretar el test y el gráfico conjuntamente.
+
+El contraste de Shapiro–Wilk plantea:
+
+$$
+H_0:\text{la distribución es normal},
+$$
+
+$$
+H_1:\text{la distribución no es normal}.
+$$
+
+Un valor $p\geq0.05$ no demuestra normalidad; simplemente no proporciona evidencia suficiente para rechazarla.
+
+El gráfico Q-Q permite examinar visualmente la correspondencia entre los cuantiles observados y los cuantiles teóricos de una distribución normal.
+
+Cuando los puntos se sitúan aproximadamente sobre una línea recta, la normalidad resulta razonable. Las desviaciones sistemáticas, especialmente en los extremos, pueden indicar asimetría o colas más pesadas que las de una distribución normal.
+
+En los datos de los cultivos, los contrastes de Shapiro–Wilk realizados por grupo  ofrecen valores *p* de 0.321, 0.102, 0.520, 0.465 y 0.484.
+
+No muestran evidencia clara contra la normalidad, aunque cada grupo contiene solo diez observaciones.
+
+En el ejemplo de expresión génica, los valores *p* por tratamiento son aproximadamente 0.306, 0.273, 0.961 y 0.907.
+
+Con cinco observaciones por grupo, estos contrastes tienen poca potencia. Por tanto, conviene revisar también los gráficos y la plausibilidad biológica.
+
+Hay que tener en cuenta que la comprobación de normalidad de residuos que ofrece jamovi no equivale necesariamente a cinco pruebas de Shapiro–Wilk separadas por tratamiento. Ambas son herramientas diagnósticas relacionadas, pero sus resultados no tienen por qué coincidir.
+
+### Homogeneidad de varianzas
+
+En jamovi:
+
+1. Dentro de ANOVA de una vía, abrir Assumption Checks.
+2. Activar Equality of variances, que realiza el contraste de Levene.
+3. Interpretar el valor *p* junto con las desviaciones estándar de los grupos y sus tamaños muestrales.
+
+Las hipótesis del contraste son:
+
+$$
+H_0:\sigma_1^2=\cdots=\sigma_k^2,
+$$
+
+$$
+H_1:\text{no todas las varianzas son iguales}.
+$$
+
+El contraste de Levene evalúa si existen diferencias entre las dispersiones de los grupos.
+
+Si obtenemos un valor $p<0.05$, encontramos evidencia estadística contra la igualdad de varianzas.
+
+Sin embargo, un resultado no significativo no demuestra que las varianzas sean exactamente iguales. También debemos estudiar si las diferencias observadas entre las desviaciones estándar son relevantes desde el punto de vista práctico.
+
+
+### ¿Qué hacer si no se cumplen los supuestos?
+
+La elección de un procedimiento alternativo depende del tipo de incumplimiento y de la estructura de los datos.
+
+#### Varianzas diferentes
+
+Cuando los grupos son independientes, la variable respuesta es cuantitativa y las varianzas presentan diferencias importantes, podemos utilizar el ANOVA de Welch.
+
+Este procedimiento modifica la forma de calcular el estadístico de contraste y sus grados de libertad para tener en cuenta la heterogeneidad de varianzas.
+
+A diferencia del ANOVA clásico, no necesita asumir una varianza común entre los grupos.
+
+Para las comparaciones posteriores entre parejas puede utilizarse Games–Howell, que tampoco requiere igualdad de varianzas.
+
+#### Desviaciones importantes de normalidad
+
+Cuando las distribuciones presentan asimetrías pronunciadas, valores extremos importantes o la variable es ordinal, puede ser conveniente considerar un procedimiento basado en rangos, como Kruskal–Wallis.
+
+No obstante, la decisión debe considerar la naturaleza de la variable y la pregunta científica. No todas las desviaciones de normalidad justifican abandonar automáticamente el ANOVA.
+
+#### Observaciones dependientes
+
+Si las observaciones están relacionadas, no debemos utilizar un ANOVA de una vía para grupos independientes.
+
+En función del diseño, podemos considerar:
+
+- ANOVA de medidas repetidas.
+- Diseños en bloques.
+- Modelos lineales mixtos.
+
+La estructura de dependencia debe estar representada en el modelo estadístico.
+
+::: {.callout-warning}
+No es correcto afirmar que cualquier incumplimiento de normalidad obliga automáticamente a utilizar una prueba no paramétrica. Tampoco Kruskal–Wallis resuelve por sí solo cualquier problema de heterogeneidad de varianzas.
 :::
 
-##  Cómo informar un ANOVA
+## Alternativa no paramétrica: Kruskal–Wallis
 
-Un informe ANOVA debe incluir:
+### Fundamento e interpretación
 
-1. Factor y variable respuesta.
-2. Número de grupos y tamaños muestrales.
-3. Medias y desviaciones típicas por grupo.
-4. Tipo de ANOVA: clásico o Welch.
-5. Estadístico $F$, grados de libertad y p-valor.
-6. Tamaño del efecto.
-7. Comparaciones post hoc o contrastes planificados, con ajuste por multiplicidad.
-8. Diagnóstico de supuestos y posibles limitaciones.
+Kruskal–Wallis constituye una alternativa al ANOVA de una vía basada en los rangos de las observaciones.
 
-Una plantilla es:
+En lugar de comparar directamente las medias, el procedimiento ordena conjuntamente las observaciones y estudia si los rangos tienden a distribuirse de forma diferente entre los grupos.
 
-> La liberación media difirió entre las cuatro formulaciones, $F(3,36)=F$, $p=P$, $\eta^2=E$. Las comparaciones de Tukey mostraron que **[grupos]** presentaron diferencias, mientras que **[grupos]** no mostraron evidencia suficiente de diferencia. Las estimaciones se informaron con intervalos simultáneos del 95%.
+Esto permite utilizar el procedimiento cuando la naturaleza de los datos o sus distribuciones hacen menos apropiado el ANOVA clásico.
 
-##  Errores frecuentes
+La hipótesis nula establece que las distribuciones de los grupos son iguales.
 
-:::{.callout-warning}
-###  1. Elegir independencia o emparejamiento mirando los datos
+Solo bajo condiciones adicionales, como distribuciones con forma y dispersión comparables, puede interpretarse como una comparación de localización o medianas.
 
-El emparejamiento lo determina el diseño. Dos mediciones del mismo paciente son dependientes aunque la correlación observada sea pequeña.
-:::
+Por tanto, debemos evitar interpretar automáticamente un resultado significativo de Kruskal–Wallis como evidencia de diferencias entre las medias.
 
-:::{.callout-warning}
-###  2. Usar Student después de “aceptar” igualdad de varianzas
+### Ejemplo: crecimiento microbiano
 
-Una prueba de Levene no demuestra igualdad. Si hay dudas, Welch suele ser una opción adecuada.
-:::
+En el ejemplo de los cultivos, podemos utilizar Kruskal–Wallis para estudiar si la distribución del crecimiento microbiano presenta diferencias entre las cinco presiones de $CO_2$.
 
-:::{.callout-warning}
-###  3. Interpretar $p>0.05$ como equivalencia
+El resultado es:
 
-Demostrar equivalencia requiere márgenes de equivalencia definidos previamente y una prueba específica, como TOST, no una prueba t convencional no significativa.
-:::
+$$
+H\approx44.716,\qquad gl=4,\qquad
+p\approx4.56\times10^{-9}.
+$$
 
-:::{.callout-warning}
-###  4. Confundir significación estadística con relevancia clínica
+El valor *p* es extremadamente pequeño, por lo que rechazamos la hipótesis de igualdad de distribuciones entre los niveles de presión.
 
-Una reducción media de 1 mmHg puede resultar estadísticamente significativa con una muestra enorme y, aun así, no ser farmacológicamente importante.
-:::
+Este resultado es coherente con la conclusión obtenida mediante el ANOVA clásico.
 
-:::{.callout-warning}
-###  5. Hacer muchas pruebas t sin corrección
+Sin embargo, la interpretación es diferente: Kruskal–Wallis proporciona evidencia de diferencias en las distribuciones de los grupos, no un contraste directo de igualdad de medias.
 
-La multiplicidad eleva el riesgo de falsos positivos. Deben utilizarse ANOVA, contrastes planificados o ajustes como Holm, Tukey o Dunnett.
-:::
+###  Cómo hacerlo en jamovi
 
-:::{.callout-warning}
-###  6. Ignorar la unidad experimental
+1. Ir a **Análisis → ANOVA → ANOVA de una vía (no paramétrico)**, identificado como Kruskal–Wallis.
+2. Situar `Inc` en Variable dependiente y `Pre` en Variable de agrupación.
+3. Leer el estadístico de Kruskal–Wallis, sus grados de libertad y el valor *p*.
+4. Activar Pairwise comparisons o Comparaciones por parejas si se desean contrastes posteriores.
 
-Medir varias tabletas del mismo lote no siempre equivale a disponer de lotes independientes. Si el tratamiento se aplicó por lote, el lote puede ser la unidad experimental. Tratar réplicas técnicas como independientes produce pseudorreplicación.
-:::
+En la implementación habitual de jamovi, las comparaciones posteriores de esta opción utilizan el procedimiento DSCF (*Dwass–Steel–Critchlow–Fligner*).
 
-##  Elección rápida del método
+###  Comparaciones no paramétricas
 
-| Situación | Método principal | Observación |
-|---|---|---|
-| Dos grupos independientes, varianzas no aseguradas | t de Welch | Buena opción por defecto |
-| Dos grupos independientes, varianza común justificada | t de Student | Usa varianza agrupada |
-| Antes-después en los mismos sujetos | t emparejada | Analiza las diferencias |
-| Tres o más grupos, varianzas similares | ANOVA clásico | Post hoc Tukey si procede |
-| Tres o más grupos, varianzas diferentes | ANOVA de Welch | Post hoc Games-Howell |
-| Varios tratamientos frente a control | ANOVA + Dunnett | Evita comparaciones innecesarias |
-| Objetivo de demostrar equivalencia | TOST | Requiere margen clínico previo |
-| Datos jerárquicos o repetidos | Modelo mixto | No ignorar paciente, lote o centro |
+Se presentan comparaciones de Mann–Whitney por parejas con ajuste de Bonferroni para los cinco niveles de presión.
 
-##  Ejercicios
+Todas las parejas alcanzan significación al 5 %, incluido el contraste entre 0.50 y 0.86 atm:
 
-###  Ejercicio 1
+$$
+p_{ajustado}\approx0.0319.
+$$
 
-Se comparan dos formulaciones de liberación prolongada. En 20 comprimidos de la formulación A se obtiene una liberación media a 12 horas del 81% con DE 6%. En 14 comprimidos de la formulación B, la media es 76% con DE 9%.
+Si se utiliza DSCF en jamovi, los valores numéricos pueden ser diferentes, porque se trata de un procedimiento distinto.
 
-1. Identificad el parámetro de interés.
-2. Explicad por qué Welch puede ser preferible a Student.
-3. Calculad un IC-95% para $\mu_A-\mu_B$.
-4. Interpretad el intervalo en puntos porcentuales.
+## Cómo redactar los resultados en un informe farmacéutico
 
-```{r}
-media_A <- 81
-sd_A <- 6
-n_A <- 20
-media_B <- 76
-sd_B <- 9
-n_B <- 14
+La presentación de los resultados estadísticos debe permitir que otra persona comprenda qué se ha estudiado, cómo se ha realizado el análisis y qué conclusiones pueden extraerse.
 
-SE <- sqrt(sd_A^2 / n_A + sd_B^2 / n_B)
-nu <- (sd_A^2 / n_A + sd_B^2 / n_B)^2 /
-  ((sd_A^2 / n_A)^2 / (n_A - 1) +
-   (sd_B^2 / n_B)^2 / (n_B - 1))
+No es suficiente con indicar que un resultado es significativo. Debemos contextualizar el contraste, informar del estadístico utilizado y explicar qué significa el resultado desde el punto de vista del problema científico.
 
-critico <- qt(0.975, df = nu)
-diferencia <- media_A - media_B
-IC <- diferencia + c(-1, 1) * critico * SE
+#### Ejemplo microbiológico (ANOVA clásico)
 
-c(diferencia = diferencia, SE = SE, gl = nu,
-  inferior = IC[1], superior = IC[2])
-```
+> Se comparó el incremento porcentual de masa celular de *Pseudomonas fragi* entre cinco niveles de presión de $CO_2$ mediante un ANOVA de una vía. Se observaron diferencias estadísticamente significativas entre los niveles de presión, $F(4,45)=101.63$, $p<0.001$. Las medias disminuyeron desde 59.14 % a 0.00 atm hasta 16.44 % a 0.86 atm. Las comparaciones por parejas ajustadas mediante Holm indicaron diferencias significativas entre todas las presiones ensayadas. Estos resultados se interpretan bajo los supuestos de independencia y adecuación del modelo.
 
-###  Ejercicio 2
+#### Ejemplo de expresión génica
 
-Doce pacientes registran su intensidad de dolor, en una escala de 0 a 10, antes y después de recibir un analgésico.
+> Se comparó la expresión génica media entre cuatro tratamientos experimentales mediante un ANOVA de una vía. Se detectaron diferencias estadísticamente significativas, $F(3,16)=6.58$, $p=0.0042$. Las comparaciones *t* por parejas con ajuste de Holm identificaron diferencias entre los tratamientos 1 y 3 ($p_{ajustado}=0.0378$) y entre 1 y 4 ($p_{ajustado}=0.0035$). No se identificaron diferencias significativas en las demás parejas. Estos resultados se refieren a expresión génica y no permiten, por sí solos, afirmar superioridad clínica.
 
-1. ¿Las muestras son independientes o emparejadas?
-2. ¿Sobre qué variable debe comprobarse la normalidad aproximada?
-3. ¿Qué significa una diferencia media `antes - después` positiva?
-4. ¿Qué procedimiento alternativo consideraríais si las diferencias contienen valores extremos severos?
+Además de estos resultados, en un informe farmacéutico completo conviene informar de:
 
-###  Ejercicio 3
+- Las medias y desviaciones estándar de cada grupo.
+- Los tamaños muestrales.
+- El estadístico de contraste y sus grados de libertad.
+- El valor *p*.
+- Las diferencias estimadas entre grupos y sus intervalos de confianza.
+- El procedimiento utilizado para ajustar las comparaciones múltiples.
+- Las limitaciones del diseño experimental y de las mediciones.
 
-Un estudio compara la concentración máxima $C_{max}$ obtenida con cuatro formulaciones. El ANOVA produce $F(3,76)=5.42$ y $p=0.002$.
+Debemos evitar expresiones como «$p=0$», «se demuestra que todas las medias son iguales» o «no significativo significa equivalencia».
 
-1. ¿Puede concluirse que todas las formulaciones difieren entre sí?
-2. ¿Qué afirma exactamente la prueba global?
-3. ¿Qué método usaríais para todas las comparaciones por parejas si las varianzas son homogéneas?
-4. ¿Qué usaríais si las varianzas son claramente diferentes?
+## Actividades propuestas
 
-###  Ejercicio 4
+Las siguientes actividades tienen como objetivo que el estudiante no se limite a ejecutar un procedimiento estadístico, sino que sea capaz de identificar el problema científico, seleccionar el análisis apropiado e interpretar los resultados en el contexto farmacéutico.
 
-En un ensayo, tres dosis se comparan con placebo. El investigador realiza seis pruebas t sin ajuste y destaca únicamente la de menor p-valor.
+### Actividad 1. Microbiología farmacéutica
 
-1. Explicad el problema de multiplicidad.
-2. Proponed un análisis global.
-3. Proponed un método de comparación especialmente adecuado si solo interesan las tres comparaciones contra placebo.
+Un laboratorio de control microbiológico quiere estudiar cómo influye la presión de dióxido de carbono sobre el crecimiento de *Pseudomonas fragi*. Para ello, se han preparado cultivos independientes bajo cinco condiciones de presión.
 
-##  Resumen
+El objetivo es determinar si las condiciones de conservación producen diferencias en el crecimiento medio del microorganismo y valorar si el incremento de presión está asociado con una reducción de dicho crecimiento.
 
-:::{.callout-important}
-* La prueba t de dos grupos contrasta una diferencia de medias respecto de un valor, normalmente 0.
-* El diseño determina si las muestras son independientes o emparejadas.
-* Welch evita suponer igualdad de varianzas y suele ser una buena opción por defecto para grupos independientes.
-* La prueba emparejada es una prueba t de una muestra aplicada a las diferencias individuales.
-* El ANOVA contrasta globalmente la igualdad de tres o más medias mediante el cociente entre variabilidad entre grupos y variabilidad residual.
-* Una tabla ANOVA contiene sumas de cuadrados, grados de libertad, cuadrados medios, el estadístico $F$ y el p-valor.
-* Un ANOVA significativo necesita comparaciones posteriores o contrastes planificados para localizar las diferencias.
-* Deben informarse estimaciones, intervalos de confianza, tamaños del efecto y relevancia farmacéutica, no solo p-valores.
-* La independencia, la unidad experimental y la ausencia de pseudorreplicación son más importantes que una aplicación mecánica de pruebas de supuestos.
-:::
+Importa `cultivos_CO2_jamovi.csv` y responde:
+
+1. ¿Cuál es la variable dependiente y cuál es el factor?
+2. ¿Qué medias observadas corresponden a cada nivel de presión?
+3. ¿Qué concluyes a partir del ANOVA clásico?
+4. ¿Qué indica el contraste de Levene y qué aporta el gráfico Q-Q?
+5. Repite el análisis con Welch y, si procede, Games–Howell. Compara las conclusiones.
+
+### Actividad 2. Farmacogenómica experimental
+
+Un equipo de investigación está evaluando cuatro tratamientos experimentales que podrían modificar la expresión de un gen relacionado con una enfermedad.
+
+La expresión génica se utiliza como indicador de respuesta molecular, pero no debe confundirse directamente con la eficacia clínica del tratamiento.
+
+El objetivo es determinar si los cuatro tratamientos producen respuestas medias diferentes y localizar las posibles diferencias entre ellos.
+
+Importa `expresion_genica_jamovi.csv` y responde:
+
+1. ¿Por qué `Tract` debe ser una variable categórica?
+2. Interpreta $F(3,16)=6.58$ y $p=0.0042$.
+3. Examina normalidad y homogeneidad de varianzas.
+4. Realiza el post hoc disponible en jamovi e identifica las diferencias significativas, indicando explícitamente el método usado.
+5. Explica por qué una diferencia de expresión génica no equivale automáticamente a una diferencia de eficacia terapéutica.
+
+
+## Referencias y recursos
+
+- [Documentación oficial de jamovi: ANOVA de una vía](https://docs.jamovi.org/analyses/jg_31_unianova.html).
+- [Documentación oficial de jamovi: opciones de ANOVA de una vía, Welch y post hoc](https://docs.jamovi.org/jmv/jmv_anovaOneW.html).
+- [Documentación oficial de jamovi: Kruskal–Wallis](https://docs.jamovi.org/jmv/jmv_anovaNP.html).
+- [Documentación oficial de jamovi: comparaciones no paramétricas](https://docs.jamovi.org/spss2jamovi/s2j_nonParametric3.html).
+
